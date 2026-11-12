@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Program settings of the settings window, declared once below: checks and combos kept in the program's settings file
 //! (`crate::settings_file`: `settings.txt` in the user folder, a missing or unreadable value is the default), never in
@@ -118,7 +118,7 @@ pub const TOOLBARS_SCALING: Combo = Combo {
 pub const COLORFUL_WAVEFORMS: Combo =
     Combo { key: "colorful_waveforms", label: "Colorful waveforms", choices: &["Off", "Color map", "Multiband"], default: 0 };
 
-/// General ▸ Language: how note names read (`crate::note_names`; FL asks for a restart, Lemon Studio renames at once).
+/// General ▸ Language: how note names read (`crate::note_names`; FL asks for a restart, Suave Studio renames at once).
 /// Spec: ui/settings-choices.md "Note names and Black notes".
 pub const NOTE_NAMES: Combo = Combo { key: "note_names", label: "Note names", choices: &["English", "Germanic", "Solfege (do, re, mi, ...)"], default: 0 };
 
@@ -251,7 +251,7 @@ pub const LIMIT_EDITORS: Check = Check { key: "limit_plugin_editors", label: "Li
 /// naming, detached plugins and startup".
 pub const SHOW_SPLASH: Check = Check { key: "show_startup_splash", label: "Show startup splash screen", default: true };
 
-/// General ▸ Miscellaneous: stored and shown only. Lemon Studio has no startup sound (and does not use FL's); if it ever
+/// General ▸ Miscellaneous: stored and shown only. Suave Studio has no startup sound (and does not use FL's); if it ever
 /// gets one, this check silences it. Spec: ui/settings-choices.md "Miscellaneous: naming, detached plugins and startup".
 pub const SILENT_STARTUP: Check = Check { key: "silent_startup", label: "Silent startup", default: false };
 
@@ -270,7 +270,7 @@ pub const AUTO_DOWNLOAD_UPDATES: Check =
 pub const BOTH_MOUSE_BUTTONS: Check =
     Check { key: "both_mouse_buttons_step_sequencer", label: "Right button clears steps", default: false };
 
-/// General ▸ Miscellaneous: the project Lemon Studio starts with when no project file is passed to it
+/// General ▸ Miscellaneous: the project Suave Studio starts with when no project file is passed to it
 /// (`App::startup_project`). Spec: ui/settings-choices.md, as above.
 pub const STARTUP_PROJECT: Combo =
     Combo { key: "startup_project", label: "Startup project", choices: &["Empty project", "Default template", "Last used project"], default: 1 };
@@ -281,7 +281,7 @@ pub const STARTUP_PROJECT: Combo =
 pub const CLICK_AND_HOLD: Check = Check { key: "click_and_hold_gestures", label: "Click-and-hold gestures", default: false };
 
 /// General ▸ Undo history: the most steps the project's undo history keeps; past it the oldest step goes
-/// (`crate::history`). FL's range was not measured: Lemon Studio's is 1 to 999. Spec: ui/settings-choices.md "Undo
+/// (`crate::history`). FL's range was not measured: Suave Studio's is 1 to 999. Spec: ui/settings-choices.md "Undo
 /// history: the four checks (2026-10-16)".
 pub const MAX_UNDO_LEVELS: Number = Number { key: "max_undo_levels", label: "Maximum undo levels", min: 1, max: 999, default: 100 };
 
@@ -335,7 +335,7 @@ pub const DONT_LIMIT_WINDOWS: Check = Check { key: "dont_limit_windows_to_screen
 /// ui/settings-choices.md "Advanced: Initialize controls automatically (2026-10-16)".
 pub const INIT_CONTROLS: Check = Check { key: "init_controls_automatically", label: "Set start values automatically", default: true };
 
-/// General ▸ Advanced: stored and shown only. Lemon Studio's browser preview already starts as soon as the start of
+/// General ▸ Advanced: stored and shown only. Suave Studio's browser preview already starts as soon as the start of
 /// the file is decoded (ui/browser.md §7), and FL showed no difference either. Spec: ui/settings-choices.md "Advanced:
 /// Fast sample preview, Auto keep long audio on disk, Threaded project sample loading (2026-10-16)".
 pub const FAST_SAMPLE_PREVIEW: Check = Check { key: "fast_sample_preview", label: "Fast sample preview", default: true };
@@ -349,7 +349,7 @@ pub const AUTO_KEEP_ON_DISK: Check = Check { key: "auto_keep_long_audio_on_disk"
 pub const THREADED_SAMPLE_LOADING: Check =
     Check { key: "threaded_project_sample_loading", label: "Threaded project sample loading", default: false };
 
-/// General ▸ Advanced: stored and shown only (the choices of Main GUI scaling). Lemon Studio draws no cursors of its
+/// General ▸ Advanced: stored and shown only (the choices of Main GUI scaling). Suave Studio draws no cursors of its
 /// own yet: the system's follow the system's size. Spec: ui/settings-choices.md "Advanced: Cursors scaling and Legacy
 /// scaling (2026-10-16)".
 pub const CURSORS_SCALING: Combo = Combo {
@@ -370,13 +370,13 @@ pub const LEGACY_SCALING: Combo =
 /// visibility (2026-10-16)".
 pub const HIGH_VISIBILITY: Check = Check { key: "high_visibility", label: "High visibility", default: false };
 
-/// General ▸ Display: stored and shown only. Lemon Studio redraws its whole window itself each frame, so there is
+/// General ▸ Display: stored and shown only. Suave Studio redraws its whole window itself each frame, so there is
 /// nothing to force. Spec: ui/settings-choices.md "Display: PPI ruler, Force refreshes, Thick lines, High visibility
 /// (2026-10-16)".
 pub const FORCE_REFRESHES: Check = Check { key: "force_refreshes", label: "Force refreshes", default: true };
 
 /// General ▸ Display: stored and shown, greyed out while the effective UI scale is under 200 %
-/// (`views::settings::thick_lines_live`). Lemon Studio already draws its lines at the scale's width, so it changes
+/// (`views::settings::thick_lines_live`). Suave Studio already draws its lines at the scale's width, so it changes
 /// nothing yet. Spec: as above.
 pub const THICK_LINES: Check = Check { key: "thick_lines", label: "Thick lines", default: false };
 
@@ -388,13 +388,13 @@ pub const TRANSPARENT_MENUS: Check = Check { key: "transparent_menus", label: "T
 /// ui/animations.md §4.9.
 pub const TRANSPARENT_WINDOWS: Combo = Combo { key: "transparent_windows", label: "Transparent windows", choices: &["Off", "On"], default: 0 };
 
-/// General ▸ Input: stored and shown only. Lemon Studio has no pen or touch input yet; when it does, these choices are
+/// General ▸ Input: stored and shown only. Suave Studio has no pen or touch input yet; when it does, these choices are
 /// where it starts. Spec: ui/settings-choices.md "Input: Optimize for (2026-10-16)".
 pub const OPTIMIZE_FOR: Combo =
     Combo { key: "optimize_for", label: "Optimize for", choices: &["Multi-button mouse", "Pencil", "Multi-touch monitor"], default: 0 };
 
-/// General ▸ Input: stored and shown only. The windowing system hands Lemon Studio a pen's tip and barrel button as the
-/// mouse's left and right buttons, so there is nothing to swap yet; when Lemon Studio reads pen input, on swaps what the
+/// General ▸ Input: stored and shown only. The windowing system hands Suave Studio a pen's tip and barrel button as the
+/// mouse's left and right buttons, so there is nothing to swap yet; when Suave Studio reads pen input, on swaps what the
 /// tip and the barrel button do. Spec: ui/settings-choices.md "Input: Optimize for (2026-10-16)" (Invert pencil
 /// buttons).
 pub const INVERT_PENCIL_BUTTONS: Check = Check { key: "invert_pencil_buttons", label: "Swap mouse buttons for drawing", default: false };
@@ -408,7 +408,7 @@ pub const AUTO_CLOSE: Check = Check { key: "auto_close", label: "Auto close", de
 /// spec: audio/auto-bypass.md).
 pub const SMART_DISABLE: Check = Check { key: "smart_disable", label: "Auto-bypass when silent", default: true };
 
-/// Audio ▸ CPU: stored and shown only. Lemon Studio's ticks follow audio/timing.md whatever it says. Spec: as above.
+/// Audio ▸ CPU: stored and shown only. Suave Studio's ticks follow audio/timing.md whatever it says. Spec: as above.
 pub const ALIGN_TICK_LENGTHS: Check = Check { key: "align_tick_lengths", label: "Align tick lengths", default: false };
 
 /// Audio ▸ CPU: the mixer's tracks, and the generator channels with the sampler's voices, render on several cores
@@ -459,7 +459,7 @@ pub const PROJECT_DATA_SIZE_WARNING: Combo = Combo {
     default: 1,
 };
 
-/// Project ▸ Data folder: when Lemon Studio's Save as and New project forms come up (`crate::save_form`): saving a
+/// Project ▸ Data folder: when Suave Studio's Save as and New project forms come up (`crate::save_form`): saving a
 /// project never saved, FILE ▸ New, the program's start. A program setting, not the project's. Spec:
 /// ui/data-folder.md §1, §7.
 pub const ASK_DATA_FOLDER: Combo = Combo {
@@ -502,7 +502,7 @@ pub const VELOCITY_LINK: Combo =
 /// MIDI ▸ Input: what a note's release velocity becomes. Spec: as above.
 pub const RELEASE_LINK: Combo = Combo { key: "midi_release_link", label: "Link release velocity to", choices: &["(none)", "Release"], default: 1 };
 
-/// MIDI ▸ Input: Lemon Studio runs no device scripts, so every device is a generic controller. Spec:
+/// MIDI ▸ Input: Suave Studio runs no device scripts, so every device is a generic controller. Spec:
 /// ui/midi-settings.md §1.
 pub const CONTROLLER_TYPE: Combo = Combo { key: "midi_controller_type", label: "Controller type", choices: &["(generic controller)"], default: 0 };
 
@@ -530,7 +530,7 @@ pub const MUTING_CHANNEL: Number = Number { key: "midi_muting_channel", label: "
 /// Its notes launch the arranger's performance zone (spec: ui/performance-mode.md §3).
 pub const PERFORMANCE_CHANNEL: Number = Number { key: "midi_performance_channel", label: "Performance mode MIDI channel", min: 0, max: 16, default: 0 };
 
-// Recording (Lemon Studio's own page, spec: ui/settings.md "Recording"): the same settings the Record button's
+// Recording (Suave Studio's own page, spec: ui/settings.md "Recording"): the same settings the Record button's
 // right-click menu, the toolbar's option buttons and the mixer's Disk recording menu set (`crate::record::Opt` reads
 // them through these), so the page and those menus always agree.
 

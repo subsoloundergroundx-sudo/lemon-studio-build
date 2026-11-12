@@ -1,7 +1,7 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // Copyright (C) 2026 thacer13
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The project's initial values (`Project::init_controls`): controls that take a value when the song starts. The
 //! Automation group of a control's menu adds one, "Set as song start value" (one undo step, "Initialized
@@ -458,7 +458,7 @@ mod tests {
         c.open(path.clone());
         assert!(!c.state.song_mode && !pl::clips(&c.state).is_empty());
         assert_eq!(controls(&c), MOVED);
-        // Without event 9 (a file from before Lemon Studio wrote it): song mode, even with no clips.
+        // Without event 9 (a file from before Suave Studio wrote it): song mode, even with no clips.
         pl::arr_mut(&mut a.state).clips.clear();
         a.save_to(path.clone());
         let mut f = os_flp::FlpFile::parse(&std::fs::read(&path).unwrap()).unwrap();

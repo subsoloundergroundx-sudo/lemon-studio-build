@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! FILE > Export: the export's choices (kept in settings.txt), and what is done with the rendered mix: the tail, the
 //! sample rate, the channels, dither, and the WAV, FLAC, MP3 and Ogg Vorbis files with their markers. The render
@@ -76,7 +76,7 @@ pub struct Options {
     /// The file manager opens on the first file when done.
     pub reveal: bool,
     /// MP3 files start with a LAME / Info frame giving the encoder's delay and padding, so gapless players trim them.
-    /// FL and Lemon Studio play every frame, the Info frame as 1152 frames of silence (audio/sampler.md), so off is
+    /// FL and Suave Studio play every frame, the Info frame as 1152 frames of silence (audio/sampler.md), so off is
     /// a file that sits earlier in a DAW and on is one that plays seamlessly elsewhere.
     pub mp3_gapless: bool,
 }
@@ -214,7 +214,7 @@ impl Options {
         let ch = f64::from(self.channel_count());
         match f {
             WAV => f64::from(rate) * ch * [2.0, 3.0, 4.0][self.wav_depth],
-            // About 60 % of the PCM size (a typical mix; a Lemon Studio estimate).
+            // About 60 % of the PCM size (a typical mix; a Suave Studio estimate).
             FLAC => f64::from(rate) * ch * [2.0, 3.0][self.flac_depth] * 0.6,
             MP3 => f64::from(self.mp3_kbps) * 125.0,
             _ => f64::from(self.ogg_kbps) * 125.0,
@@ -336,7 +336,7 @@ pub fn write(job: &Job, rate: u32, mix: Vec<f32>, tracks: Vec<Vec<f32>>, song: u
 
 /// Render to wave file... (the mixer track menu's File ▸): the outputs of `job.tracks` (from `tracks`, by track number),
 /// each in every format ticked, silent ones too. One track's file is named as the form's name; several are
-/// "<name> - <NN> <track name>". Lemon Studio's choice: the original's own naming and form were not looked at.
+/// "<name> - <NN> <track name>". Suave Studio's choice: the original's own naming and form were not looked at.
 fn write_tracks(job: &Job, rate: u32, mut tracks: Vec<Vec<f32>>, song: u64) -> Result<Vec<PathBuf>, String> {
     let o = &job.options;
     let out_rate = if o.rate == 0 { rate } else { o.rate };

@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Lemon Studio's own state saved in a `.lemon` file's `LMex` chunk, where an FLP has no place for it (Lemon Studio's
+//! Suave Studio's own state saved in a `.lemon` file's `LMex` chunk, where an FLP has no place for it (Suave Studio's
 //! design, spec: flp/lemon-format.md "LMex"): the icons chosen with Change icon..., the effect slots' names and colours,
 //! Performance mode's settings, the mixer's Plugin delay compensation ▸ Automatic and View ▸ checks, the plugin windows'
 //! Scaling ▸, the channels' Show waveform preview and MIDI channel through checks, Set keyboard focus of all plugins
@@ -45,7 +45,7 @@ const MIDI_THROUGH: u8 = 2;
 const PATTERN: u8 = 0;
 const CLIP_CHANNEL: u8 = 1;
 
-/// The features a project can use that a Lemon Studio without them cannot play: one is named here when it is added,
+/// The features a project can use that a Suave Studio without them cannot play: one is named here when it is added,
 /// and [`used`] names it for a project that uses it. A build that opens a file naming one it does not know says so
 /// (`unknown_features`). None yet.
 pub const FEATURES: &[&str] = &[];
@@ -87,7 +87,7 @@ fn features(s: &State) -> Event {
     Event::new(lemon::FEATURES, Value::var(b))
 }
 
-/// The `LMex` events holding the Lemon Studio state of `s` and `plugins`, in ID order. Set keyboard focus of all
+/// The `LMex` events holding the Suave Studio state of `s` and `plugins`, in ID order. Set keyboard focus of all
 /// plugins to ▸ is written only where it works (Windows and macOS); elsewhere the file's own event is kept.
 pub fn events(s: &State, plugins: &Plugins) -> Vec<Event> {
     let mut v = vec![icons(s), slot_names(s), slot_colors(s), performance(s), mixer(s), scaling(s, plugins), channel_checks(s)];
@@ -208,7 +208,7 @@ pub fn apply(s: &mut State, plugins: &mut Plugins, file: &FlpFile) {
 
 /// The icons of an opened FLP: each channel's and mixer track's icon number (events 155 and 95) that has a picture in
 /// the Change icon... list ([`crate::playlist::FLP_ICONS`]). A `.lemon` file's icons are its own (event 193), so a
-/// choice made in Lemon Studio, None too, wins over the numbers its FLP events keep.
+/// choice made in Suave Studio, None too, wins over the numbers its FLP events keep.
 fn from_flp(s: &mut State) {
     let p = &s.project;
     let channels = p.channels.iter().filter_map(|c| Some((IconOwner::Channel(c.id.0), crate::playlist::flp_icon(c.rack.icon)?)));
@@ -632,7 +632,7 @@ mod tests {
 
     /// An FLP's icon numbers (a channel's event 155, a mixer track's event 95) open as the icons with the same picture
     /// (`playlist::FLP_ICONS`), other numbers as none. Saved as .lemon, the FLP events keep the file's numbers and the
-    /// icons come back from event 193, so one taken off in Lemon Studio stays off.
+    /// icons come back from event 193, so one taken off in Suave Studio stays off.
     #[test]
     fn flp_icon_numbers_open_as_icons() {
         let d = dir("flp_icons");
@@ -642,7 +642,7 @@ mod tests {
         made.state.control.settle(&mut made.state.project);
         let m = &mut made.state.project.mixer;
         m[2].icon = Some(75);
-        m[3].icon = Some(74); // the automation clip's nodes: no picture of Lemon Studio's
+        m[3].icon = Some(74); // the automation clip's nodes: no picture of Suave Studio's
         m[4].icon = Some(80);
         made.save_to(path.clone());
         let mut file = os_flp::FlpFile::parse(&std::fs::read(&path).unwrap()).unwrap();

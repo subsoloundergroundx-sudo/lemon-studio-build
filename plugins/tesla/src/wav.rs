@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! WAV files with Edison's chunk set: `JUNK` (room for RF64's `ds64`), `fmt `, `fact` (float), `data`, `smpl` (the
 //! loop), `inst`, `acid`, `strc` and `cue ` (with markers or regions), `LIST adtl` (names; regions' `ltxt` "beat") and

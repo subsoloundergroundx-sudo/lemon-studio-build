@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! What the editor's curve view and harmonics view do to a patch: points moved, added and deleted, their modes,
 //! tensions and markers, the curve tools, and the harmonics tools. Every curve edit prepares the curve again.
@@ -254,7 +254,7 @@ fn insert_run(c: &mut Curve, i: usize, pts: &[Point]) {
     }
 }
 
-/// A map still ends at 1: the segments from point `from` on are shrunk to fit (Lemon Studio's choice).
+/// A map still ends at 1: the segments from point `from` on are shrunk to fit (Suave Studio's choice).
 fn fit_map(c: &mut Curve, from: usize) {
     if c.kind != MAP {
         return;
@@ -484,7 +484,7 @@ pub fn reset_waveform(op: &mut OpBlock) {
 }
 
 /// Randomize waveform settings: a few harmonics at random levels and phases, a random shape and skew, sometimes a
-/// sine shaper and a pre-filter. Lemon Studio's generator (FL's was not studied), from `seed`.
+/// sine shaper and a pre-filter. Suave Studio's generator (FL's was not studied), from `seed`.
 pub fn randomize_waveform(op: &mut OpBlock, seed: u32) {
     let mut s = seed | 1;
     let mut next = |n: u32| {

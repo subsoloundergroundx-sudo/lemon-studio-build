@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The floating display (AppKit): the display in a borderless panel of its own on the screen, at the state's window
 //! rectangle (points from the main screen's top left), see-through wherever the display paints nothing, so with

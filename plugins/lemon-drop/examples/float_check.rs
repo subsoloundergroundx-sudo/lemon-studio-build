@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! `cargo run -p lemon-drop --example float_check -- <dir> [--screen]` (macOS): Lemon Drop's real editor and floating
 //! display in a real window, with a test signal, each feature checked from the outside: the panel's own settings, the
@@ -402,7 +402,7 @@ mod check {
 
         // The host's window, with the editor in it.
         let frame = NSRect::new(NSPoint::new(40.0, 120.0), NSSize::new(f64::from(lemon_drop::view::W), f64::from(lemon_drop::view::H)));
-        // As Lemon Studio's main window is (winit's `with_decorations(false)`): it draws its own title bar.
+        // As Suave Studio's main window is (winit's `with_decorations(false)`): it draws its own title bar.
         let style = NSWindowStyleMask::Borderless | NSWindowStyleMask::Resizable | NSWindowStyleMask::Miniaturizable;
         // SAFETY: a plain window, kept until the end.
         let host = unsafe { NSWindow::initWithContentRect_styleMask_backing_defer(NSWindow::alloc(mtm), frame, style, NSBackingStoreType::Buffered, false) };

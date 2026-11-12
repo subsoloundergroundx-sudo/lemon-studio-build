@@ -1,11 +1,11 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! `lemonstudio-updater`: Lemon Studio's updater, part of the builds the release workflow makes (nightly and stable).
-//! A build from source has none: Lemon Studio then never checks for updates (`os-app`'s `update`).
+//! `suavestudio-updater`: Suave Studio's updater, part of the builds the release workflow makes (nightly and stable).
+//! A build from source has none: Suave Studio then never checks for updates (`os-app`'s `update`).
 //!
-//! Lemon Studio carries this program inside itself, writes it to its user folder and starts it there (so it can
+//! Suave Studio carries this program inside itself, writes it to its user folder and starts it there (so it can
 //! replace the program it came from). It has no window; it answers on standard output, one JSON object per line, each
 //! with a `status`:
 //!
@@ -17,14 +17,14 @@
 //!   (`version`, `path`, `notes`, `page`).
 //! - `apply --pid <n> --staged <path> --target <path> --version <v> --result <file> [--relaunch]`: waits for Lemon
 //!   Studio (process `n`) to close, puts the staged build in place of `target` (`swap`), writes the outcome to `file`
-//!   (`{"ok": bool, "version": "...", "message": "..."}`) for the next start to report, and starts Lemon Studio again
+//!   (`{"ok": bool, "version": "...", "message": "..."}`) for the next start to report, and starts Suave Studio again
 //!   if asked to (the old one, should the update have failed).
 //!
 //! `--base <url>` replaces the releases URL (for testing against another server). Every manifest must carry a valid
 //! minisign signature by the release key, whose public half is built in (`LEMON_UPDATE_KEY` at build time): without
 //! it, this program checks nothing.
 
-// No console window when Lemon Studio starts it; its answers go through the pipes Lemon Studio gives it.
+// No console window when Suave Studio starts it; its answers go through the pipes Suave Studio gives it.
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
 mod manifest;
@@ -42,7 +42,7 @@ const RELEASES: &str = "https://github.com/ItsAlphaNeon/Lemon-Studio/releases";
 /// The release key's public half (minisign), set by the release workflow from the repository's `MINISIGN_PUBLIC_KEY`.
 const KEY: Option<&str> = option_env!("LEMON_UPDATE_KEY");
 
-/// How long `apply` waits for Lemon Studio to close (its plugins may take a while to shut down).
+/// How long `apply` waits for Suave Studio to close (its plugins may take a while to shut down).
 const CLOSE_TIMEOUT: Duration = Duration::from_secs(300);
 
 fn main() {
@@ -65,10 +65,10 @@ fn run(args: &[String]) -> Result<(), String> {
         "download" => check(&opts, Some(PathBuf::from(opts.need("--to")?))),
         "apply" => apply(&opts),
         "--version" => {
-            println!("lemonstudio-updater {}", env!("CARGO_PKG_VERSION"));
+            println!("suavestudio-updater {}", env!("CARGO_PKG_VERSION"));
             Ok(())
         }
-        _ => Err(format!("usage: lemonstudio-updater check|download|apply ... (got {cmd:?})")),
+        _ => Err(format!("usage: suavestudio-updater check|download|apply ... (got {cmd:?})")),
     }
 }
 
@@ -181,7 +181,7 @@ fn apply(opts: &Opts) -> Result<(), String> {
     let outcome = if swap::wait_for_exit(pid, CLOSE_TIMEOUT) {
         swap::replace(&staged, &target)
     } else {
-        Err("Lemon Studio did not close".into())
+        Err("Suave Studio did not close".into())
     };
     if outcome.is_ok() {
         // The download is not needed any more (`staged` is inside the staging folder; its record too).

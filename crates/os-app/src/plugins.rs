@@ -1,7 +1,7 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // Copyright (C) 2026 thacer13
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Hosted plugins (any format, through the `os-host` layer): the plugins known (built in, and found by the plugin scan,
 //! `plugin_db` / `plugin_scan`), one instance per plugin channel or mixer slot, their windows, and the instrument /
@@ -72,7 +72,7 @@ pub struct Hosted {
     #[cfg(plugin_windows)]
     opened: u64,
     /// Its spare state (window or slot menu ▸ Copy to B; `presets::PCmd::StoreSpare`): a second copy of its
-    /// state that Swap A / B swaps with the one in use. Lemon Studio's choice: kept in memory with the
+    /// state that Swap A / B swaps with the one in use. Suave Studio's choice: kept in memory with the
     /// instance only, not in the project (spec: ui/plugin-window.md "Spare state").
     pub spare: Option<Vec<u8>>,
     /// "Display preset name in preset selector" unticked: its window's Presets box shows no preset name.
@@ -334,7 +334,7 @@ pub struct Plugins {
     /// Only those whose channel or slot went (`keep`); an undo that brings it back hosts it again from here
     /// (`App::follow_ids`); the oldest go past `STASH_MAX`.
     pub stash: Vec<(os_model::Id, bool, String, Vec<u8>)>,
-    /// A plugin menu's Scaling ▸ (Lemon Studio's design, session only), by `hosted` key: the scale its window and
+    /// A plugin menu's Scaling ▸ (Suave Studio's design, session only), by `hosted` key: the scale its window and
     /// editor are drawn at instead of the program's (`scale_for`).
     pub editor_scales: BTreeMap<usize, f32>,
     /// The containers playing mixer slots, by `fx_key` (`crate::container`).
@@ -348,7 +348,7 @@ pub struct Plugins {
 /// How many gone instances `Plugins::stash` keeps.
 const STASH_MAX: usize = 64;
 
-/// Lemon Sampler compiled into Lemon Studio and hosted through its own CLAP entry, so sampler channels never depend on
+/// Lemon Sampler compiled into Suave Studio and hosted through its own CLAP entry, so sampler channels never depend on
 /// finding a `.clap` file (spec: plugins/lemon-sampler.md §7); Lemon Trio, Citrus, Smith, Lemon Slicer and Lemon Drum
 /// Sampler likewise (spec: plugins/lemon-3x-osc.md §6, plugins/citrus.md, plugins/smith.md, plugins/lemon-slicer.md §6,
 /// plugins/lemon-drum-sampler.md §4).
@@ -370,7 +370,7 @@ pub fn builtin() -> Vec<Available> {
 
 /// Lemon Parametric EQ, Pulp Filter and Press, compiled in the same way (`FILE_MAPPED`): offered for every mixer slot,
 /// and they play the slots a project saved with the original EQ, Love Philter and Maximus (spec:
-/// plugins/lemon-parametric-eq-2.md §8, plugins/lemon-pulp-filter.md §6, plugins/lemon-press.md §6). Then Lemon Studio's other effects (`LINKED_EFFECTS`), compiled in too, so
+/// plugins/lemon-parametric-eq-2.md §8, plugins/lemon-pulp-filter.md §6, plugins/lemon-press.md §6). Then Suave Studio's other effects (`LINKED_EFFECTS`), compiled in too, so
 /// they need no plugin file either.
 pub fn builtin_effects() -> Vec<Available> {
     const N: usize = FILE_MAPPED.len() + LINKED_EFFECTS.len();
@@ -1173,7 +1173,7 @@ impl Plugins {
         *link = match p.open_editor(w.area(), scale) {
             Ok(size) => fit_editor(w, size, scale),
             Err(e) => {
-                eprintln!("lemonstudio: plugin editor at the new scale: {e}");
+                eprintln!("suavestudio: plugin editor at the new scale: {e}");
                 None
             }
         };
@@ -1462,7 +1462,7 @@ impl Plugins {
 /// What the user is told when instance `name` stopped after exception `code`.
 fn stopped_message(name: &str, code: u32, effect: bool) -> String {
     let now = if effect { "its slot passes the sound through" } else { "its channel is silent" };
-    format!("{}: {now}. Save your project and restart Lemon Studio to use it again", os_host::guard::stopped_text(name, code))
+    format!("{}: {now}. Save your project and restart Suave Studio to use it again", os_host::guard::stopped_text(name, code))
 }
 
 /// Sizes window `w` to its freshly opened editor (`size` in device px at `scale`). A Lemon plugin answers the host
@@ -1525,11 +1525,11 @@ pub fn retired_count() -> usize {
     RETIRED.with(|r| r.borrow().len())
 }
 
-/// Name of Lemon Studio's sampler plugin: it plays and edits every sampler channel (spec: plugins/lemon-sampler.md §7).
+/// Name of Suave Studio's sampler plugin: it plays and edits every sampler channel (spec: plugins/lemon-sampler.md §7).
 pub const LEMON_SAMPLER: &str = "Lemon Sampler";
-/// Name of Lemon Studio's parametric EQ plugin.
+/// Name of Suave Studio's parametric EQ plugin.
 pub const LEMON_EQ: &str = "Lemon Parametric EQ";
-/// Lemon Studio's effects compiled in besides the EQ (`builtin_effects`, in this order). They have no file plugin of
+/// Suave Studio's effects compiled in besides the EQ (`builtin_effects`, in this order). They have no file plugin of
 /// their own to be stored as, so a project stores them wrapped, as it stored their plugin files
 /// (`project_plugins::is_wrapped`).
 pub const LINKED_EFFECTS: [&str; 18] = [
@@ -1552,33 +1552,33 @@ pub const LINKED_EFFECTS: [&str; 18] = [
     LEMON_VOCODER,
     LEMON_DROP,
 ];
-/// Lemon Studio's effects compiled in that a project stores under the FL plugin they recreate, with that plugin's
+/// Suave Studio's effects compiled in that a project stores under the FL plugin they recreate, with that plugin's
 /// state (`new_slot`, `store_builtin_states`), so they are never saved wrapped.
 pub const FILE_MAPPED: [&str; 3] = [LEMON_EQ, PULP_FILTER, PRESS];
-/// Name of Lemon Peak Controller, Lemon Studio's peak follower and LFO controller: its outputs drive the project's links
+/// Name of Lemon Peak Controller, Suave Studio's peak follower and LFO controller: its outputs drive the project's links
 /// (spec: plugins/lemon-peak-controller.md).
 pub const LEMON_PEAK_CONTROLLER: &str = "Lemon Peak Controller";
-/// Name of Lemon Formula Controller, Lemon Studio's formula controller: its output drives the project's links (spec:
+/// Name of Lemon Formula Controller, Suave Studio's formula controller: its output drives the project's links (spec:
 /// plugins/lemon-formula-controller.md).
 pub const LEMON_FORMULA_CONTROLLER: &str = "Lemon Formula Controller";
-/// Name of Lemon Vocoder, Lemon Studio's vocoder (spec: plugins/lemon-vocoder.md).
+/// Name of Lemon Vocoder, Suave Studio's vocoder (spec: plugins/lemon-vocoder.md).
 pub const LEMON_VOCODER: &str = "Lemon Vocoder";
 /// The plugin name a project file stores for Vocodex (file-format identifier, kept for interop): slots with it are
 /// played and edited by Lemon Vocoder (spec: plugins/lemon-vocoder.md §6).
 pub const VOCODEX_FILE_NAME: &str = "Vocodex";
-/// Name of Lemon Drop, Lemon Studio's audio visualizer (spec: plugins/lemon-drop.md).
+/// Name of Lemon Drop, Suave Studio's audio visualizer (spec: plugins/lemon-drop.md).
 pub const LEMON_DROP: &str = lemon_drop::NAME;
 /// The plugin name a project file stores for Wave Candy (file-format identifier, kept for interop): slots with it are
 /// shown by Lemon Drop (spec: plugins/lemon-drop.md "Projects").
 pub const WAVE_CANDY_FILE_NAME: &str = "Wave Candy";
-/// Name of Tesla, Lemon Studio's audio editor and recorder (spec: plugins/tesla/README.md).
+/// Name of Tesla, Suave Studio's audio editor and recorder (spec: plugins/tesla/README.md).
 pub const TESLA: &str = "Tesla";
-/// Name of Pulp Filter, Lemon Studio's pattern-controlled multi-filter (spec: plugins/lemon-pulp-filter.md).
+/// Name of Pulp Filter, Suave Studio's pattern-controlled multi-filter (spec: plugins/lemon-pulp-filter.md).
 pub const PULP_FILTER: &str = "Pulp Filter";
 /// The plugin name a project file stores for Love Philter (file-format identifier, kept for interop): slots with it
 /// are played and edited by Pulp Filter (spec: plugins/lemon-pulp-filter.md §6).
 pub const LOVE_PHILTER_FILE_NAME: &str = "Fruity Love Philter";
-/// Name of Press, Lemon Studio's multiband maximiser (spec: plugins/lemon-press.md).
+/// Name of Press, Suave Studio's multiband maximiser (spec: plugins/lemon-press.md).
 pub const PRESS: &str = "Press";
 /// The plugin name a project file stores for Maximus (file-format identifier, kept for interop): slots with it are
 /// played and edited by Press (spec: plugins/lemon-press.md §6).
@@ -2104,7 +2104,7 @@ fn sample_params(sound: &os_model::ChannelSound, clip: bool) -> Vec<(&'static st
         ("f_cut", f(sound.cutoff.clamp(0, 256) as f32 / 256.0)),
         ("f_res", f(sound.resonance.clamp(0, 256) as f32 / 256.0)),
         ("f_type", json!({ "i32": sound.filter_type.clamp(0, 7) })),
-        // Lemon Sampler's list holds modes 0 to 5: mode 6 (valid only as stored data) plays as mode 0 (Lemon Studio).
+        // Lemon Sampler's list holds modes 0 to 5: mode 6 (valid only as stored data) plays as mode 0 (Suave Studio).
         ("declick", json!({ "i32": if sound.declick <= 5 { i32::from(sound.declick) } else { 0 } })),
     ];
     match sound.sampler_flags {
@@ -2297,7 +2297,7 @@ mod tests {
     }
 
     /// Plugin editors draw at the window's DPI scale and follow a scale change (spec: ui/ui-scaling.md §3). Opens real
-    /// windows: `cargo test -p os-app --bin lemonstudio plugin_editors_follow_the_scale -- --ignored`.
+    /// windows: `cargo test -p os-app --bin suavestudio plugin_editors_follow_the_scale -- --ignored`.
     #[test]
     #[ignore]
     fn plugin_editors_follow_the_scale() {
@@ -2360,7 +2360,7 @@ mod tests {
 
     /// The built-in Lemon Parametric EQ in a mixer slot window: the frame without a strip, the editor inside it, and a
     /// click on a band's switch reaching the plugin state.
-    /// `OS_SHOT_DIR=.. cargo test -p os-app --bin lemonstudio eq_window_shots -- --ignored`
+    /// `OS_SHOT_DIR=.. cargo test -p os-app --bin suavestudio eq_window_shots -- --ignored`
     #[test]
     #[ignore]
     fn eq_window_shots() {
@@ -2387,7 +2387,7 @@ mod tests {
     }
 
     /// Lemon Trio in its window: a wheel turn on a knob changes the plugin's value AND the picture (spec:
-    /// plugins/lemon-3x-osc.md §5). `OS_SHOT_DIR=.. cargo test -p os-app --bin lemonstudio osc3_window_redraws -- --ignored`
+    /// plugins/lemon-3x-osc.md §5). `OS_SHOT_DIR=.. cargo test -p os-app --bin suavestudio osc3_window_redraws -- --ignored`
     #[test]
     #[ignore]
     fn osc3_window_redraws() {
@@ -2439,7 +2439,7 @@ mod tests {
 
     /// The built-in Citrus's editor in its window: the wheel on SOFTEN and a right click on a matrix cell edit the
     /// Sytrus state the channel saves (spec: plugins/citrus.md §6).
-    /// `OS_SHOT_DIR=.. cargo test -p os-app --bin lemonstudio citrus_window_edits -- --ignored`
+    /// `OS_SHOT_DIR=.. cargo test -p os-app --bin suavestudio citrus_window_edits -- --ignored`
     #[test]
     #[ignore]
     fn citrus_window_edits() {
@@ -2479,7 +2479,7 @@ mod tests {
 
     /// The built-in Smith's editor in its window: the wheel on LEVEL and a click on the filter's HP edit the Ogun state
     /// the channel saves (spec: plugins/smith.md).
-    /// `OS_SHOT_DIR=.. cargo test -p os-app --bin lemonstudio smith_window_edits -- --ignored`
+    /// `OS_SHOT_DIR=.. cargo test -p os-app --bin suavestudio smith_window_edits -- --ignored`
     #[test]
     #[ignore]
     fn smith_window_edits() {
@@ -2896,7 +2896,7 @@ mod tests {
     /// mouse drag in it (`OS_VST2_DRAG=x,y` in editor pixels as it first opens, default the middle) must reach the app
     /// as an edit. The window first opens at the monitor's scale, as in the app (whose DPI awareness the test takes).
     /// Moves the desktop cursor. Screenshots go to `OS_SHOT_DIR` when it is set.
-    /// `OS_VST2=<plugin dll> cargo test -p os-app --bin lemonstudio vst2_editor_scales -- --ignored --nocapture`
+    /// `OS_VST2=<plugin dll> cargo test -p os-app --bin suavestudio vst2_editor_scales -- --ignored --nocapture`
     #[test]
     #[ignore]
     fn vst2_editor_scales() {
@@ -3612,8 +3612,8 @@ mod tests {
         assert_eq!(crate::mixer::slot_name(&b.state, 3, 2).as_deref(), Some("Lemon Parametric EQ"));
     }
 
-    /// VST3 editors inside Lemon Studio's plugin frame, moved off every screen and captured with PrintWindow:
-    /// `OS_SHOT_DIR=<dir> cargo test -p os-app --bin lemonstudio vst3_window_shots -- --ignored`.
+    /// VST3 editors inside Suave Studio's plugin frame, moved off every screen and captured with PrintWindow:
+    /// `OS_SHOT_DIR=<dir> cargo test -p os-app --bin suavestudio vst3_window_shots -- --ignored`.
     #[test]
     #[ignore]
     fn vst3_window_shots() {
@@ -3649,9 +3649,9 @@ mod tests {
         }
     }
 
-    /// The user's installed FL native effects show their own editors inside Lemon Studio's plugin frame (spec
+    /// The user's installed FL native effects show their own editors inside Suave Studio's plugin frame (spec
     /// plugins/fruity-abi.md, "Editors"): frame moved off every screen, captured with PrintWindow, closed and opened
-    /// again. Loads FL DLLs in-process, so ignored: `OS_SHOT_DIR=<dir> cargo test -p os-app --bin lemonstudio
+    /// again. Loads FL DLLs in-process, so ignored: `OS_SHOT_DIR=<dir> cargo test -p os-app --bin suavestudio
     /// native_window_shots -- --ignored` (shots only when OS_SHOT_DIR is set). Skips without FL.
     #[test]
     #[ignore]
@@ -3694,7 +3694,7 @@ mod tests {
     /// One installed native effect (`OS_NATIVE_ONE=<folder name>`) through the app's whole path: created and
     /// activated at the device rate, rendered on an audio thread while its editor is open, state saved and restored,
     /// closed and dropped. Loads FL DLLs in-process, so ignored; run once per plugin in its own process:
-    /// `OS_NATIVE_ONE="Fruity Balance" cargo test -p os-app --bin lemonstudio native_effect_lifecycle -- --ignored`.
+    /// `OS_NATIVE_ONE="Fruity Balance" cargo test -p os-app --bin suavestudio native_effect_lifecycle -- --ignored`.
     #[test]
     #[ignore]
     fn native_effect_lifecycle() {
@@ -3757,7 +3757,7 @@ mod tests {
     /// host on (`App::host_native`, spec plugins/fruity-abi.md "Opened projects"): prints each plugin channel and filled
     /// slot with what became of it (hosted, hosted but keeping the file's state, not installed, did not start), then
     /// renders a few blocks through every instance. Loads FL DLLs in-process: ignored, run alone on a hidden desktop:
-    /// `OS_NATIVE_FLP="x.flp" cargo test -p os-app --bin lemonstudio native_plugins_of_an_opened_project -- --ignored --nocapture`.
+    /// `OS_NATIVE_FLP="x.flp" cargo test -p os-app --bin suavestudio native_plugins_of_an_opened_project -- --ignored --nocapture`.
     #[test]
     #[ignore]
     fn native_plugins_of_an_opened_project() {
@@ -3813,7 +3813,7 @@ mod tests {
     /// create it on the new channel, and an export of a pattern with one C5 on that channel has the note at its pitch,
     /// centred (spec plugins/fruity-abi.md, "Voices"). Loads FL DLLs in-process and sets `OPENSTUDIO_NATIVE`, so
     /// ignored; run in its own process:
-    /// `OS_NATIVE_ONE="Harmor" cargo test -p os-app --bin lemonstudio native_generator_from_the_rack_menu -- --ignored`.
+    /// `OS_NATIVE_ONE="Harmor" cargo test -p os-app --bin suavestudio native_generator_from_the_rack_menu -- --ignored`.
     /// The test process may then crash while it exits: some plugins fail in their own shutdown once the thread that
     /// created them has ended (here the test's thread; the app creates them on its main thread, spec "Threads").
     #[test]
@@ -3882,7 +3882,7 @@ mod tests {
     /// row, a note played on an audio thread while its editor is open (spec plugins/fruity-abi.md, "Voices"), state
     /// saved and restored, closed and dropped. Prints the note's peak and whether it ended after its note off. Loads FL
     /// DLLs in-process, so ignored; run once per plugin in its own process:
-    /// `OS_NATIVE_ONE="3x Osc" cargo test -p os-app --bin lemonstudio native_generator_lifecycle -- --ignored`.
+    /// `OS_NATIVE_ONE="3x Osc" cargo test -p os-app --bin suavestudio native_generator_lifecycle -- --ignored`.
     #[test]
     #[ignore]
     fn native_generator_lifecycle() {
@@ -4126,7 +4126,7 @@ mod tests {
         let engine = fx.clone();
         std::thread::spawn(move || engine.lock().unwrap().process_fx(48000, &mut [0.5; 8], &mut [0.5; 8])).join().unwrap();
         let told: Vec<String> = pl.idle(|_| None).into_iter().filter_map(|r| if let Request::Stopped(k, t) = r { Some(format!("{k}: {t}")) } else { None }).collect();
-        assert_eq!(told, [format!("{key}: Faulty stopped after a memory error: its slot passes the sound through. Save your project and restart Lemon Studio to use it again")]);
+        assert_eq!(told, [format!("{key}: Faulty stopped after a memory error: its slot passes the sound through. Save your project and restart Suave Studio to use it again")]);
         assert!(!pl.idle(|_| None).iter().any(|r| matches!(r, Request::Stopped(..))), "told once");
         let (mut l, mut r) = ([0.5f32; 8], [0.5f32; 8]);
         fx.lock().unwrap().process_fx(48000, &mut l, &mut r);
@@ -4136,7 +4136,7 @@ mod tests {
 
     /// Third-party effects added to mixer slots with their windows open while a pattern plays, then removed one by
     /// one, round after round. `OS_VST3_FX=<bundle>;<bundle>` (two effects whose editors run their own message
-    /// handling), `OS_ROUNDS` (default 6): `cargo test -p os-app --bin lemonstudio effect_churn -- --ignored`.
+    /// handling), `OS_ROUNDS` (default 6): `cargo test -p os-app --bin suavestudio effect_churn -- --ignored`.
     #[test]
     #[ignore]
     fn effect_churn() {
@@ -4211,7 +4211,7 @@ mod tests {
     /// The limit and the reopening place with real windows (spec: as above): a detached window moved, closed and
     /// reopened comes back where it was; of 26 Lemon Parametric EQ windows the first opened closes, its plugin still
     /// hosted; without the check there is no limit. Opens real windows:
-    /// `cargo test -p os-app --bin lemonstudio editor_limit_and_reopen_place -- --ignored`
+    /// `cargo test -p os-app --bin suavestudio editor_limit_and_reopen_place -- --ignored`
     #[test]
     #[ignore]
     fn editor_limit_and_reopen_place() {
@@ -4312,7 +4312,7 @@ mod slot_tests {
     /// A UI call holding a plugin 3 ms every 40 ms beside an audio thread that processes it every 5.33 ms (256 frames at
     /// 48 kHz) and gives up after waiting 2 ms, as the engine does: taken at any moment it makes the plugin late now and
     /// then; taken between two blocks (`lock_between_blocks`), never. Timing on the real clock for 3 s per way:
-    /// `cargo test -p os-app --bin lemonstudio long_ui_calls_between_blocks -- --ignored --nocapture`.
+    /// `cargo test -p os-app --bin suavestudio long_ui_calls_between_blocks -- --ignored --nocapture`.
     #[test]
     #[ignore]
     fn long_ui_calls_between_blocks_make_no_plugin_late() {

@@ -1,12 +1,12 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Lemon Studio audio engine.
+//! Suave Studio audio engine.
 //!
 //! - [`sample`]: decoding and resolving sample files.
 //! - [`laws`]: gain, pan and pitch laws measured from FL Studio.
-//! - [`effects`]: Lemon Studio's mixer-slot effects (EQ, limiter, reverb, delay, soft clipper, fast distortion,
+//! - [`effects`]: Suave Studio's mixer-slot effects (EQ, limiter, reverb, delay, soft clipper, fast distortion,
 //!   balance, stereo enhancer, transient processor, chorus, stereo shaper, flanger, phaser, peak controller).
 //! - [`formula`]: links' mapping formulas.
 //! - [`clock`]: the sequencer's tick clock (ticks to samples).

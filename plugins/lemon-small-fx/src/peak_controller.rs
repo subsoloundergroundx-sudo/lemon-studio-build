@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Lemon Peak Controller's settings and editor (a recreation of FL's Fruity Peak Controller): the peak follower's four
 //! knobs, the LFO's five and its shape, the Ramp and Mute switches. The plugin itself (`plugins/lemon-peak-controller`)
@@ -100,7 +100,7 @@ const CONTROLS: [Control; 12] = [
 pub const SPEC: &Spec = &Spec {
     name: "Lemon Peak Controller",
     word: "PEAK CONTROLLER",
-    about: "Lemon Studio's peak controller",
+    about: "Suave Studio's peak controller",
     settings: &SETTINGS,
     version: None,
     any_version: false,
@@ -156,7 +156,7 @@ fn percent(x: f64) -> String {
     format!("{:.0}%", if x.abs() < 0.5 { 0.0 } else { x })
 }
 
-/// Value texts (spec §3, Lemon Studio's choice): levels and the phase as shares, the volumes as the factor they give
+/// Value texts (spec §3, Suave Studio's choice): levels and the phase as shares, the volumes as the factor they give
 /// the follower or the LFO, tensions and the decay as shares of their ends, the speed as the LFO's period.
 fn text(k: usize, v: i32) -> String {
     match k {

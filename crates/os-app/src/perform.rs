@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Performance mode (spec: ui/performance-mode.md): the arranger's time before the Start marker is a grid of clips
 //! launched while the song plays. A launched clip plays as copies of itself placed on its track from the time it
@@ -15,7 +15,7 @@ use crate::app::State;
 use crate::app::App;
 use crate::playlist::{arr_mut, clips, markers, start_marker, to_src, track_info, window};
 
-/// How far ahead of its start a launched clip's copies are placed, in bars of 4 beats (Lemon Studio's design: the
+/// How far ahead of its start a launched clip's copies are placed, in bars of 4 beats (Suave Studio's design: the
 /// engine plays what it is given; a trigger, a stop or an edit places them again).
 const AHEAD_BARS: u32 = 256;
 
@@ -86,7 +86,7 @@ fn ppq(s: &State) -> u32 {
 }
 
 /// The zone's columns: where each starts (§2). The time markers before the Start marker start them; without any,
-/// every bar does. Lemon Studio: what lies before the first marker belongs to the first column.
+/// every bar does. Suave Studio: what lies before the first marker belongs to the first column.
 pub fn columns(s: &State) -> Vec<u32> {
     let Some(z) = zone(s) else { return Vec::new() };
     let mut at: Vec<u32> = markers(s).iter().filter(|m| m.kind != TimeMarker::START && m.position < z).map(|m| m.position).collect();
@@ -302,7 +302,7 @@ fn trigger_slot(s: &mut State, track: u16, col: usize, now: Option<u32>, instant
 }
 
 /// The Trigger sync unit (§3, §4): the track's `sync` setting for a clip of `len` ticks, or with note 127 held the
-/// global snap (Lemon Studio's reading of the manual's "Global Snap": Line and Cell count as a beat, (none) as no sync).
+/// global snap (Suave Studio's reading of the manual's "Global Snap": Line and Cell count as a beat, (none) as no sync).
 fn sync_unit(s: &State, sync: u8, len: u32) -> Option<u32> {
     use crate::playlist::Snap;
     if !s.playlist.perform.snap {
@@ -572,7 +572,7 @@ fn release_track(s: &mut State, track: u16, now: Option<u32>) {
     }
 }
 
-/// Recording a performance (§3b, Lemon Studio's design): with Record armed, when the song stops, what each launched track
+/// Recording a performance (§3b, Suave Studio's design): with Record armed, when the song stops, what each launched track
 /// played after the Start marker up to `stop` becomes ordinary clips on its track, a clip a pass, the last cut where
 /// it fell silent. On such a track the clips starting in the recorded stretch go and one running into it ends where it
 /// starts. One undo step ("Recorded items"); what was launched is over. Returns the clips made.
@@ -651,7 +651,7 @@ impl Default for MarkerForm {
 }
 
 impl MarkerForm {
-    /// The values the boxes' lists offer (Lemon Studio's ranges; the original's were not measured).
+    /// The values the boxes' lists offer (Suave Studio's ranges; the original's were not measured).
     pub const COUNTS: std::ops::RangeInclusive<u8> = 1..=64;
     pub const SPACINGS: std::ops::RangeInclusive<u8> = 1..=16;
 }
@@ -726,7 +726,7 @@ impl App {
 }
 
 /// The project as played (§3): the zone silent, each launched clip's passes on its track, and that track's own clips
-/// silent while they play (Lemon Studio's design).
+/// silent while they play (Suave Studio's design).
 pub fn apply(s: &State, p: &mut Project) {
     let Some(z) = zone(s) else { return };
     let Some(a) = p.arrangement_mut() else { return };

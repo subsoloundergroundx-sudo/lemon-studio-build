@@ -1,6 +1,6 @@
 [package]
 name = "smith"
-description = "Smith: Lemon Studio's additive synthesizer as a VST3 / CLAP plugin"
+description = "Smith: Suave Studio's additive synthesizer as a VST3 / CLAP plugin"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -10,7 +10,7 @@ crate-type = ["cdylib", "lib"]
 doctest = false
 
 [features]
-# Compiled into Lemon Studio: no exported plugin entry points (they would clash with the other built-in plugins).
+# Compiled into Suave Studio: no exported plugin entry points (they would clash with the other built-in plugins).
 linked = []
 
 [dependencies]

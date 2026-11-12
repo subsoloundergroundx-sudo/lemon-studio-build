@@ -1,7 +1,7 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // Copyright (C) 2026 thacer13
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! "Enter value...": the value box of the knob and parameter menus. It is the playlist's inline text box
 //! (`EditTarget::TypeIn`) drawn as FL's value box, reading the text in the knob's own unit or as a normalized value.
@@ -24,12 +24,12 @@ pub enum Target {
     /// §2.6).
     Latency(u16, bool, LatUnit),
     /// The mixer track box of the channel on rack row `.0`, typed as a track number, 0 or "Master" for the master (Lemon
-    /// Studio's design: spec ui/type-in-value.md "Lemon Studio").
+    /// Studio's design: spec ui/type-in-value.md "Suave Studio").
     RackTrack(usize),
-    /// The mute LED of the channel on rack row `.0`: "On" (playing) or "Off" (muted) (Lemon Studio's design, as above).
+    /// The mute LED of the channel on rack row `.0`: "On" (playing) or "Off" (muted) (Suave Studio's design, as above).
     RackLed(usize),
     /// The wet (`true`) or dry level of member `.2` (its id) of the container in slot `.1` of mixer track `.0`, as a
-    /// percent (Lemon Studio's design: `crate::container`).
+    /// percent (Suave Studio's design: `crate::container`).
     Member(u16, u8, u32, bool),
     /// Parameter `.3` of member `.2` (its id) of the container in slot `.1` of mixer track `.0`: a plugin parameter
     /// named by what a project keeps, for remote control links (`crate::params::link_target`).
@@ -287,7 +287,7 @@ fn set(s: &mut State, t: Target, v: f64) {
     }
 }
 
-/// The 0..1 position of a rack row's mixer track box or LED, for Copy value and Paste value (Lemon Studio's design):
+/// The 0..1 position of a rack row's mixer track box or LED, for Copy value and Paste value (Suave Studio's design):
 /// the track over the highest insert, the LED 0 (off) or 1 (on). `None` for the other targets, which copy their knob.
 pub(crate) fn position(s: &State, t: Target) -> Option<f64> {
     let v = get(s, t)?;

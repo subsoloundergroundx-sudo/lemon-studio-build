@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! A test plugin built into the test binary: one mono input port and one mono output port, as DPF's Kars has its
 //! output. Its output is half its input plus 0.25 (so an instrument call is heard too), and it records the channel
@@ -23,7 +23,7 @@ use clap_sys::version::CLAP_VERSION;
 pub static SEEN_IN: AtomicU32 = AtomicU32::new(u32::MAX);
 pub static SEEN_OUT: AtomicU32 = AtomicU32::new(u32::MAX);
 
-pub const ID: &CStr = c"org.lemonstudio.test.mono";
+pub const ID: &CStr = c"org.suavestudio.test.mono";
 
 struct Shared<T>(T);
 // SAFETY: read-only tables of static strings.
@@ -35,7 +35,7 @@ static DESC: Shared<clap_plugin_descriptor> = Shared(clap_plugin_descriptor {
     clap_version: CLAP_VERSION,
     id: ID.as_ptr(),
     name: c"Mono Test".as_ptr(),
-    vendor: c"Lemon Studio".as_ptr(),
+    vendor: c"Suave Studio".as_ptr(),
     url: c"".as_ptr(),
     manual_url: c"".as_ptr(),
     support_url: c"".as_ptr(),

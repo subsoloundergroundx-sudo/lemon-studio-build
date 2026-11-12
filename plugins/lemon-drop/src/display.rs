@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The display: the glass box (background, punches, border, bevel or glossy reflection, the mirror image under it),
 //! the title, and the mode's picture (oscilloscope, spectrum, meter, vectorscope) in the state's 28 colours.

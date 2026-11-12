@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Renders the Lemon Parametric EQ editor offscreen:
 //! `cargo run -p lemon-parametric-eq-2 --example eq_shot -- out.png [default|demo] [x,y] [spectrum|heatmap]`.

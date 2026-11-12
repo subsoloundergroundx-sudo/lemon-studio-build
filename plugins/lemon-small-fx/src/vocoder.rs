@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Lemon Vocoder's settings and editor (a recreation of FL's Vocodex): the mixer's levels and filters, the envelope
 //! follower, the bands and the inputs. The plugin itself (`plugins/lemon-vocoder`) is not a [`crate::SmallFx`]: it has
@@ -165,7 +165,7 @@ const CONTROLS: [Control; 17] = [
 pub const SPEC: &Spec = &Spec {
     name: "Lemon Vocoder",
     word: "VOCODER",
-    about: "Lemon Studio's vocoder",
+    about: "Suave Studio's vocoder",
     settings: &SETTINGS,
     version: None,
     any_version: false,
@@ -218,7 +218,7 @@ fn level_db(v: i32) -> String {
 }
 
 /// Value texts (spec §3): the original's where it was read (levels in dB, frequencies in whole hertz with Off at the
-/// knob's end, times in ms, the noise and the band width in percent), Lemon Studio's for the inputs.
+/// knob's end, times in ms, the noise and the band width in percent), Suave Studio's for the inputs.
 fn text(k: usize, v: i32) -> String {
     match k {
         WET => crate::params::db_text_fine(dsp::wet(v) as f32),
@@ -339,7 +339,7 @@ mod tests {
         assert_eq!(LR_X0 - (IN_X1 + 1.0), GAP);
     }
 
-    /// The saved state is the original's whole state: a new instance's is FL 2026's default (with Lemon Studio's
+    /// The saved state is the original's whole state: a new instance's is FL 2026's default (with Suave Studio's
     /// inputs), the settings read from and write to their ints, and everything else is kept.
     #[test]
     fn the_state_is_the_originals() {

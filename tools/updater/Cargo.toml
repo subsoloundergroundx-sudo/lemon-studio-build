@@ -1,12 +1,12 @@
 [package]
 name = "updater"
-description = "Lemon Studio's updater: checks a release channel for a newer build, downloads it and puts it in place"
+description = "Suave Studio's updater: checks a release channel for a newer build, downloads it and puts it in place"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
 [[bin]]
-name = "lemonstudio-updater"
+name = "suavestudio-updater"
 path = "src/main.rs"
 
 [dependencies]

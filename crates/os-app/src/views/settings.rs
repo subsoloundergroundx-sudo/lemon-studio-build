@@ -1,7 +1,7 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // Copyright (C) 2026 Samrat Dutta
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Settings window (OPTIONS > MIDI / Audio / General / File / Theme settings, Project settings, Project info,
 //! Debugging log; F10 / F11): eleven tabs of grouped controls. The controls that work today are listed in `LIVE` and
@@ -233,7 +233,7 @@ pub const TABS: [(&str, &str, u8); 11] = [
 ];
 pub const MIDI: usize = 0;
 pub const AUDIO: usize = 1;
-/// Lemon Studio's own page (FL has none): the recording settings, spec ui/settings.md "Recording".
+/// Suave Studio's own page (FL has none): the recording settings, spec ui/settings.md "Recording".
 pub const RECORDING: usize = 2;
 pub const GENERAL: usize = 3;
 pub const FILE: usize = 4;
@@ -321,7 +321,7 @@ fn update_lines() -> Vec<Row> {
 /// MIDI: lists the devices again (`App::midi_refresh`); Update MIDI scripts stays greyed with its reason.
 pub const REFRESH_MIDI: &str = "Refresh device list";
 pub const UPDATE_SCRIPTS: &str = "Update MIDI scripts";
-const NO_SCRIPTS: &str = "Lemon Studio has no MIDI scripts";
+const NO_SCRIPTS: &str = "Suave Studio has no MIDI scripts";
 /// MIDI: Performance mode MIDI channel stays greyed with its reason.
 
 /// `LIVE`, and the checks declared in `crate::prefs`.
@@ -339,14 +339,14 @@ pub const OUTPUT_DEVICE: &str = "Output device";
 pub const INPUT_DEVICE: &str = "Input device";
 pub const SAMPLE_RATE: &str = "Sample rate (Hz)";
 pub const BUFFER_LENGTH: &str = "Buffer length";
-/// Windows devices: shared mode, or exclusive mode with the device to Lemon Studio alone (spec:
+/// Windows devices: shared mode, or exclusive mode with the device to Suave Studio alone (spec:
 /// audio/wasapi-low-latency.md 4.2); its menu's two choices; its hint under an ASIO driver, which has no such mode.
 /// Linux: shared mode plays through the sound server (PulseAudio or PipeWire), exclusive mode opens an ALSA device
 /// itself (`audio_cfg::host`).
 pub const MODE: &str = "Mode";
 pub const MODE_SHARED: &str = "Shared (other programs play too)";
 #[cfg(not(target_os = "linux"))]
-pub const MODE_EXCLUSIVE: &str = "Exclusive (Lemon Studio alone, smaller buffers)";
+pub const MODE_EXCLUSIVE: &str = "Exclusive (Suave Studio alone, smaller buffers)";
 #[cfg(target_os = "linux")]
 pub const MODE_EXCLUSIVE: &str = "Exclusive (ALSA directly, past the sound server)";
 /// Linux: as a client of the JACK server (`audio_cfg::AudioCfg::jack`).
@@ -639,15 +639,15 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
                         let device = st.audio.device.as_deref().unwrap_or("the default device");
                         let alone = exclusive.then(|| {
                             let line = if cfg!(windows) {
-                                format!("Other programs can't play on {device} while Lemon Studio has it open.")
+                                format!("Other programs can't play on {device} while Suave Studio has it open.")
                             } else {
-                                format!("Other programs can't play on {device} while Lemon Studio has it open through ALSA (it lets go once nothing plays).")
+                                format!("Other programs can't play on {device} while Suave Studio has it open through ALSA (it lets go once nothing plays).")
                             };
                             Text(line, true)
                         });
                         // JACK: its server sets the rate and buffer length; the ports connect to the system's own.
                         let jack = st.audio.jack().then(|| {
-                            Text("Lemon Studio plays as a JACK client at the server's rate and buffer length (set them in the server, e.g. qjackctl); its ports connect to the system playback and capture ports. With no JACK server running it plays as in shared mode.".into(), true)
+                            Text("Suave Studio plays as a JACK client at the server's rate and buffer length (set them in the server, e.g. qjackctl); its ports connect to the system playback and capture ports. With no JACK server running it plays as in shared mode.".into(), true)
                         });
                         std::iter::once(mode).chain(alone).chain(jack).collect()
                     } else {
@@ -694,7 +694,7 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
                 ]),
             ]
         }
-        // Lemon Studio's own page (spec: ui/settings.md "Recording"): every control is a `crate::prefs` declaration that
+        // Suave Studio's own page (spec: ui/settings.md "Recording"): every control is a `crate::prefs` declaration that
         // the Record button's menus, the toolbar's option buttons and the mixer's Disk recording menu share.
         RECORDING => {
             use crate::prefs as p;
@@ -769,7 +769,7 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
                 combo("100MB (default)", 110.0, "Project data size warning"),
             ]),
             gf("System", false, vec![Check(ASSOCIATE_CHECK, s.settings.assoc)]),
-            // FL's "Updates and privacy" without Send usage data and its More information button: Lemon Studio collects
+            // FL's "Updates and privacy" without Send usage data and its More information button: Suave Studio collects
             // nothing. The checks are `prefs::AUTO_CHECK_UPDATES` and `AUTO_DOWNLOAD_UPDATES` (`crate::update`; a
             // build from source does not update itself) (spec: ui/settings.md "General").
             gf("Updates", false, vec![
@@ -943,7 +943,7 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
         }
         DEBUG => {
             let mut lines = vec![
-                format!("Lemon Studio {}", crate::version::text()),
+                format!("Suave Studio {}", crate::version::text()),
                 format!("Project: {}", s.path.as_ref().map_or("(new project)".into(), |p| p.display().to_string())),
                 format!("Saved by: {}", s.project.saved_by),
                 format!("PPQ {}, tempo {:.3}", s.project.ppq, s.tempo),
@@ -965,9 +965,9 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
             g("", [
                 vec![
                     Gap(20.0),
-                    Big(format!("Lemon Studio {}", crate::version::staged())),
+                    Big(format!("Suave Studio {}", crate::version::staged())),
                     txt("A digital audio workstation written in Rust."),
-                    txt("Copyright (C) 2026 ItsAlphaNeon and the Lemon Studio contributors."),
+                    txt("Copyright (C) 2026 ItsAlphaNeon and the Suave Studio contributors."),
                     Buttons(vec![(WEBSITE, 80.0), (WIKI, 64.0), (SOURCE_CODE, 100.0)]),
                     Gap(10.0),
                 ],
@@ -989,7 +989,7 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
             .flatten()
             .collect()),
             g("Licence", vec![
-                Big("Lemon Studio needs no account.".into()),
+                Big("Suave Studio needs no account.".into()),
                 txt("It is free software: you can redistribute it and/or modify it under the terms"),
                 txt("of the GNU General Public License, version 3 or (at your option) any later version."),
                 txt("It comes with ABSOLUTELY NO WARRANTY. Licence: https://www.gnu.org/licenses/"),

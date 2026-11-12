@@ -1,6 +1,6 @@
 # Factory presets
 
-Presets that ship inside Lemon Studio. `build.rs` compiles every `.ospreset` file here into the program; they show
+Presets that ship inside Suave Studio. `build.rs` compiles every `.ospreset` file here into the program; they show
 in each plugin window's Presets box (under **Factory**), in the ◀ ▶ order after the user's own presets, and in the
 browser under **Plugin presets › <plugin> › Factory**. They are read-only: users cannot rename or delete them.
 
@@ -28,7 +28,7 @@ High cut = 40
 
 - Line 1 is exactly `OSPRESET 1`.
 - Line 2 is tab-separated `key=value` pairs. `plugin` is the plugin's shown name. `id` is its identity
-  (`Descriptor::uid`, e.g. `clap:org.lemonstudio.lemon-reverb`, `vst3:<32 hex digits>`). An empty `id` matches any
+  (`Descriptor::uid`, e.g. `clap:org.suavestudio.lemon-reverb`, `vst3:<32 hex digits>`). An empty `id` matches any
   plugin. `body=params` marks a parameter list.
 - Each further line is `<parameter name> = <value>`. The name is the parameter's name as the plugin reports it (the
   browser's Current project › Effects/Generators › plugin lists them). The value is in the range the plugin reports

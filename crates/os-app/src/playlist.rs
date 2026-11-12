@@ -1,7 +1,7 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // Copyright (C) 2026 thacer13
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Playlist state and editing: tools, clips, tracks, time markers, automation points, undo.
 // spec: ui/playlist.md; flp/events/playlist.md (clips, windows, markers); flp/events/automation.md
@@ -570,7 +570,7 @@ pub enum EditTarget {
     MixerName(u16),
     SlotName(u16, u8),
     /// The name of member `.2` (its id) of the container at place (`.0`, `.1`): a track and slot, or a rack row and
-    /// `container::CHANNEL` (Lemon Studio's design, `crate::container::rename`).
+    /// `container::CHANNEL` (Suave Studio's design, `crate::container::rename`).
     MemberName(u16, u8, u32),
     /// The mixer track menu's Insert multiple...: how many tracks to insert in front of this one.
     MixerInsert(u16),
@@ -633,10 +633,10 @@ pub struct PlaylistState {
     /// Song position (ticks): song playback starts here.
     pub pos: u32,
     /// The ▸ menu's Quantize song jumps (§7a): a move of the song position while the song plays waits for the next
-    /// beat (1), bar (2), 2, 4 or 8 bars (3 to 5); 0 = Off. Kept for the session only (Lemon Studio's choice).
+    /// beat (1), bar (2), 2, 4 or 8 bars (3 to 5); 0 = Off. Kept for the session only (Suave Studio's choice).
     pub jump_quantize: u8,
     /// Add key marker ▸ (§7a): the Root note radio (0 = C) and the scale last added (a place in `os_model::SCALES`,
-    /// −1 Default, −2 Black notes), which the list checks. Kept for the session only (Lemon Studio's choice).
+    /// −1 Default, −2 Black notes), which the list checks. Kept for the session only (Suave Studio's choice).
     pub key_root: u8,
     pub key_scale: i32,
     /// Time selection (ticks).
@@ -687,11 +687,11 @@ pub struct PlaylistState {
     pub perf_plus_scene: bool,
     /// A Performance mode MIDI note's velocity picks the slot's sub-clip (§3a).
     pub perf_velocity_subclips: bool,
-    /// Change icon... (Lemon Studio's design): the icon each channel or effect slot shows, for the session.
+    /// Change icon... (Suave Studio's design): the icon each channel or effect slot shows, for the session.
     pub icons: HashMap<IconOwner, crate::icons::Icon>,
 }
 
-/// Change icon... (Lemon Studio's design, spec: ui/plugin-window.md "Change icon"): the icons a channel or an effect slot
+/// Change icon... (Suave Studio's design, spec: ui/plugin-window.md "Change icon"): the icons a channel or an effect slot
 /// can show, by name.
 pub const ICONS: &[(&str, crate::icons::Icon)] = {
     use crate::icons::Icon::*;
@@ -712,7 +712,7 @@ pub const ICONS: &[(&str, crate::icons::Icon)] = {
 };
 
 /// The icon numbers of a project file (a channel's event 155, a mixer track's event 95) whose pictures [`ICONS`] has,
-/// and the icon each opens as (Lemon Studio's design, spec: ui/plugin-window.md "Change icon", the pictures in
+/// and the icon each opens as (Suave Studio's design, spec: ui/plugin-window.md "Change icon", the pictures in
 /// flp/events/mixer.md "Icon numbers"): a snare drum or a drum kit the drum, the piano keys the keys, the microphone,
 /// the waveform the wave, the note, a speaker (with a plug or without) the speaker, the jack cable the plug. Other
 /// numbers open with no icon.
@@ -1197,7 +1197,7 @@ pub fn source_for(s: &State, track: u16) -> ClipSource {
     track_info(s, track).and_then(|t| t.clip_lock).unwrap_or_else(|| source(s))
 }
 
-/// TOOLS ▸ Lock all tracks to their clips (Lemon Studio's design; spec: ui/playlist.md "Locking tracks to their
+/// TOOLS ▸ Lock all tracks to their clips (Suave Studio's design; spec: ui/playlist.md "Locking tracks to their
 /// clips"): each track of the arrangement whose clips all share one source is locked to it; a track without clips or
 /// with clips of several sources is left as it is. Returns (tracks locked, tracks skipped for mixed sources).
 pub fn lock_tracks(s: &mut State) -> (usize, usize) {
@@ -1275,7 +1275,7 @@ pub fn clip_tint(s: &State, src: ClipSource) -> Option<Rgb> {
 }
 
 /// A pastel of FL's audio-clip family (one component 0x68, one 0x7e, the third between), its hue from a hash of
-/// `seed` (a Lemon Studio choice for clips whose file has no colour).
+/// `seed` (a Suave Studio choice for clips whose file has no colour).
 pub fn pastel(seed: &str) -> Rgb {
     let h = seed.bytes().fold(2_166_136_261u32, |h, b| (h ^ u32::from(b)).wrapping_mul(16_777_619));
     let hue = (h % 360) as f32 / 60.0;
@@ -1537,7 +1537,7 @@ pub fn grid_snap(s: &State) -> Snap {
 const CATCH_PX: f32 = 7.0;
 
 /// What Events and Markers catch in the playlist: its time markers (measured), or the starts and ends of the
-/// arrangement's clips (`skip`: clips being dragged; Lemon Studio's reading of the piano roll's rule); the one nearest
+/// arrangement's clips (`skip`: clips being dragged; Suave Studio's reading of the piano roll's rule); the one nearest
 /// `tick` within 7 px.
 fn catch(s: &State, g: &PGeom, tick: f32, skip: &[usize]) -> Option<u32> {
     let targets: Vec<u32> = match s.playlist.snap {
@@ -2379,7 +2379,7 @@ pub fn add_clip_channel(s: &mut State, kind: ChannelKind) -> usize {
     row
 }
 
-/// ADD > Layer (spec: ui/add-clip-channels.md §4, Lemon Studio's design): a layer channel at the end of the rack named
+/// ADD > Layer (spec: ui/add-clip-channels.md §4, Suave Studio's design): a layer channel at the end of the rack named
 /// "Layer" (made unique), on the master, at full volume so its children keep their levels; its children are the
 /// channels selected in the rack, in rack order (FL's Set children, done at once). It becomes the only selected
 /// channel. One undo step. Returns the rack row.
@@ -2688,7 +2688,7 @@ pub fn options_menu(s: &State, x: f32, y: f32) -> Popup {
     Popup { x, y, items, sub: None, scroll: [0; 2] }
 }
 
-/// The ▸ menu's Time markers submenu (§7a), in FL's order. FL's Ctrl+T for Add auto is not bound: in Lemon Studio
+/// The ▸ menu's Time markers submenu (§7a), in FL's order. FL's Ctrl+T for Add auto is not bound: in Suave Studio
 /// Ctrl+T switches the typing keyboard. Add two... is greyed without a time selection, as in FL. Add one every and
 /// Add key marker open their lists as menus of their own (a submenu holds no submenus here).
 fn time_marker_items(s: &State) -> Vec<PItem> {
@@ -2875,10 +2875,10 @@ fn pick(app: &mut App, c: PickCmd, ch: u16) -> Option<String> {
     None
 }
 
-/// Edit sample... of a picker item (Lemon Studio's design; the original opens its audio editor): rack row `row`'s
+/// Edit sample... of a picker item (Suave Studio's design; the original opens its audio editor): rack row `row`'s
 /// sample goes into Tesla on the master track, its first Tesla when that holds no sample, else a new one in the first
 /// free slot, as Open capture in audio editor puts the retro audio capture there (spec: plugins/tesla/README.md
-/// "Recording into Tesla from Lemon Studio"). Tesla keeps the file's path; the channel keeps its sample as it was.
+/// "Recording into Tesla from Suave Studio"). Tesla keeps the file's path; the channel keeps its sample as it was.
 fn edit_sample(app: &mut App, row: usize) -> Option<String> {
     let path = app.state.project.channels.get(row)?.sample_path.clone().filter(|p| !p.is_empty())?;
     let file = std::path::PathBuf::from(crate::plugins::resolve_sample(&path));
@@ -2902,7 +2902,7 @@ fn edit_sample(app: &mut App, row: usize) -> Option<String> {
     }
 }
 
-/// "Edit automation clip..." of a parameter menu (spec: plugins/plugin-parameters.md §5.2, a Lemon Studio choice): the
+/// "Edit automation clip..." of a parameter menu (spec: plugins/plugin-parameters.md §5.2, a Suave Studio choice): the
 /// playlist comes to the front with automation clip channel `ch` as the current clip source, its clips in the shown
 /// arrangement selected, and the first of them in view (its start at the left edge, its track at the top). Whether the
 /// arrangement has one.
@@ -4107,7 +4107,7 @@ pub fn press_ruler(app: &mut App, grid: Rect, right: bool) {
         s.playlist.last_ruler = None;
         app.drag = Some(Drag::Pl(PlDrag::TimeSel { t0: t }));
     } else {
-        // A double click clears the time selection (a Lemon Studio choice, besides FL's right click).
+        // A double click clears the time selection (a Suave Studio choice, besides FL's right click).
         let now = std::time::Instant::now();
         let double = s.playlist.last_ruler.is_some_and(|t| now.duration_since(t).as_millis() < 450);
         s.playlist.last_ruler = (!double).then_some(now);
@@ -5242,7 +5242,7 @@ pub fn export_tracks(app: &mut App) -> String {
     tracks.sort_unstable();
     tracks.dedup();
     let stem = s.path.as_ref().and_then(|p| p.file_stem()).map_or_else(|| "Untitled".to_string(), |n| n.to_string_lossy().into_owned());
-    let base = s.path.as_ref().and_then(|p| p.parent()).map(|d| d.join("Rendered")).unwrap_or_else(|| std::env::temp_dir().join("Lemon Studio").join("Rendered"));
+    let base = s.path.as_ref().and_then(|p| p.parent()).map(|d| d.join("Rendered")).unwrap_or_else(|| std::env::temp_dir().join("Suave Studio").join("Rendered"));
     let dir = base.join(format!("{stem} tracks"));
     if let Err(e) = std::fs::create_dir_all(&dir) {
         return format!("Export tracks: {e}");
@@ -5327,7 +5327,7 @@ pub fn consolidate(app: &mut App) -> String {
     let mut audio = e.render_all(512);
     let want = (os_engine::laws::tick_to_frame(f64::from(b - a), p.ppq, p.tick_tempo(s.tempo), rate) as usize) * 2;
     audio.resize(want.max(2), 0.0);
-    let dir = s.path.as_ref().and_then(|p| p.parent()).map(|d| d.join("Rendered")).unwrap_or_else(|| std::env::temp_dir().join("Lemon Studio").join("Rendered"));
+    let dir = s.path.as_ref().and_then(|p| p.parent()).map(|d| d.join("Rendered")).unwrap_or_else(|| std::env::temp_dir().join("Suave Studio").join("Rendered"));
     if let Err(e) = std::fs::create_dir_all(&dir) {
         return format!("Consolidate: {e}");
     }
@@ -5493,7 +5493,7 @@ pub fn rescale(s: &mut State, from: u16, to: u16) {
 /// window (`row` an `fx_key`) has no Piano roll and no Channel column, as in the original.
 #[cfg_attr(not(windows), allow(dead_code))]
 pub fn plugin_window_menu(row: usize, detached: bool, x: f32, y: f32) -> Popup {
-    // A container's effect has a slot effect's entries (Lemon Studio's design: spec plugins/patcher/README.md §4.3).
+    // A container's effect has a slot effect's entries (Suave Studio's design: spec plugins/patcher/README.md §4.3).
     let slot = crate::plugins::fx_of(row).is_some() || row >= crate::plugins::MEMBER_KEY;
     let mut items = vec![
         PItem::not_yet("Piano roll"),
@@ -5540,7 +5540,7 @@ pub fn plugin_window_menu(row: usize, detached: bool, x: f32, y: f32) -> Popup {
 /// The CPU switches of the plugin in window `key` (a channel row or an `fx_key`; `None`: no plugin there, or a
 /// channel that hosts none, a sampler's or an audio clip's).
 pub fn plugin_cpu(s: &State, key: usize) -> Option<os_model::PluginCpu> {
-    // A container's member: its own (Lemon Studio's design, `crate::container::Member::cpu`).
+    // A container's member: its own (Suave Studio's design, `crate::container::Member::cpu`).
     if let Some((t, k, id)) = crate::container::of_key(s, key) {
         return crate::container::member(s, t, k, id).map(|m| m.cpu);
     }
@@ -5581,7 +5581,7 @@ pub fn flip_plugin_cpu(s: &mut State, key: usize, smart: bool) {
 }
 
 /// Enables the window menu's entries that act on the window's channel or slot (`key`, a rack row or a `fx_key`; spec:
-/// ui/plugin-window.md "Lemon Studio: the channel and slot entries"). A channel's window: Piano roll, Delete...,
+/// ui/plugin-window.md "Suave Studio: the channel and slot entries"). A channel's window: Piano roll, Delete...,
 /// Rename, color and icon..., Change color... and Random color are the rack's channel menu entries of those names
 /// (ui/channel-rack.md §18), the boxes opening at the mouse as the picker's do. An effect slot's window: Replace ▸,
 /// Delete... and Rename, color and icon... are the mixer slot menu's (ui/mixer.md §7.2), on that slot whichever track
@@ -5604,7 +5604,7 @@ pub fn fill_plugin_window_menu(s: &State, key: usize, menu: &mut Popup) {
     }
     // A container's effect: Replace ▸ puts another effect in its place (an instrument, another instrument), Delete...
     // removes it from the container. Its own name, colour, icon and CPU switches are a slot's entries on the member
-    // (Lemon Studio's design, spec: plugins/patcher/README.md §4.5), each one undo step, saved with the container.
+    // (Suave Studio's design, spec: plugins/patcher/README.md §4.5), each one undo step, saved with the container.
     if let Some(&(t, k, id)) = s.params.members.get(&key) {
         let Some(list) = crate::container::members(s, t, k) else { return };
         let Some(i) = list.iter().position(|m| m.id == id) else { return };
@@ -5712,7 +5712,7 @@ mod tests {
         assert_eq!(source_name(&app.state, ClipSource::Channel(ch)), "Vocals");
     }
 
-    /// TOOLS ▸ Lock / Unlock all tracks (Lemon Studio's design): a track whose clips share one source is locked to it
+    /// TOOLS ▸ Lock / Unlock all tracks (Suave Studio's design): a track whose clips share one source is locked to it
     /// and Draw places that source there whatever is current; a track of mixed sources stays free; each is one undo
     /// step, and one that changes nothing makes none.
     #[test]
@@ -5769,7 +5769,7 @@ mod tests {
         assert_eq!(it(&app).mark, Mark::Check(true), "one undo step");
     }
 
-    /// Edit sample... (Lemon Studio's design): greyed without a sample; with one, the sample goes into Tesla on the
+    /// Edit sample... (Suave Studio's design): greyed without a sample; with one, the sample goes into Tesla on the
     /// master track.
     #[test]
     fn picker_edit_sample_opens_tesla() {
@@ -5881,7 +5881,7 @@ mod tests {
         assert!(crate::mixer::track(&app.state, t).unwrap().slots[usize::from(k)].is_some(), "one undo step");
     }
 
-    /// Change icon... (Lemon Studio's design, ui/plugin-window.md "Change icon"): the picker's and the window menu's
+    /// Change icon... (Suave Studio's design, ui/plugin-window.md "Change icon"): the picker's and the window menu's
     /// submenu set the channel's icon, ticked there; the picker item and the clips draw it, it follows the channel when
     /// rows move, None clears it.
     #[test]

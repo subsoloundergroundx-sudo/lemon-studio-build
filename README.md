@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/logo-light.png">
-  <img alt="Lemon Studio" src="docs/assets/logo-light.png" width="520">
+  <img alt="Suave Studio" src="docs/assets/logo-light.png" width="520">
 </picture>
 
 <p>A free and open-source digital audio workstation, written in Rust, for Windows, Linux and macOS.</p>
@@ -16,28 +16,28 @@
 </p>
 
 <p>
-  <a href="https://getlemonstudio.app/"><b>Website</b></a> ·
-  <a href="https://getlemonstudio.app/download/"><b>Download</b></a> ·
-  <a href="https://getlemonstudio.app/wiki/"><b>Wiki</b></a> ·
+  <a href="https://getsuavestudio.app/"><b>Website</b></a> ·
+  <a href="https://getsuavestudio.app/download/"><b>Download</b></a> ·
+  <a href="https://getsuavestudio.app/wiki/"><b>Wiki</b></a> ·
   <a href="https://discord.gg/yC2uCuGs3M"><b>Discord</b></a>
 </p>
 
 <br>
 
-<img alt="Lemon Studio with a song in the arranger, the instrument rack and the piano roll open" src="docs/assets/screenshot.webp" width="900">
+<img alt="Suave Studio with a song in the arranger, the instrument rack and the piano roll open" src="docs/assets/screenshot.webp" width="900">
 
 </div>
 
 ---
 
-## What is Lemon Studio?
+## What is Suave Studio?
 
-Lemon Studio is a pattern-based music production program. You build patterns in the instrument rack and piano roll, lay
+Suave Studio is a pattern-based music production program. You build patterns in the instrument rack and piano roll, lay
 them out as a song in the arranger, and mix them in the mixer. It comes with its own instruments and effects, and it
 loads your CLAP, VST3 and VST2 plugins.
 
 > [!WARNING]
-> **Lemon Studio is pre-alpha.** Expect missing features and breaking changes. Greyed-out controls aren't implemented
+> **Suave Studio is pre-alpha.** Expect missing features and breaking changes. Greyed-out controls aren't implemented
 > yet. Keep backups of anything you care about.
 
 ## Features
@@ -77,8 +77,8 @@ loads your CLAP, VST3 and VST2 plugins.
 
 ### Built-in plugins
 
-Lemon Studio has 29 plugins built in. All but Lemon MIDI Out and Lemon Container also work as free VST3 and CLAP plugins
-in other DAWs. The [catalogue](https://getlemonstudio.app/instruments-and-effects/) says what each one does.
+Suave Studio has 29 plugins built in. All but Lemon MIDI Out and Lemon Container also work as free VST3 and CLAP plugins
+in other DAWs. The [catalogue](https://getsuavestudio.app/instruments-and-effects/) says what each one does.
 
 | Kind | Plugins |
 |---|---|
@@ -89,10 +89,10 @@ in other DAWs. The [catalogue](https://getlemonstudio.app/instruments-and-effect
 
 ### Project files
 
-Lemon Studio saves projects as `.lemon` files, its own format. It can also open `.flp` projects saved by FL Studio 10 and
-later and convert them to `.lemon`. Saving never touches the original file, and anything Lemon Studio doesn't understand
+Suave Studio saves projects as `.lemon` files, its own format. It can also open `.flp` projects saved by FL Studio 10 and
+later and convert them to `.lemon`. Saving never touches the original file, and anything Suave Studio doesn't understand
 yet is kept, not thrown away. This support is still young, so work on copies. See
-[Project files](https://getlemonstudio.app/wiki/reference/project-files/).
+[Project files](https://getsuavestudio.app/wiki/reference/project-files/).
 
 ## Status
 
@@ -118,7 +118,7 @@ yet is kept, not thrown away. This support is still young, so work on copies. Se
 
 The area-by-area details are in [docs/status.md](docs/status.md).
 
-## Get Lemon Studio
+## Get Suave Studio
 
 | System | You need | Audio |
 |---|---|---|
@@ -131,15 +131,15 @@ Every change is built and tested on all three.
 ### Download
 
 **No builds have been released yet.** The first ones are coming soon, and they'll be on the
-[download page](https://getlemonstudio.app/download/). They update themselves, but they aren't signed, so your system may
-stop them the first time. The [install guide](https://getlemonstudio.app/wiki/getting-started/install/) says how to open
+[download page](https://getsuavestudio.app/download/). They update themselves, but they aren't signed, so your system may
+stop them the first time. The [install guide](https://getsuavestudio.app/wiki/getting-started/install/) says how to open
 them.
 
 ### Build from source
 
 You need [Rust](https://rustup.rs/) (stable, 1.89 or newer) and a few system packages. The
-[build guide](https://getlemonstudio.app/wiki/reference/build-from-source/) lists them for each system, and also shows how
-to install Lemon Studio with its icon and menu entry.
+[build guide](https://getsuavestudio.app/wiki/reference/build-from-source/) lists them for each system, and also shows how
+to install Suave Studio with its icon and menu entry.
 
 ```bash
 git clone https://github.com/ItsAlphaNeon/Lemon-Studio.git
@@ -147,13 +147,13 @@ cd Lemon-Studio
 cargo run -p os-app --release
 ```
 
-The first run takes a while. It also builds Lemon Studio's plugins and installs them as VST3 and CLAP plugins for your
+The first run takes a while. It also builds Suave Studio's plugins and installs them as VST3 and CLAP plugins for your
 other DAWs. A copy built from source never updates itself: to update it, run `git pull` and build it again.
 
 ### Learn to use it
 
-Start with the [getting started guide](https://getlemonstudio.app/wiki/getting-started/), or look something up in the
-[wiki](https://getlemonstudio.app/wiki/).
+Start with the [getting started guide](https://getsuavestudio.app/wiki/getting-started/), or look something up in the
+[wiki](https://getsuavestudio.app/wiki/).
 
 ## Plans
 
@@ -165,7 +165,7 @@ Start with the [getting started guide](https://getlemonstudio.app/wiki/getting-s
 |---|:---:|
 | Self-updating builds, and nightly builds with their own name and icon | ✅ |
 | HELP menu that opens the website and wiki | ✅ |
-| Stop plugin crashes from closing Lemon Studio on macOS and Linux (done on Windows) | 🚧 |
+| Stop plugin crashes from closing Suave Studio on macOS and Linux (done on Windows) | 🚧 |
 | Decide which gaps found by the recent audit hold up the alpha, such as the arranger's fixed 4-beat bars | ⏳ |
 | Publish the first nightly builds | ⏳ |
 | Tag `v0.1.0`, the first alpha | ⏳ |
@@ -186,10 +186,10 @@ The item-by-item roadmap is on the [Discord server](https://discord.gg/yC2uCuGs3
 Join the [Discord server](https://discord.gg/yC2uCuGs3M) to follow development and talk about the project. Support isn't
 offered at this stage, but you can [report a bug](https://github.com/ItsAlphaNeon/Lemon-Studio/issues/new/choose).
 
-Lemon Studio isn't accepting outside contributions yet. Once it does, all contributions must be **clean-room** work:
+Suave Studio isn't accepting outside contributions yet. Once it does, all contributions must be **clean-room** work:
 decompiled code, and code or pseudocode derived from decompiled output, won't be accepted in any form.
 
-Lemon Studio is developed independently. File-format and behaviour details needed for interoperability are first written
+Suave Studio is developed independently. File-format and behaviour details needed for interoperability are first written
 down as specifications, and the code is implemented from those specifications and public documentation. All artwork,
 icons and interface graphics are original or come from openly licensed projects.
 
@@ -197,25 +197,25 @@ Tests, the code layout, command-line tools and scripting are covered in [docs/de
 
 ## License
 
-Copyright (C) 2026 ItsAlphaNeon and the Lemon Studio contributors. Each source file names its copyright holders in its
+Copyright (C) 2026 ItsAlphaNeon and the Suave Studio contributors. Each source file names its copyright holders in its
 header.
 
-Lemon Studio is free software: you can redistribute it and/or modify it under the terms of the
+Suave Studio is free software: you can redistribute it and/or modify it under the terms of the
 [GNU General Public License](LICENSE), version 3 or (at your option) any later version. A Windows build includes the ASIO
-SDK under its GPLv3 option, so that build is GPLv3. Lemon Studio is distributed in the hope that it will be useful, but
+SDK under its GPLv3 option, so that build is GPLv3. Suave Studio is distributed in the hope that it will be useful, but
 WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 GNU General Public License for more details.
 
 Third-party components keep their authors' copyright and licences. Their notices are in
-[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt), which goes with every copy of Lemon Studio.
+[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt), which goes with every copy of Suave Studio.
 
-**A request, not a licence term.** As the author, I'd ask that Lemon Studio's code not be used in ArtCraft. This is only
-a request: it is not part of Lemon Studio's licence, adds no condition to the GPL, and takes away none of the rights the
+**A request, not a licence term.** As the author, I'd ask that Suave Studio's code not be used in ArtCraft. This is only
+a request: it is not part of Suave Studio's licence, adds no condition to the GPL, and takes away none of the rights the
 GPL gives you.
 
 ## Trademarks
 
-FL Studio is a trademark of Image-Line Software. Lemon Studio is an independent project and is not affiliated with,
+FL Studio is a trademark of Image-Line Software. Suave Studio is an independent project and is not affiliated with,
 sponsored by or endorsed by Image-Line Software. FL Studio and its `.flp` file format are referred to solely to describe
 interoperability.
 

@@ -1,33 +1,33 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! The pages Lemon Studio opens in the default web browser (Lemon Studio's design): HELP's entries, the toolbar's Help
+//! The pages Suave Studio opens in the default web browser (Suave Studio's design): HELP's entries, the toolbar's Help
 //! button, the About page's buttons and a plugin's Help. They go to the website's wiki, with what the website leaves
 //! out on GitHub: the releases (the site has no changelog of its own and links to them too), bug reports and the
 //! source code. Diagnostics writes a report instead (`crate::diagnostics`).
 
-pub const WEBSITE_URL: &str = "https://getlemonstudio.app/";
-pub const HELP_INDEX_URL: &str = "https://getlemonstudio.app/wiki/";
-pub const SHORTCUTS_URL: &str = "https://getlemonstudio.app/wiki/reference/keyboard-shortcuts/";
-pub const TROUBLESHOOTING_URL: &str = "https://getlemonstudio.app/wiki/reference/troubleshooting/";
+pub const WEBSITE_URL: &str = "https://getsuavestudio.app/";
+pub const HELP_INDEX_URL: &str = "https://getsuavestudio.app/wiki/";
+pub const SHORTCUTS_URL: &str = "https://getsuavestudio.app/wiki/reference/keyboard-shortcuts/";
+pub const TROUBLESHOOTING_URL: &str = "https://getsuavestudio.app/wiki/reference/troubleshooting/";
 pub const WHATS_NEW_URL: &str = "https://github.com/ItsAlphaNeon/Lemon-Studio/releases";
 pub const REPORT_BUG_URL: &str = "https://github.com/ItsAlphaNeon/Lemon-Studio/issues/new/choose";
 pub const SOURCE_CODE_URL: &str = "https://github.com/ItsAlphaNeon/Lemon-Studio";
 
 /// HELP ▸ Tutorials ▸, as (entry, page): the wiki's pages for starting out, in the order it gives them.
 pub const TUTORIALS: [(&str, &str); 5] = [
-    ("Start here", "https://getlemonstudio.app/wiki/getting-started/"),
-    ("Set up your audio", "https://getlemonstudio.app/wiki/getting-started/audio-setup/"),
-    ("A tour of the window", "https://getlemonstudio.app/wiki/getting-started/tour/"),
-    ("Your first song", "https://getlemonstudio.app/wiki/getting-started/first-song/"),
-    ("Command-line rendering", "https://getlemonstudio.app/wiki/reference/command-line-rendering/"),
+    ("Start here", "https://getsuavestudio.app/wiki/getting-started/"),
+    ("Set up your audio", "https://getsuavestudio.app/wiki/getting-started/audio-setup/"),
+    ("A tour of the window", "https://getsuavestudio.app/wiki/getting-started/tour/"),
+    ("Your first song", "https://getsuavestudio.app/wiki/getting-started/first-song/"),
+    ("Command-line rendering", "https://getsuavestudio.app/wiki/reference/command-line-rendering/"),
 ];
 
-/// The wiki's overview of Lemon Studio's own plugins.
-pub const PLUGINS_URL: &str = "https://getlemonstudio.app/wiki/plugins/";
+/// The wiki's overview of Suave Studio's own plugins.
+pub const PLUGINS_URL: &str = "https://getsuavestudio.app/wiki/plugins/";
 
-/// The wiki's page on each of Lemon Studio's own plugins that can sit in a mixer slot, as (plugin, page under
+/// The wiki's page on each of Suave Studio's own plugins that can sit in a mixer slot, as (plugin, page under
 /// `PLUGINS_URL`).
 const PLUGIN_PAGES: [(&str, &str); 28] = [
     ("Lemon Sampler", "instruments/lemon-sampler"),
@@ -60,7 +60,7 @@ const PLUGIN_PAGES: [(&str, &str); 28] = [
     ("Lemon Container", "tools/lemon-container"),
 ];
 
-/// A plugin menu's Help for Lemon Studio's own plugin `name`: its page in the wiki, or the wiki's overview of them if
+/// A plugin menu's Help for Suave Studio's own plugin `name`: its page in the wiki, or the wiki's overview of them if
 /// it has none.
 pub fn plugin_page(name: &str) -> String {
     match PLUGIN_PAGES.iter().find(|&&(plugin, _)| plugin == name) {
@@ -110,7 +110,7 @@ mod tests {
             ("Troubleshooting", super::TROUBLESHOOTING_URL),
             ("Report a bug", super::REPORT_BUG_URL),
             ("What's new", super::WHATS_NEW_URL),
-            ("Lemon Studio website", super::WEBSITE_URL),
+            ("Suave Studio website", super::WEBSITE_URL),
         ] {
             assert!(works(HELP_MENU, item_at(HELP_MENU, at(label)).unwrap()));
             app.menu_item(HELP_MENU, at(label));
@@ -123,7 +123,7 @@ mod tests {
     fn help_goes_to_the_website() {
         let pages = [super::HELP_INDEX_URL, super::SHORTCUTS_URL, super::TROUBLESHOOTING_URL, super::PLUGINS_URL];
         for url in pages.into_iter().chain(super::TUTORIALS.map(|(_, url)| url)) {
-            assert!(url.starts_with("https://getlemonstudio.app/wiki/"), "{url}");
+            assert!(url.starts_with("https://getsuavestudio.app/wiki/"), "{url}");
         }
     }
 
@@ -164,13 +164,13 @@ mod tests {
         }
     }
 
-    /// Every plugin built into Lemon Studio has its page in the wiki; any other name gets the overview.
+    /// Every plugin built into Suave Studio has its page in the wiki; any other name gets the overview.
     #[test]
     fn built_in_plugins_have_their_pages() {
         for a in crate::plugins::builtin().iter().chain(&crate::plugins::builtin_effects()) {
             assert_ne!(super::plugin_page(&a.desc.name), super::PLUGINS_URL, "{}", a.desc.name);
         }
-        assert_eq!(super::plugin_page(crate::container::CONTAINER), "https://getlemonstudio.app/wiki/plugins/tools/lemon-container/");
+        assert_eq!(super::plugin_page(crate::container::CONTAINER), "https://getsuavestudio.app/wiki/plugins/tools/lemon-container/");
         assert_eq!(super::plugin_page("Not a plugin"), super::PLUGINS_URL);
     }
 }

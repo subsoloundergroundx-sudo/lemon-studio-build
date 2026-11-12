@@ -1,9 +1,9 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Generator plugins as engine instruments: a channel can be played by an external instrument (a hosted CLAP plugin)
-//! instead of a sample. The instance outlives engines (Lemon Studio rebuilds the engine on every edit), so it is shared
+//! instead of a sample. The instance outlives engines (Suave Studio rebuilds the engine on every edit), so it is shared
 //! behind a mutex; the audio thread only ever `try_lock`s it.
 //!
 // spec: plugins/plugin-formats.md (hosting: threading)
@@ -216,7 +216,7 @@ impl Default for ChannelVoicing {
 
 impl ChannelVoicing {
     /// A channel's, from the project. A volume record exactly as the model fills a record the file does not have is
-    /// taken as a new channel's (its flag of value 4 keeps the volume at 1 while the envelope is off; a Lemon Studio
+    /// taken as a new channel's (its flag of value 4 keeps the volume at 1 while the envelope is off; a Suave Studio
     /// choice: channels made here, or read without records, must not fall silent).
     pub fn of(ch: &os_model::Channel, ppq: u16) -> ChannelVoicing {
         use os_dsp::articulator::Record;
@@ -315,7 +315,7 @@ pub const DEFAULT_BEND_RANGE: u32 = 12;
 
 /// Glides for an instrument that cannot take a note's tuning (a VST 2 plugin, a CLAP plugin that reads MIDI only, a
 /// VST 3 plugin without a tuning note expression): the keys' tunings become one MIDI pitch bend, ±`range` semitones
-/// over the full wheel. A Lemon Studio choice (spec: audio/channel-voices.md, "Plugins that cannot take a tuning"). A
+/// over the full wheel. A Suave Studio choice (spec: audio/channel-voices.md, "Plugins that cannot take a tuning"). A
 /// bend moves every note of the channel, so it follows the key tuned or started last: right for a mono or portamento
 /// line and for slide notes, which move all voices by the same amount; a glide under a held chord moves the chord too.
 #[derive(Debug, Clone, Copy, PartialEq)]

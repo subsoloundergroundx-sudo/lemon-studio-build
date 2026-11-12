@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! What the curve view does to a curve: points moved, added and deleted, their modes, tensions and loop markers, and
 //! the curve tools. Every edit applies Love Philter's rules for what a curve keeps and prepares it again.

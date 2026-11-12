@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Lemon Limiter editor: painting and hit regions (platform independent), in the Lemon "Pith" plugin look: every
 //! control in the original's place with its hit area, drawn as outlined cards under ruled section headings, a dark
@@ -217,7 +217,7 @@ fn headings(ui: &mut Ui) {
 /// Display columns the reduction readout holds its largest value over (about a quarter second at the default speed).
 const REDUCTION_HOLD: usize = 32;
 
-/// The gain reduction of the last few display columns as a dark chip in the loudness card (Lemon Studio choice: a
+/// The gain reduction of the last few display columns as a dark chip in the loudness card (Suave Studio choice: a
 /// readout, nothing to click). `--` while the display has no history.
 fn reduction_chip(ui: &mut Ui, look: &Look) {
     let r = Rect::span(11.0, 101.0, 273.0, 291.0);

@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Lemon Formula Controller's settings and editor (a recreation of FL's Fruity Formula Controller): the knobs a, b and
 //! c, and the formula, a line of text kept in the saved state with the comments after it. The plugin itself
@@ -68,7 +68,7 @@ const CONTROLS: [Control; 4] = [
 pub const SPEC: &Spec = &Spec {
     name: "Lemon Formula Controller",
     word: "FORMULA CONTROLLER",
-    about: "Lemon Studio's formula controller",
+    about: "Suave Studio's formula controller",
     settings: &SETTINGS,
     version: Some(VERSION),
     any_version: false,
@@ -125,7 +125,7 @@ fn share(v: i32) -> f64 {
     f64::from(v) / f64::from(KNOB_ONE)
 }
 
-/// Value texts (spec §3, Lemon Studio's choice): the value the formula sees, with three decimals.
+/// Value texts (spec §3, Suave Studio's choice): the value the formula sees, with three decimals.
 fn text(_k: usize, v: i32) -> String {
     format!("{:.3}", share(v))
 }

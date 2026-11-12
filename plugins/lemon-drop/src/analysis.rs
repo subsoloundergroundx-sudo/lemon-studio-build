@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! What the display shows, worked out from the signal on the editor's side: the newest samples kept in a history, the
 //! oscilloscope's trace, the spectrum's columns, the meter's two levels with their peak holds, the vectorscope's

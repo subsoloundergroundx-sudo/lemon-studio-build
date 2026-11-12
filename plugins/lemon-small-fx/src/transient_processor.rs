@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Lemon Transient Processor: Lemon Studio's transient processor (a recreation of FL's Transient Processor) as a
+//! Lemon Transient Processor: Suave Studio's transient processor (a recreation of FL's Transient Processor) as a
 //! plugin. The sound is `os_engine::effects::transient_processor`, started with the settings in force (as a loaded
 //! project's slot); the editor has the attack and the release with their shapes, the split, and the drive, the gain
 //! and the on switch.
@@ -69,7 +69,7 @@ const CONTROLS: [Control; 9] = [
 pub const SPEC: &Spec = &Spec {
     name: "Lemon Transient Processor",
     word: "TRANSIENT PROCESSOR",
-    about: "Lemon Studio's transient processor",
+    about: "Suave Studio's transient processor",
     settings: &SETTINGS,
     version: Some(dsp::VERSION),
     any_version: false,
@@ -111,7 +111,7 @@ fn balance_share(v: i32) -> f64 {
     (f64::from(v.clamp(0, 160)) - 80.0) / 80.0 * 100.0
 }
 
-/// Value texts (spec §3, Lemon Studio's choice).
+/// Value texts (spec §3, Suave Studio's choice).
 fn text(k: usize, v: i32) -> String {
     match k {
         dsp::ATTACK | dsp::RELEASE => match mapped(k, v) {
@@ -187,9 +187,9 @@ pub struct TransientProcessorKind;
 impl Kind for TransientProcessorKind {
     const SPEC: &'static Spec = SPEC;
     const CLAP_ID: &'static str = "org.openstudio.lemon-transient-processor";
-    const CLAP_DESCRIPTION: &'static str = "Lemon Studio's transient processor";
+    const CLAP_DESCRIPTION: &'static str = "Suave Studio's transient processor";
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::TransientShaper, ClapFeature::Stereo];
-    const VST3_CLASS_ID: [u8; 16] = *b"LemonStudioTrPro";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuaveStudioTrPro";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Dynamics];
 }
 

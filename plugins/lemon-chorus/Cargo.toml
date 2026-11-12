@@ -1,6 +1,6 @@
 [package]
 name = "lemon-chorus"
-description = "Lemon Chorus: Lemon Studio's chorus as a VST3 / CLAP plugin"
+description = "Lemon Chorus: Suave Studio's chorus as a VST3 / CLAP plugin"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -11,7 +11,7 @@ doctest = false
 test = false
 
 [features]
-# Compiled into Lemon Studio: no exported plugin entry points (they would clash with the other built-in plugins).
+# Compiled into Suave Studio: no exported plugin entry points (they would clash with the other built-in plugins).
 linked = []
 
 [dependencies]

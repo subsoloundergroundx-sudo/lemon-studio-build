@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Remote control: MIDI controllers linked to knobs. The links (kept in `settings.txt`, key `midi_links`), how a
 //! controller value drives its knob (formula, mode, pickup, smoothing), the Remote control settings box ("Link to
@@ -122,9 +122,9 @@ impl Link {
 }
 
 /// Whether `t` can be linked: the piano roll tool dialogs' knobs live only while their dialog is open. A rack row's
-/// mixer track box and LED can be (Lemon Studio's design): the controller's travel spans Master to the last insert,
+/// mixer track box and LED can be (Suave Studio's design): the controller's travel spans Master to the last insert,
 /// and turns the channel on from its middle. So can the effects inside a container, their parameters and their wet
-/// and dry levels (Lemon Studio's design: spec plugins/patcher/README.md §4.2).
+/// and dry levels (Suave Studio's design: spec plugins/patcher/README.md §4.2).
 fn linkable(t: Target) -> bool {
     // A member's level knob links as its level (`KnobId::target`).
     !matches!(t, Target::Knob(KnobId::Strum(_) | KnobId::Arp(_) | KnobId::PianoDlg(_) | KnobId::AutoLfo(..) | KnobId::MidiOut(..) | KnobId::Member(..)) | Target::Latency(..))
@@ -276,7 +276,7 @@ pub fn remove(t: Target) {
     set_links(&all);
 }
 
-/// A link's row in the browser's Remote control section (Lemon Studio's design: spec ui/browser.md "Current project
+/// A link's row in the browser's Remote control section (Suave Studio's design: spec ui/browser.md "Current project
 /// children"): what it drives, named with its owner as automation clips are ("Kick - Channel volume", "Bus 1 - To
 /// Bus 2", "Lemon Reverb - Bus 3 - Mix"), then its controller as the Remote control settings box sets it ("channel 1,
 /// ctrl 7"), and "omni" for one that drives the selected channel's knob.
@@ -345,7 +345,7 @@ pub struct LinkBox {
     pub time: u16,
     pub conflicts: bool,
     /// Link all parameters... (spec §6): the instance's parameters, or a mixer track's controls (the mixer's Link all
-    /// parameters..., Lemon Studio's design), to link in order to the controller set and the ones after it (`target`
+    /// parameters..., Suave Studio's design), to link in order to the controller set and the ones after it (`target`
     /// is the first); empty for a single link.
     pub all: Vec<Target>,
 }
@@ -839,7 +839,7 @@ pub fn group_name(s: &State, b: &LinkBox) -> String {
     }
 }
 
-/// The mixer's Link all parameters... (Lemon Studio's design): track `t`'s own controls in the strip's order: volume,
+/// The mixer's Link all parameters... (Suave Studio's design): track `t`'s own controls in the strip's order: volume,
 /// pan, stereo separation, the equaliser's three bands (gain, frequency, width each), the send levels of its routes,
 /// then the mix levels of its filled slots.
 pub fn track_targets(s: &State, t: u16) -> Vec<Target> {
@@ -939,7 +939,7 @@ mod tests {
         assert_eq!((b.cc, b.all.len()), (None, 4));
     }
 
-    /// The mixer's Link all parameters... (Lemon Studio's design): the current track's volume, pan, separation, nine
+    /// The mixer's Link all parameters... (Suave Studio's design): the current track's volume, pan, separation, nine
     /// equaliser knobs, its sends and its filled slots' mix levels, linked on the first controller and the ones after it.
     #[test]
     fn the_mixer_links_a_tracks_controls() {

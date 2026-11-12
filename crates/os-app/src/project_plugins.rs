@@ -1,18 +1,18 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // Copyright (C) 2026 thacer13
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Hosted plugins in project files: what a save writes for plugin channels and mixer slots played by third-party
 //! plugins (CLAP, VST3, VST2), and which plugin an opened project's wrapped channels and slots get.
 //!
 //! A third-party plugin is stored the way the project format stores every such plugin: as the wrapper plugin, whose
 //! state names the plugin (format, class id, name, vendor, file) and holds the plugin's own saved state. Plugins
-//! compiled into Lemon Studio keep their own mapping (Lemon Sampler = sampler channels, Lemon Parametric EQ = the
+//! compiled into Suave Studio keep their own mapping (Lemon Sampler = sampler channels, Lemon Parametric EQ = the
 //! file's parametric EQ). Native plugins keep their own state format: a hosted native instance writes its state into
 //! its channel or slot as it is, and native plugins that are not hosted keep the bytes the file had.
 //!
-// spec: flp/events/plugins.md (§4 the wrapper state, §6 what Lemon Studio writes)
+// spec: flp/events/plugins.md (§4 the wrapper state, §6 what Suave Studio writes)
 
 use os_flp::wrapper::{self, WRAPPER};
 use os_host::{Descriptor, Format};
@@ -20,7 +20,7 @@ use os_model::{Channel, ChannelKind, PluginRef, Project, SlotPlugin};
 
 use crate::plugins::{format_name, fx_of, Available, Plugins};
 
-/// A plugin compiled into Lemon Studio (its library is this program).
+/// A plugin compiled into Suave Studio (its library is this program).
 pub fn is_builtin(d: &Descriptor) -> bool {
     std::env::current_exe().is_ok_and(|exe| exe == d.path)
 }
@@ -90,7 +90,7 @@ pub fn plugin_ref(d: &Descriptor, state: Vec<u8>) -> PluginRef {
 
 /// Writes every hosted third-party plugin into `proj` (the copy a save writes): its channel or slot becomes a wrapped
 /// plugin holding the plugin's identity and current state. A channel or slot the file already held as a wrapped
-/// plugin keeps the wrapper records Lemon Studio does not edit. A copy in another format that stands in for the plugin
+/// plugin keeps the wrapper records Suave Studio does not edit. A copy in another format that stands in for the plugin
 /// the file names, and that the user has not edited, leaves the file's wrapper as it is ([`untouched_stand_in`]).
 pub fn store_hosted(proj: &mut Project, plugins: &Plugins) {
     // Containers keep their effects' states in their own slot state.
@@ -698,7 +698,7 @@ mod tests {
         }
     }
 
-    /// Lemon Studio's other effects are compiled in like the EQ but have no file plugin of their own to be saved as: a
+    /// Suave Studio's other effects are compiled in like the EQ but have no file plugin of their own to be saved as: a
     /// slot hosting one is saved wrapped with its state, and the reopened project hosts the built-in copy again with
     /// that state (Tesla's is its sample: its parameters are only its transport; Lemon Drop's is its display state).
     #[test]

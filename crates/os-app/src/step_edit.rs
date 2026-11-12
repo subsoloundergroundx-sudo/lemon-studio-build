@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Step edit (OPTIONS > Step edit, Ctrl+E, the toolbar's third mode button): while it is on and the transport is
 //! stopped, the notes played on the typing keyboard or a MIDI keyboard are collected while any of them is held, and
@@ -97,7 +97,7 @@ impl App {
     }
 
     /// Whether step editing takes notes now: the switch is on and the transport is stopped (while playing it writes
-    /// nothing: Lemon Studio's choice).
+    /// nothing: Suave Studio's choice).
     fn step_edit_live(&self) -> bool {
         on() && !self.transport.playing()
     }
@@ -287,7 +287,7 @@ mod tests {
 
     /// Keys held together give one chord, written on the release of the last one with every key pressed since the
     /// first (a MIDI note joins in, with its own velocity): one write, one step on, one undo step "Step edit", and one
-    /// undo (Ctrl+Z) removes the whole chord (spec "Entering notes", "Lemon Studio").
+    /// undo (Ctrl+Z) removes the whole chord (spec "Entering notes", "Suave Studio").
     #[test]
     fn a_chord_is_one_write_on_the_last_release_and_one_undo() {
         let mut app = app();
@@ -330,8 +330,8 @@ mod tests {
         assert_eq!(app.hint, "Song position: 1:07:00");
     }
 
-    /// Nothing is written while the switch is off or the transport plays (Lemon Studio's choice), nor when playback
-    /// starts or the switch goes off while keys are held; the notes still sound (spec "Lemon Studio").
+    /// Nothing is written while the switch is off or the transport plays (Suave Studio's choice), nor when playback
+    /// starts or the switch goes off while keys are held; the notes still sound (spec "Suave Studio").
     #[test]
     fn nothing_while_off_or_playing() {
         let mut app = app();

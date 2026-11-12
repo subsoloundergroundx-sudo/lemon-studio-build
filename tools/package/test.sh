@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copyright (C) 2026 ItsAlphaNeon
 # SPDX-License-Identifier: GPL-3.0-or-later
-# This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+# This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 # Tests the release workflow's scripts without building or publishing anything (CI runs it on Linux):
 #
@@ -99,9 +99,9 @@ tag() { echo "GITHUB_REF=refs/tags/$1 GITHUB_REF_NAME=$1"; }
 # The manifest: the app's three programs, not the plugin zips or anything else.
 mkdir "$work/dist"
 v=0.1.0
-for f in LemonStudio.exe LemonStudio.AppImage "LemonStudio-$v-macos-aarch64.zip" \
-    LemonStudioNightly.exe LemonStudioNightly.AppImage "LemonStudio-2026.1.1.1-macos-aarch64.zip" \
-    "LemonStudio-Plugins-$v-windows-x86_64.zip" LICENSE; do
+for f in SuaveStudio.exe SuaveStudio.AppImage "SuaveStudio-$v-macos-aarch64.zip" \
+    SuaveStudioNightly.exe SuaveStudioNightly.AppImage "SuaveStudio-2026.1.1.1-macos-aarch64.zip" \
+    "SuaveStudio-Plugins-$v-windows-x86_64.zip" LICENSE; do
     : >"$work/dist/$f"
 done
 printf "## What's Changed\n* Mixer: a fix by @someone in https://github.com/o/r/pull/1\n* Another\n\n## New Contributors\n* @someone made their first contribution\n" >"$work/changes.md"
@@ -111,9 +111,9 @@ import json, sys
 m = json.load(open(sys.argv[1]))
 assert sorted(m["assets"]) == ["linux-x86_64", "macos-aarch64", "windows-x86_64"], m["assets"]
 assert m["notes"] == ["Mixer: a fix", "Another"], m["notes"]
-assert m["assets"]["linux-x86_64"]["url"] == "https://github.com/o/r/releases/download/v0.1.0/LemonStudio.AppImage"
-assert m["assets"]["windows-x86_64"]["url"] == "https://github.com/o/r/releases/download/v0.1.0/LemonStudio.exe"
-assert m["assets"]["macos-aarch64"]["url"] == "https://github.com/o/r/releases/download/v0.1.0/LemonStudio-0.1.0-macos-aarch64.zip"
+assert m["assets"]["linux-x86_64"]["url"] == "https://github.com/o/r/releases/download/v0.1.0/SuaveStudio.AppImage"
+assert m["assets"]["windows-x86_64"]["url"] == "https://github.com/o/r/releases/download/v0.1.0/SuaveStudio.exe"
+assert m["assets"]["macos-aarch64"]["url"] == "https://github.com/o/r/releases/download/v0.1.0/SuaveStudio-0.1.0-macos-aarch64.zip"
 assert m["page"] == "https://github.com/o/r/releases/tag/v0.1.0"
 PY
 then
@@ -127,9 +127,9 @@ if "$python" - "$work/nightly.json" <<'PY'
 import json, sys
 a = json.load(open(sys.argv[1]))["assets"]
 base = "https://github.com/o/r/releases/download/nightly-2026.1.1.1/"
-assert a["windows-x86_64"]["url"] == base + "LemonStudioNightly.exe", a
-assert a["linux-x86_64"]["url"] == base + "LemonStudioNightly.AppImage", a
-assert a["macos-aarch64"]["url"] == base + "LemonStudio-2026.1.1.1-macos-aarch64.zip", a
+assert a["windows-x86_64"]["url"] == base + "SuaveStudioNightly.exe", a
+assert a["linux-x86_64"]["url"] == base + "SuaveStudioNightly.AppImage", a
+assert a["macos-aarch64"]["url"] == base + "SuaveStudio-2026.1.1.1-macos-aarch64.zip", a
 PY
 then
     echo "ok    a nightly's programs have their own names"

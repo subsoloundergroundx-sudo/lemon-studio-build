@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The plugin window's Misc tab (a host feature, the same for every channel): levels adjustment, polyphony, time,
 //! tracking, cut groups, arpeggiator, echo delay and the root note with its keyboard. The frame draws it with the
@@ -121,7 +121,7 @@ impl M {
         M::Fine,
     ];
 
-    /// Hint label (Lemon Studio wording).
+    /// Hint label (Suave Studio wording).
     pub fn label(self) -> &'static str {
         match self {
             M::LevelPan => "Panning adjustment",
@@ -1129,7 +1129,7 @@ fn thumb(ui: &MiscUi) -> (f32, f32) {
     (KB_X0 + (BAR_W - tw) * start / (KB_TOTAL - KB_VIEW), tw)
 }
 
-/// A left press on the scroll bar at page x: a press beside the thumb first centres the thumb there (Lemon Studio
+/// A left press on the scroll bar at page x: a press beside the thumb first centres the thumb there (Suave Studio
 /// choice), then the thumb follows the mouse (`bar_drag_to`).
 pub fn bar_press(ui: &mut MiscUi, x: f32) {
     let fx = x + OX;

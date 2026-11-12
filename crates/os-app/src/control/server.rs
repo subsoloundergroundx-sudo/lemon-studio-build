@@ -1,6 +1,6 @@
 // Copyright (C) 2026 thacer13
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The local socket clients connect to (`--control <where>`): a Unix socket at a path (Linux, macOS), or a TCP port on
 //! 127.0.0.1 (Windows, or a number given). One JSON-RPC request per line, one answer per line. Each connection has a
@@ -209,7 +209,7 @@ pub fn serve_headless(at: &str, level: Level, token: Option<String>, project: Op
     let mut server = match start(at, level, || {}) {
         Ok(s) => s,
         Err(e) => {
-            eprintln!("Lemon Studio: could not listen at {at}: {e}");
+            eprintln!("Suave Studio: could not listen at {at}: {e}");
             std::process::exit(1);
         }
     };
@@ -217,7 +217,7 @@ pub fn serve_headless(at: &str, level: Level, token: Option<String>, project: Op
     if token.is_some() {
         server.token = token;
     }
-    eprintln!("Lemon Studio: control plane {} ({level:?})", server.describe());
+    eprintln!("Suave Studio: control plane {} ({level:?})", server.describe());
     app.listen(server);
     loop {
         app.tick();

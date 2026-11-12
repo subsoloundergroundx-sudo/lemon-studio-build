@@ -1,6 +1,6 @@
 // Copyright (C) 2026 thacer13
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The control plane (spec: roadmap/control-plane.md): one way to change a project from outside the interface
 //! (scripts, tests, controllers, AI assistants) with undo built in.
@@ -422,7 +422,7 @@ pub fn param_edit(s: &mut State, owner: u32, before: &[(u32, f64)], run: bool) {
     }
 }
 
-/// Lemon Studio set parameter `index` of plugin instance `key` from `before` to `to` (Type in value, the parameter
+/// Suave Studio set parameter `index` of plugin instance `key` from `before` to `to` (Type in value, the parameter
 /// menu's Set... and Paste value): one step, "Plugin parameter", as a client's `set_param` makes, unless Undo knob
 /// tweaks is off or the value stays. The step comes from no change the release could judge: a plugin may take the
 /// value on its next idle.

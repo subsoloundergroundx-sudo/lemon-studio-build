@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! The spectrum behind the curves (Lemon Studio design; the original's look was not captured): an FFT of the monitored
+//! The spectrum behind the curves (Suave Studio design; the original's look was not captured): an FFT of the monitored
 //! signal mapped to the graph's columns, tilted by the pivot slope and smoothed over time.
 //!
 // spec: plugins/lemon-parametric-eq-2.md §2 "Spectrum"

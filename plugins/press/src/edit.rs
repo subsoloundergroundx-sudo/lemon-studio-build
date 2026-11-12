@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! What the map view does to a band's map: points moved, added and deleted, their modes and tensions. A map runs
 //! from place 0 to place 1: its first point stays at 0 and its last at 1, and an edited map is stored with its

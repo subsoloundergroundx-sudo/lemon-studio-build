@@ -1,15 +1,15 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // Copyright (C) 2026 thacer13
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Lemon Studio's CLAP host: loads `.clap` libraries, creates instances, plays them as engine instruments
+//! Suave Studio's CLAP host: loads `.clap` libraries, creates instances, plays them as engine instruments
 //! (`os_engine::Instrument`), saves / loads their state and shows their editors.
 //!
 //! Threading: an instance is shared as `Arc<Mutex<Plugin>>`. The UI thread creates it, activates it, opens its
 //! editor, loads / saves state and calls `idle` every tick; the audio thread only calls `Instrument` methods through
 //! the engine (with `try_lock`).
-// spec: plugins/plugin-formats.md (hosting inside Lemon Studio)
+// spec: plugins/plugin-formats.md (hosting inside Suave Studio)
 
 use std::ffi::{c_char, c_void, CStr, CString};
 use std::path::{Path, PathBuf};
@@ -296,7 +296,7 @@ struct HostData {
     guard: Arc<os_host::guard::Module>,
 }
 
-static HOST_NAME: &CStr = c"Lemon Studio";
+static HOST_NAME: &CStr = c"Suave Studio";
 static HOST_URL: &CStr = c"";
 static HOST_VERSION: &CStr = c"0.0.1";
 
@@ -514,7 +514,7 @@ unsafe extern "C" fn host_voice_info_changed(host: *const clap_host) {
     unsafe { attend(host) };
 }
 /// The plugin's delay changed: read again on the UI tick, where `latency.get` may be called (spec:
-/// audio/delay-compensation.md "Lemon Studio").
+/// audio/delay-compensation.md "Suave Studio").
 static HOST_LATENCY: clap_host_latency = clap_host_latency { changed: Some(host_latency_changed) };
 unsafe extern "C" fn host_latency_changed(host: *const clap_host) {
     unsafe { (*((*host).host_data as *const HostData)).latency.store(true, Ordering::Release) };
@@ -1338,7 +1338,7 @@ impl Plugin {
 
     /// Sends the gains the engine gives audio clip voices (`Instrument::voice_gain`; UI thread) as CLAP volume note
     /// expressions with the voice's note id: for Lemon Sampler, which takes the first at once and glides to each later
-    /// one over `os_engine::instrument::VOICE_GAIN_FRAMES` frames (a Lemon Studio choice: CLAP says nothing of how a
+    /// one over `os_engine::instrument::VOICE_GAIN_FRAMES` frames (a Suave Studio choice: CLAP says nothing of how a
     /// plugin moves to a new volume). Without it the engine puts the clips' fades on the instance's whole output.
     pub fn use_voice_gains(&mut self) -> bool {
         self.voice_gains = true;
@@ -2996,7 +2996,7 @@ mod tests {
         assert!(peak > 0.1, "{} passes the input through (peak {peak})", d.name);
     }
 
-    /// The whole path Lemon Studio uses: a pattern on a plugin channel, played by the engine through the hosted .clap.
+    /// The whole path Suave Studio uses: a pattern on a plugin channel, played by the engine through the hosted .clap.
     #[test]
     fn engine_plays_a_pattern_through_lemon_sampler() {
         let Some(lib) = lemon_sampler() else { return };
@@ -3231,7 +3231,7 @@ mod tests {
         // realtime method) and in e3 generic (stretched first). Knob positions are 0..1 (0.9 = +960 cents, 0.75 = x2);
         // the last stretch case is out of range, as a saved state may hold, and must play clamped, not as NaN.
         // A realtime method alone has nothing to stretch at the root key and plays as Resample (spec:
-        // audio/time-stretch.md "Lemon Studio"), so it is checked the other way round below.
+        // audio/time-stretch.md "Suave Studio"), so it is checked the other way round below.
         let cases = [
             ("start_offset", "{\"f32\":0.5}"), ("ts_mul", "{\"f32\":0.75}"),
             ("ts_pitch", "{\"f32\":0.9},\"ts_mode\":{\"i32\":1}"), ("ts_pitch", "{\"f32\":0.9},\"ts_mode\":{\"i32\":3}"),
@@ -3334,7 +3334,7 @@ mod tests {
         wav
     }
 
-    /// The built-in Lemon Sampler playing `wav` (the state Lemon Studio gives a sampler channel: its sample), activated
+    /// The built-in Lemon Sampler playing `wav` (the state Suave Studio gives a sampler channel: its sample), activated
     /// at 48 kHz.
     fn sampler_of(wav: &Path) -> Plugin {
         let entry = &lemon_sampler::LINKED_CLAP_ENTRY as *const _ as *const std::ffi::c_void;
@@ -3512,7 +3512,7 @@ mod tests {
         let _ = std::fs::remove_file(&wav);
     }
 
-    /// Two overlapping audio clips of one sample through Lemon Sampler, as Lemon Studio plays them: one audio clip
+    /// Two overlapping audio clips of one sample through Lemon Sampler, as Suave Studio plays them: one audio clip
     /// channel, one key. With automatic crossfades each voice has its own fades, so the level stays flat through the
     /// overlap and the second clip plays to its own end (spec: audio/audio-clips.md "Automatic crossfades").
     #[test]
