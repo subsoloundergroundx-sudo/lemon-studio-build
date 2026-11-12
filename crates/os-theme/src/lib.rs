@@ -176,7 +176,7 @@ macro_rules! tokens {
 
         impl Default for Palette {
             fn default() -> Self {
-                Palette { $($name: Color::rgb($hex),)* xf: fl::Xform::default(), style: Style::CITRUS, waves: Vec::new(), wallpaper: None, pl_lines: 1.0, pr_lines: 1.0 }
+                Palette { $($name: Color::rgb($hex),)* xf: fl::Xform::default(), style: Style::LEMON, waves: Vec::new(), wallpaper: None, pl_lines: 1.0, pr_lines: 1.0 }
             }
         }
 
