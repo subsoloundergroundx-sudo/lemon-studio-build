@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The editor's layout and its controls: the display on top, then the input, appearance and colour cards, then the
 //! mode's settings over the mode tabs, in the Lemon "Pith" plugin look on a 6 px grid. Every control's range, default,

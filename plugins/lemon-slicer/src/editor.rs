@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The plugin editor: a child of the host's window (Win32, X11 on Linux, an NSView on macOS) that paints `view` with
 //! the os-ui canvas, and the editor logic (platform independent): knob drags with the cursor held in place, the
@@ -253,7 +253,7 @@ impl Logic {
             Some(Target::Load) => "Load a loop".into(),
             Some(Target::Slicing) => format!("Slicing\t{} slices", st.slices.len()),
             Some(Target::Dump) => {
-                if self.hosted { "Dump to piano roll".into() } else { "Dump to piano roll\tin Suave Studio".into() }
+                if self.hosted { "Dump to piano roll".into() } else { "Dump to piano roll\tin Suwave Studio".into() }
             }
             Some(Target::Well) => {
                 let i = self.view.mouse.map_or(0, |(x, _)| slice_at(&st, view::frame_at(x, self.frames())));
@@ -485,7 +485,7 @@ impl Logic {
             MenuReq::About => {
                 m.head("Lemon Slicer", Cmd::None);
                 m.add(MenuItem::item(&format!("Version {}", env!("CARGO_PKG_VERSION"))).enabled(false), Cmd::None);
-                m.add(MenuItem::item("Suave Studio's recreation of Fruity Slicer").enabled(false), Cmd::None);
+                m.add(MenuItem::item("Suwave Studio's recreation of Fruity Slicer").enabled(false), Cmd::None);
             }
         }
         m

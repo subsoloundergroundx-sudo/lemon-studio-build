@@ -1,7 +1,7 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // Copyright (C) 2026 thacer13
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Mixer behaviour: track selection, mute / solo, routing and send levels, the track / options / layout menus,
 //! adding / moving / deleting tracks, the effect slots that host plugins, and the tracks' audio device inputs and
@@ -108,7 +108,7 @@ pub enum MCmd {
     Route { dst: u16, only: bool, side: bool },
     /// Layout menu: Wide (the only layout drawn; the others are greyed out).
     Layout(u8),
-    /// Options ▸ Cable physics: open / close the cables' debug panel (Suave Studio's own).
+    /// Options ▸ Cable physics: open / close the cables' debug panel (Suwave Studio's own).
     CablePhysics,
     /// General settings ▸ Animations: the level every animation reads (`crate::anim`); the cables swing from Polished
     /// up and hang still below. Kept for the next start.
@@ -132,7 +132,7 @@ pub enum MCmd {
     SlotColor(u8, Option<Rgb>),
     SlotRandomColor(u8),
     SlotView(u8),
-    /// Sidechain input ▸ (Suave Studio's own): the input of the current track a hosted plugin's sidechain bus hears,
+    /// Sidechain input ▸ (Suwave Studio's own): the input of the current track a hosted plugin's sidechain bus hears,
     /// counted from 1, 0 for none (spec: audio/sidechain.md "Hosted plugins' input buses").
     SlotSidechain(u8, usize),
     /// A track's audio input and output as stored (-1: none), its record source and its monitor mode (spec:
@@ -191,7 +191,7 @@ pub enum MCmd {
     /// Options ▸ View ▸ Waveforms and Extra properties (`MixerUi::waveforms`, `MixerUi::extra`).
     ViewWaveforms,
     ViewExtra,
-    /// File ▸ Save mixer track state, File ▸ Open mixer track state ▸ and Insert from state ▸ (Suave Studio's design,
+    /// File ▸ Save mixer track state, File ▸ Open mixer track state ▸ and Insert from state ▸ (Suwave Studio's design,
     /// `crate::mixer_state`): save track `n`'s state under its name; put a saved one on track `n` (its name and colour
     /// stay); insert a new track in front of `n` from one (with the state's name and colour).
     SaveState(u16),
@@ -222,7 +222,7 @@ pub struct MixerUi {
     pub layout: u8,
     /// Slot names typed in the rename box (session only).
     pub slot_names: HashMap<(u16, u8), String>,
-    /// Slot colours from the slot menu's Change color... / Random color (session only, as the names; Suave Studio's
+    /// Slot colours from the slot menu's Change color... / Random color (session only, as the names; Suwave Studio's
     /// design: drawn as a bar at the slot's left edge).
     pub slot_colors: HashMap<(u16, u8), Rgb>,
     pub pending: Vec<FxReq>,
@@ -237,11 +237,11 @@ pub struct MixerUi {
     pub solo: Option<(Vec<u16>, Vec<(u16, bool)>)>,
     /// The track and effect slot the wheel last moved, and where the mouse was then (`slot_wheel`).
     pub wheel_grab: Option<(u16, u8, (f32, f32))>,
-    /// View ▸ Waveforms (Suave Studio's design, saved in `.lemon` files, `lemon_state`): each strip's meter shows its recent peaks as a waveform
+    /// View ▸ Waveforms (Suwave Studio's design, saved in `.lemon` files, `lemon_state`): each strip's meter shows its recent peaks as a waveform
     /// scrolling up, newest at the bottom; `waves` holds them per track (L, R, linear), newest last.
     pub waveforms: bool,
     pub waves: Vec<std::collections::VecDeque<[f32; 2]>>,
-    /// View ▸ Extra properties (Suave Studio's design, saved in `.lemon` files, on by default): the strips show the reverse
+    /// View ▸ Extra properties (Suwave Studio's design, saved in `.lemon` files, on by default): the strips show the reverse
     /// polarity and swap buttons and the stereo separation knob.
     pub extra: bool,
     /// What drags on the selected faders keep while the selection lasts.
@@ -543,8 +543,8 @@ fn changed(s: &mut State) {
     s.piano.dirty = true;
 }
 
-/// The help page of the plugin in slot `slot` of the current track (spec: ui/plugin-window.md "Help", Suave Studio's
-/// design): a hosted plugin's own page (`os_host::Plugin::help_url`); for Suave Studio's own plugins, the effects the
+/// The help page of the plugin in slot `slot` of the current track (spec: ui/plugin-window.md "Help", Suwave Studio's
+/// design): a hosted plugin's own page (`os_host::Plugin::help_url`); for Suwave Studio's own plugins, the effects the
 /// engine plays itself and a container, its page in the wiki. `None`: an empty slot, or a hosted plugin that names no
 /// page.
 pub(crate) fn slot_help(app: &App, slot: u8) -> Option<String> {
@@ -564,10 +564,10 @@ pub(crate) fn slot_help(app: &App, slot: u8) -> Option<String> {
     }
 }
 
-/// Scaling ▸ choices (Suave Studio's design): Main, then these percents.
+/// Scaling ▸ choices (Suwave Studio's design): Main, then these percents.
 pub const SCALES: [u16; 5] = [100, 125, 150, 175, 200];
 
-/// The slot menu's Scaling ▸ (Suave Studio's design, saved in `.lemon` files): Main (the program's scale) or a fixed scale for
+/// The slot menu's Scaling ▸ (Suwave Studio's design, saved in `.lemon` files): Main (the program's scale) or a fixed scale for
 /// the hosted plugin's window and editor, radio items; greyed for an effect the engine plays itself (no editor).
 fn scaling_menu(app: &App, slot: u8) -> PItem {
     let key = crate::plugins::fx_key(app.state.selected_mixer, slot);
@@ -589,7 +589,7 @@ pub const AUTO_BYPASS_ALL_LABEL: &str = "Switch auto-bypass for all plugins";
 
 /// Switch auto-bypass for all plugins (spec: ui/channel-switches.md §5): every plugin's Auto-bypass when silent (the
 /// mixer slots' and the plugin channels', `os_model::PluginCpu::smart_disable`) on when one is off, as the original
-/// does; with all of them on, all off (Suave Studio's choice: the original's answer there was not observed). The
+/// does; with all of them on, all off (Suwave Studio's choice: the original's answer there was not observed). The
 /// plugins inside containers have switches of their own (`crate::container::Member::cpu`) and are switched with them.
 /// No message, as in the original. Returns whether there was a plugin to switch.
 pub(crate) fn switch_auto_bypass(s: &mut State) -> bool {
@@ -1439,7 +1439,7 @@ pub fn add_track(s: &mut State, at: Option<u16>) -> u16 {
     n
 }
 
-/// The most tracks one Insert multiple... adds (Suave Studio's choice).
+/// The most tracks one Insert multiple... adds (Suwave Studio's choice).
 pub const INSERT_MAX: u16 = 100;
 
 /// Insert multiple... (the track menu): `text` read as a count (1 to `INSERT_MAX`) of new tracks inserted in front of
@@ -1633,10 +1633,10 @@ fn track_items(s: &State, n: u16) -> Vec<PItem> {
         PItem::new("Rename, color and icon...", mx(MCmd::Rename(n))).key("F2"),
         PItem::sub("Change color...", colors),
         PItem::new("Random color", mx(MCmd::RandomColor(n))),
-        // Greyed with one track selected, as in the original's menu (§6.1); with several it is Suave Studio's version of
+        // Greyed with one track selected, as in the original's menu (§6.1); with several it is Suwave Studio's version of
         // the channel rack's gradient (no dialog).
         if is_selected(s, n) && selected(s).len() > 1 { PItem::new("Gradient color...", mx(MCmd::GradientColor)) } else { PItem::not_yet("Gradient color...") },
-        // Suave Studio's design (session only, as the rack's): drawn under the track's name.
+        // Suwave Studio's design (session only, as the rack's): drawn under the track's name.
         PItem::sub("Change icon...", crate::playlist::icon_items(s, crate::playlist::TRACK_ICON_KEY + usize::from(n))),
         // Greyed on tracks that have an audio track already (Assign) or none (Unassign), as in the original.
         {
@@ -1740,7 +1740,7 @@ fn insert_only(n: u16, it: PItem) -> PItem {
     if n == 0 { it.off() } else { it }
 }
 
-/// Track routing ▸ (Suave Studio's design; greyed in the original's menu as captured, its entries not seen): the ▲ menu's
+/// Track routing ▸ (Suwave Studio's design; greyed in the original's menu as captured, its entries not seen): the ▲ menu's
 /// four entries (spec: ui/mixer.md §5) for the other selected tracks into track `n`. Greyed when no other track is
 /// selected (the master never sends).
 fn track_routing(s: &State, n: u16) -> PItem {
@@ -1774,7 +1774,7 @@ pub fn options_menu(s: &State, x: f32, y: f32) -> Popup {
         PItem::head("Options"),
         PItem::sub("Disk recording", vec![PItem::new("Auto-create audio clips", Cmd::Mixer(MCmd::AutoClips)).mark(Mark::Check(crate::prefs::check(&crate::prefs::AUTO_AUDIO_CLIPS)))]),
         PItem::sub("Plugin delay compensation", vec![PItem::new("Automatic", Cmd::Mixer(MCmd::PdcAuto)).mark(Mark::Check(!s.project.pdc_off))]),
-        // The current track's own controls (Suave Studio's design, ui/mixer.md §6.1; spec: ui/remote-control.md §6).
+        // The current track's own controls (Suwave Studio's design, ui/mixer.md §6.1; spec: ui/remote-control.md §6).
         PItem::new("Link all parameters...", Cmd::Remote(crate::remote::RCmd::LinkTrack(s.selected_mixer))),
         PItem::sub(
             "View",
@@ -1783,7 +1783,7 @@ pub fn options_menu(s: &State, x: f32, y: f32) -> Popup {
                 PItem::new("Extra properties", Cmd::Mixer(MCmd::ViewExtra)).mark(Mark::Check(s.mixer.extra)),
             ],
         ),
-        // In a native window of its own (Suave Studio's design: ui/mixer.md §6.2).
+        // In a native window of its own (Suwave Studio's design: ui/mixer.md §6.2).
         PItem::new("Detached", Cmd::Detach(crate::app::Win::Mixer, !s.is_detached(crate::app::Win::Mixer))).mark(Mark::Check(s.is_detached(crate::app::Win::Mixer))),
         PItem::sep(),
         PItem::sub("Trim unused tracks", trim_items(s)),
@@ -1828,7 +1828,7 @@ pub fn slot_menu(app: &App, slot: u8, x: f32, y: f32) -> Popup {
         PItem::sub("Replace", replace),
         PItem::new("Delete...", mx(MCmd::SlotDelete(slot))),
         PItem::sep(),
-        // Suave Studio's Patcher, slice 1 (`crate::container`).
+        // Suwave Studio's Patcher, slice 1 (`crate::container`).
         PItem { enabled: crate::container::can_wrap(app, slot, false), ..PItem::new(crate::container::WRAP, mx(MCmd::Wrap(slot, false))) },
         PItem { enabled: crate::container::can_wrap(app, slot, true), ..PItem::new(crate::container::WRAP_ALL, mx(MCmd::Wrap(slot, true))) },
         PItem::head("Presets"),
@@ -1854,10 +1854,10 @@ pub fn slot_menu(app: &App, slot: u8, x: f32, y: f32) -> Popup {
         PItem::sep(),
         PItem::new("View editor", mx(MCmd::SlotView(slot))).mark(Mark::Check(false)),
         PItem::new("Rename, color and icon...", mx(MCmd::SlotRename(slot))).key("F2"),
-        // Suave Studio's design (session only, as the slot's name): the track menu's colours, for the slot.
+        // Suwave Studio's design (session only, as the slot's name): the track menu's colours, for the slot.
         PItem::sub("Change color...", color_items(|c| mx(MCmd::SlotColor(slot, c)))),
         PItem::new("Random color", mx(MCmd::SlotRandomColor(slot))),
-        // Suave Studio's design (session only): drawn before the slot's name and on its plugin window.
+        // Suwave Studio's design (session only): drawn before the slot's name and on its plugin window.
         PItem::sub("Change icon...", crate::playlist::icon_items(s, crate::plugins::fx_key(s.selected_mixer, slot))),
         PItem::sep(),
         scaling_menu(app, slot),
@@ -2572,7 +2572,7 @@ impl App {
     }
 
     /// Open audio editor and record: a Tesla on track `t` set up as an audio logger, as FL's quick load sets Edison
-    /// (spec: plugins/tesla/README.md "Recording into Tesla from Suave Studio"): records on the host's play, for 5
+    /// (spec: plugins/tesla/README.md "Recording into Tesla from Suwave Studio"): records on the host's play, for 5
     /// minutes, appended, slaved to the transport, armed.
     pub(crate) fn audio_logger(&mut self, t: u16) {
         self.tesla_for_recording(t, |s| {
@@ -2584,7 +2584,7 @@ impl App {
         });
     }
 
-    /// A Tesla on track `t` to record into (spec: plugins/tesla/README.md "Recording into Tesla from Suave Studio"):
+    /// A Tesla on track `t` to record into (spec: plugins/tesla/README.md "Recording into Tesla from Suwave Studio"):
     /// the track's first Tesla when it holds no sample, else a new one in the first free slot, so no audio or undo
     /// history is touched. `set` changes its state (the empty one is reloaded with it, a new one starts from it) and
     /// its window is shown. False when there is no Tesla to use (the message says why).
@@ -2643,7 +2643,7 @@ impl App {
         true
     }
 
-    /// Remove all (audio editor) instances (spec: plugins/tesla/README.md "Recording into Tesla from Suave Studio"):
+    /// Remove all (audio editor) instances (spec: plugins/tesla/README.md "Recording into Tesla from Suwave Studio"):
     /// asks first, since removed slots can't be brought back yet; with none, says so.
     /// The External input question for track `t` (spec: audio/track-io.md §1.4), unless Remember my choice answered it.
     pub(crate) fn ask_external(&mut self, t: u16) {
@@ -2685,7 +2685,7 @@ impl App {
             return;
         }
         if !self.plugins.hosted.contains_key(&key) {
-            self.state.message = Some("This slot's plugin is not hosted (no Suave Studio version of it yet)".into());
+            self.state.message = Some("This slot's plugin is not hosted (no Suwave Studio version of it yet)".into());
             return;
         }
         #[cfg(not(plugin_windows))]
@@ -3416,7 +3416,7 @@ mod tests {
             assert!(a.state.message.as_deref().is_some_and(|m| m.starts_with("Saved")), "{:?}", a.state.message);
         };
         // The mixer's slot records (after the first track record, event 236): track, slot and mark (byte 40, which
-        // Suave Studio does not read).
+        // Suwave Studio does not read).
         let records = || {
             let file = FlpFile::parse(&std::fs::read(&path).unwrap()).unwrap();
             let ev = file.chunks.into_iter().find_map(|c| match c.body {
@@ -3460,7 +3460,7 @@ mod tests {
 
     /// Open audio editor and record: a Tesla set up as an audio logger (On play, 5 minutes, Append, slaved, armed). An
     /// empty Tesla on the track is used; one holding a sample is left alone for a new one (spec:
-    /// plugins/tesla/README.md "Recording into Tesla from Suave Studio").
+    /// plugins/tesla/README.md "Recording into Tesla from Suwave Studio").
     #[test]
     fn open_audio_editor_and_record_sets_up_a_logger() {
         use tesla::state::{from_plugin_state, plugin_state, Saved, WHEN_ON_PLAY};
@@ -3493,7 +3493,7 @@ mod tests {
 
     /// Remove all (audio editor) instances, in Mixer options and TOOLS > Macros: every Tesla (a project's Edison slots
     /// too) goes after a question; with none, a message (spec: plugins/tesla/README.md "Recording into Tesla from
-    /// Suave Studio").
+    /// Suwave Studio").
     #[test]
     fn remove_all_audio_editors_asks_first() {
         let mut a = app();
@@ -3646,7 +3646,7 @@ mod tests {
         assert_eq!(t, [2, 4]);
     }
 
-    /// Track routing ▸ (Suave Studio's design): greyed until another track is selected; then the ▲ menu's four entries
+    /// Track routing ▸ (Suwave Studio's design): greyed until another track is selected; then the ▲ menu's four entries
     /// route or sidechain the other selected tracks into this one, one undo step each.
     #[test]
     fn track_routing_routes_the_selected_tracks_here() {
@@ -3671,7 +3671,7 @@ mod tests {
         assert_eq!(send(&a.state, 5, 5), None, "this track does not route to itself");
     }
 
-    /// The slot menu's Change color... and Random color (Suave Studio's design): the slot gets a colour (Default clears
+    /// The slot menu's Change color... and Random color (Suwave Studio's design): the slot gets a colour (Default clears
     /// it), which moves with the slot and goes with its plugin.
     #[test]
     fn slot_colors_follow_the_slot() {
@@ -3702,7 +3702,7 @@ mod tests {
         assert!(a.state.mixer.slot_colors.is_empty());
     }
 
-    /// Change icon... on the track menu and the slot menu (Suave Studio's design, session only): the icon moves with its
+    /// Change icon... on the track menu and the slot menu (Suwave Studio's design, session only): the icon moves with its
     /// track and slot and goes with a deleted track; the slot menu's Link all parameters... opens the link box.
     #[test]
     fn icons_follow_tracks_and_slots() {
@@ -3800,7 +3800,7 @@ mod tests {
         assert!(!a.state.project.pdc_off, "one undo step");
     }
 
-    /// Options ▸ View ▸ Waveforms (Alt+W, the title bar's View waveforms) and Extra properties (Suave Studio's design):
+    /// Options ▸ View ▸ Waveforms (Alt+W, the title bar's View waveforms) and Extra properties (Suwave Studio's design):
     /// switches of the window; with Waveforms on each track keeps its recent peaks, newest last, and the meters keep
     /// moving until the waveforms are quiet.
     #[test]
@@ -3831,8 +3831,8 @@ mod tests {
         assert!(!a.state.mixer.waveforms && a.state.mixer.waves.is_empty());
     }
 
-    /// The slot menu's Help (Suave Studio's design): an effect the engine plays itself opens its page in the wiki, under
-    /// its Suave Studio name, and so does a container; a plugin naming no page says so.
+    /// The slot menu's Help (Suwave Studio's design): an effect the engine plays itself opens its page in the wiki, under
+    /// its Suwave Studio name, and so does a container; a plugin naming no page says so.
     #[test]
     fn slot_help_opens_the_plugins_page() {
         let mut a = app();

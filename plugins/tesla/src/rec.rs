@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Recording: which input frames to keep, by the When mode (Tesla's own rule until Edison's is measured), how much of
 //! the take the For limit leaves (the last of it: a rolling log), and the lock-free ring that carries the frames from

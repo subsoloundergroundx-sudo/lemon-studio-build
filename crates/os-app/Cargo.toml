@@ -1,12 +1,12 @@
 [package]
 name = "os-app"
-description = "Suave Studio: the application"
+description = "Suwave Studio: the application"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
 [[bin]]
-name = "suavestudio"
+name = "suwavestudio"
 path = "src/main.rs"
 
 [dependencies]
@@ -81,7 +81,7 @@ windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphic
 # Shared mode plays through the sound server (PulseAudio, or PipeWire's pipewire-pulse) as other programs do; the
 # PulseAudio host speaks the protocol in Rust, so no system library is linked. Exclusive mode opens ALSA directly.
 cpal = { version = "0.18", features = ["pulseaudio", "jack"] }
-# The cards the sound server gave up on while Suave Studio had them through ALSA (`device::sound_server`): the
+# The cards the sound server gave up on while Suwave Studio had them through ALSA (`device::sound_server`): the
 # protocol crate cpal's PulseAudio host is built on.
 pulseaudio = "0.3"
 x11rb = { version = "0.13", features = ["randr", "resource_manager", "shape"] }

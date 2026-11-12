@@ -1,13 +1,13 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // Copyright (C) 2026 ariymarkowitz
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Plugin windows on macOS: the frame (`super`) in an AppKit view. Docked, as on Windows: a subview of the main window's
 //! view (winit's, the owner), above the app's own drawing (softbuffer's layer in the same view), masked to the workspace
 //! minus the app's windows and popups above it (a shape layer on the frame's layer; clicks outside the mask fall through
 //! to the main window) and stacked with the app's windows. The menu arrow's "Detached" moves the same view into a
-//! borderless panel of its own: a floating panel, above the main window while Suave Studio is active and hidden while
+//! borderless panel of its own: a floating panel, above the main window while Suwave Studio is active and hidden while
 //! another application is (owned windows on Windows stay above their owner in the same way). The plugin parents its
 //! editor into a child view below the strip, in points: editors follow the window's backing scale themselves.
 //!
@@ -154,7 +154,7 @@ define_class!(
     // SAFETY: NSView has no subclassing requirements; no `Drop`.
     #[unsafe(super(NSView, NSResponder))]
     #[thread_kind = MainThreadOnly]
-    #[name = "SuaveStudioPluginFrame"]
+    #[name = "SuwaveStudioPluginFrame"]
     #[ivars = Weak<Frame>]
     struct FrameView;
 
@@ -311,7 +311,7 @@ define_class!(
     // SAFETY: NSPanel has no subclassing requirements; no `Drop`.
     #[unsafe(super(NSPanel, NSWindow, NSResponder))]
     #[thread_kind = MainThreadOnly]
-    #[name = "SuaveStudioPluginPanel"]
+    #[name = "SuwaveStudioPluginPanel"]
     struct FramePanel;
 
     impl FramePanel {
@@ -343,7 +343,7 @@ impl FramePanel {
         let p: Retained<FramePanel> =
             unsafe { msg_send![super(this), initWithContentRect: rect, styleMask: NSWindowStyleMask::Borderless, backing: NSBackingStoreType::Buffered, defer: false] };
         unsafe { p.setReleasedWhenClosed(false) };
-        // Above the main window while Suave Studio is active, hidden while another application is.
+        // Above the main window while Suwave Studio is active, hidden while another application is.
         p.setFloatingPanel(true);
         p.setHidesOnDeactivate(true);
         p.setBecomesKeyOnlyIfNeeded(false);
@@ -1114,7 +1114,7 @@ define_class!(
     // SAFETY: NSView has no subclassing requirements; no `Drop`.
     #[unsafe(super(NSView, NSResponder))]
     #[thread_kind = MainThreadOnly]
-    #[name = "SuaveStudioLiftedPopup"]
+    #[name = "SuwaveStudioLiftedPopup"]
     struct LiftView;
 
     impl LiftView {

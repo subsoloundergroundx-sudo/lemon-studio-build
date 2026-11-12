@@ -1,9 +1,9 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! VST 2 plugin hosting: loads VST 2 plugin files (Windows DLLs, Linux shared objects, macOS `.vst` bundles), lists the
-//! plugins they offer and runs instances behind Suave Studio's format-neutral hosting layer (`os_host::Library` /
+//! plugins they offer and runs instances behind Suwave Studio's format-neutral hosting layer (`os_host::Library` /
 //! `os_host::Plugin`), like `os-vst3` and `os-clap` do for their formats.
 //!
 //! The interface comes from clean-room sources only ([`abi`]): Steinberg's VST 2 SDK is neither used nor needed.
@@ -46,7 +46,7 @@ fn debug() -> bool {
     os_host::debug()
 }
 
-/// The id Suave Studio knows a VST 2 plugin by: its unique id as 8 uppercase hex digits (`'4FTP'` = `34465450`).
+/// The id Suwave Studio knows a VST 2 plugin by: its unique id as 8 uppercase hex digits (`'4FTP'` = `34465450`).
 pub fn id_text(unique_id: i32) -> String {
     format!("{:08X}", unique_id as u32)
 }
@@ -892,7 +892,7 @@ impl Plugin {
         Some(saved.to_bytes())
     }
 
-    /// Restores a `save_state` blob, one FL Studio saved, or one Suave Studio's first saves wrote ([`state`]).
+    /// Restores a `save_state` blob, one FL Studio saved, or one Suwave Studio's first saves wrote ([`state`]).
     pub fn load_state(&mut self, data: &[u8]) -> bool {
         match Saved::parse(data, self.inst.flags() & flags::CHUNKS != 0) {
             Some(Saved::Chunk(mut c)) => {

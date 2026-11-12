@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Lemon Sampler: Suave Studio's sampler instrument as a VST3 / CLAP plugin (nih-plug).
+//! Lemon Sampler: Suwave Studio's sampler instrument as a VST3 / CLAP plugin (nih-plug).
 //!
 // spec: plugins/lemon-sampler.md, plugins/plugin-formats.md
 #![allow(semicolon_in_expressions_from_non_local_macros)]
@@ -34,7 +34,7 @@ pub struct Processed {
     /// New whenever what the voices play changes: the engine takes each processed sample once.
     pub serial: u64,
     pub sample: Option<Arc<Sample>>,
-    /// **(Suave Studio)** The played sample kept on disk (Keep on disk), in place of `sample`.
+    /// **(Suwave Studio)** The played sample kept on disk (Keep on disk), in place of `sample`.
     pub disk: Option<Arc<stream::Played>>,
     /// The played sample's loop (start and end frame, both inclusive), whether or not voices use it.
     pub looped: Option<(usize, usize)>,
@@ -128,7 +128,7 @@ pub fn source_bits(path: &Path) -> u32 {
 /// A sample file's bit depth as [`source_bits`] gives it, and what the played sample needs from the file beyond its
 /// frames: the first loop of a WAV file's `smpl` chunk (spec: audio/sampler.md "The sample file") and whether the
 /// file is 16-bit mono PCM (audio/precomputed-effects.md "Stereo delay"). A WAV file's chunks are walked without
-/// reading its audio. **(Suave Studio)** Loops are read from WAV files only (not yet from a WavPack file's wrapper).
+/// reading its audio. **(Suwave Studio)** Loops are read from WAV files only (not yet from a WavPack file's wrapper).
 pub fn source_info(path: &Path) -> (u32, fx::Source) {
     let mut src = fx::Source::default();
     let Ok(mut f) = std::fs::File::open(path) else {
@@ -184,17 +184,17 @@ pub fn source_info(path: &Path) -> (u32, fx::Source) {
 }
 
 thread_local! {
-    /// **(Suave Studio)** While the host opens a project, instances it starts from a saved state on this thread build
+    /// **(Suwave Studio)** While the host opens a project, instances it starts from a saved state on this thread build
     /// their played sample on build threads instead of in `initialize` (spec: ui/project-loading.md §2): the host's
     /// window keeps painting.
     static DEFER_BUILDS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
-/// Ticks per quarter note of the project when Suave Studio hosts the plugin (0: another host). Suave Studio hands its
+/// Ticks per quarter note of the project when Suwave Studio hosts the plugin (0: another host). Suwave Studio hands its
 /// instruments one tick per `process` call (spec: audio/conventions.md "Tick"), and the voices then step on those calls
 /// (`dsp::Time::host_ticks`). **(OS)**
 static HOST_PPQ: AtomicU32 = AtomicU32::new(0);
 
-/// Suave Studio plays a project of `ppq` ticks per quarter note, one tick per `process` call, through the instances of
+/// Suwave Studio plays a project of `ppq` ticks per quarter note, one tick per `process` call, through the instances of
 /// this process.
 pub fn set_host_ticks(ppq: u16) {
     HOST_PPQ.store(u32::from(ppq), Ordering::Relaxed);
@@ -326,7 +326,7 @@ impl Shared {
         self.set_loaded(None, "", fx::Source::default(), None, params);
     }
 
-    /// **(Suave Studio)** The played sample plays from disk with these settings (Keep on disk on, no realtime stretch
+    /// **(Suwave Studio)** The played sample plays from disk with these settings (Keep on disk on, no realtime stretch
     /// method, no step that changes the file's frames): its loop.
     fn streams(&self, params: &SamplerParams, source: &fx::Source, layout: &stream::Layout) -> Option<Option<(usize, usize)>> {
         let dk = params.disk_key();
@@ -375,10 +375,10 @@ impl Shared {
         }
     }
 
-    /// One pass of `precompute`. **(Suave Studio)** Keep on disk: a played sample that is the file's frames as they
+    /// One pass of `precompute`. **(Suwave Studio)** Keep on disk: a played sample that is the file's frames as they
     /// are, from a file that can stream, plays from disk: the frames around the points voices start at are read, the
     /// decoded file is let go. Otherwise the file is decoded (when it is not already) and built as always (spec:
-    /// plugins/lemon-sampler.md "Keep on disk (Suave Studio)").
+    /// plugins/lemon-sampler.md "Keep on disk (Suwave Studio)").
     fn update(&self, params: &SamplerParams) {
         let version = self.raw_version.load(Ordering::Acquire);
         let key = params.fx_key(self.tempo(), self.rate());
@@ -713,7 +713,7 @@ impl LemonSampler {
 
 impl Plugin for LemonSampler {
     const NAME: &'static str = "Lemon Sampler";
-    const VENDOR: &'static str = "Suave Studio";
+    const VENDOR: &'static str = "Suwave Studio";
     const URL: &'static str = "";
     const EMAIL: &'static str = "";
     const VERSION: &'static str = env!("CARGO_PKG_VERSION");
@@ -782,7 +782,7 @@ impl Plugin for LemonSampler {
         }
         self.pick_up_sample(ctx);
         // An offline render or an export waits for frames from disk (spec: plugins/lemon-sampler.md "Keep on disk
-        // (Suave Studio)").
+        // (Suwave Studio)").
         self.engine.wait = self.offline || stream::exporting();
         self.engine.begin(buffer.samples(), time(ctx.transport()));
         let tempo = self.shared.tempo();
@@ -831,7 +831,7 @@ impl Plugin for LemonSampler {
 // plugins by them (spec: plugins/plugin-formats.md, identity).
 impl ClapPlugin for LemonSampler {
     const CLAP_ID: &'static str = "org.openstudio.open-sampler";
-    const CLAP_DESCRIPTION: Option<&'static str> = Some("Suave Studio's sampler instrument");
+    const CLAP_DESCRIPTION: Option<&'static str> = Some("Suwave Studio's sampler instrument");
     const CLAP_MANUAL_URL: Option<&'static str> = None;
     const CLAP_SUPPORT_URL: Option<&'static str> = None;
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::Instrument, ClapFeature::Sampler, ClapFeature::Stereo];
@@ -842,7 +842,7 @@ impl Vst3Plugin for LemonSampler {
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Instrument, Vst3SubCategory::Sampler];
 }
 
-// Built as a plugin module: the C entry points hosts look for. Linked into Suave Studio (`linked` feature): only the
+// Built as a plugin module: the C entry points hosts look for. Linked into Suwave Studio (`linked` feature): only the
 // symbol-free table, so several Lemon plugins fit in one program (spec: plugins/plugin-formats.md).
 #[cfg(not(feature = "linked"))]
 nih_export_clap!(LemonSampler);
@@ -1019,7 +1019,7 @@ mod tests {
     }
 
     // ---------------------------------------------------------------------------------------------------------------
-    // Keep on disk (spec: plugins/lemon-sampler.md "Keep on disk (Suave Studio)")
+    // Keep on disk (spec: plugins/lemon-sampler.md "Keep on disk (Suwave Studio)")
 
     use std::path::PathBuf;
     use std::time::{Duration, Instant};

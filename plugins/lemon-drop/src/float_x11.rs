@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The floating display (X11; XWayland under Wayland): the display in a borderless top-level window of its own at the
 //! state's window rectangle, see-through wherever the display paints nothing (a 32-bit visual, which needs a compositor).

@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! What the input devices' messages do (spec: ui/midi-settings.md §3, §4, §8): notes play the selected channel through
 //! the velocity curve and links, the foot pedal holds them, the channels set on Settings > MIDI preview, jump and mute,
@@ -839,11 +839,11 @@ mod tests {
         app.midi = crate::midi_in::MidiIn::open(|| {});
         app.midi_out = crate::midi_out::MidiOut::start(app.transport.watch());
         let name = app.midi.outputs.iter().find(|n| n.contains("LemonKeys")).cloned().expect("a LemonKeys output");
-        let input = midir::MidiInput::new("Suave Studio clock test").unwrap();
+        let input = midir::MidiInput::new("Suwave Studio clock test").unwrap();
         let port = input.ports().into_iter().find(|p| input.port_name(p).is_ok_and(|n| n.contains("LemonKeys")));
         let got: Arc<Mutex<Vec<u8>>> = Arc::default();
         let sink = got.clone();
-        let mut input = midir::MidiInput::new("Suave Studio clock test").unwrap();
+        let mut input = midir::MidiInput::new("Suwave Studio clock test").unwrap();
         input.ignore(midir::Ignore::None);
         let _conn = input
             .connect(&port.expect("a LemonKeys input"), "clock", move |_, b, _| sink.lock().unwrap().push(b[0]), ())

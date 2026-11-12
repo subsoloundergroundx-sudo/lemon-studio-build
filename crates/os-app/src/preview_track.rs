@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Audio ▸ Mixer ▸ Browser preview track (`prefs::BROWSER_PREVIEW_TRACK`): the browser's previews enter the open
 //! project's mixer at the chosen insert track, as a channel routed there would, and reach the master through that

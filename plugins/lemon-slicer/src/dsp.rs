@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The voices: a note plays its key's slice from its start to the next slice's start (or the sample's end), read with
 //! linear interpolation at the sample's own speed times the pitch shift, with the attack / decay fades, the declick

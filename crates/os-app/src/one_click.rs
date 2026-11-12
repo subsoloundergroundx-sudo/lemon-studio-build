@@ -1,11 +1,11 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! One-click audio recording (spec: ui/one-click-recording.md §2): the toolbar's microphone (and TOOLS > One-click
 //! audio recording) picks an input, plays the song with Record armed and turns what came in into a new audio clip
 //! channel and its clip in the playlist where playback started, or (Into the audio editor) into Tesla on the master
-//! track (spec: plugins/tesla/README.md "Recording into Tesla from Suave Studio").
+//! track (spec: plugins/tesla/README.md "Recording into Tesla from Suwave Studio").
 
 use crate::app::{Action, App, State};
 use crate::capture::{self, capture, Input, InputStream, Recorder};
@@ -254,7 +254,7 @@ impl App {
     }
 
     /// The take into Tesla on the master track: its first Tesla if that holds no sample, else a new one (spec:
-    /// plugins/tesla/README.md "Recording into Tesla from Suave Studio"). The file stays in `Recorded` either way.
+    /// plugins/tesla/README.md "Recording into Tesla from Suwave Studio"). The file stays in `Recorded` either way.
     pub(crate) fn take_to_editor(&mut self, path: &std::path::Path) -> String {
         let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
         let sample = match std::fs::read(path).map_err(|e| e.to_string()).and_then(|b| tesla::wav::read(&b)) {

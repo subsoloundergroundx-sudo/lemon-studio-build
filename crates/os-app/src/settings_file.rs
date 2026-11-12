@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The program's choices that outlive a run: one file in the user folder, `settings.txt`, never the project. Every
 //! app-wide choice the user makes and should find again at the next start is kept here under a stable key; a new
@@ -8,7 +8,7 @@
 //!
 //! The file is `key=value` lines. A key's value is its last line's; setting one replaces its first line (dropping any
 //! later one) or adds a line at the end; lines of keys this version does not know are written back as they were, so an
-//! older or newer Suave Studio keeps what the other wrote. A missing or unreadable value is the reader's default. The
+//! older or newer Suwave Studio keeps what the other wrote. A missing or unreadable value is the reader's default. The
 //! file is read once, at the first read, and written whole whenever a value changes. Tests never read or write the user folder: each test thread has a store of its own, empty at its start.
 //!
 //! Keys so far: `toolbar_separators`, `toolbar_flat_buttons`, `toolbar_hint_bar` (`views::toolbar::Opts`),

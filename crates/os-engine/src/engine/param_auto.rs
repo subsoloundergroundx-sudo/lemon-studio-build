@@ -1,7 +1,7 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // Copyright (C) 2026 thacer13
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Automation clips that move plugin parameters (song mode): each clip's curve is sampled every [`PARAM_STEP`] frames
 //! inside a block and every value that changed becomes a parameter event at its frame offset, for the channel's
@@ -13,7 +13,7 @@ use os_model::target::Target;
 
 use super::{Engine, Fx, FxSlot};
 
-/// Frames between two samples of a parameter curve (a Suave Studio choice).
+/// Frames between two samples of a parameter curve (a Suwave Studio choice).
 pub const PARAM_STEP: usize = 64;
 
 /// Where a parameter event goes.
@@ -430,7 +430,7 @@ mod tests {
         assert!((seen[0].2 - 0.25).abs() < 1e-9);
     }
 
-    /// A clip on a container slot's parameters (Suave Studio's member targets: spec plugins/patcher/README.md §4.2)
+    /// A clip on a container slot's parameters (Suwave Studio's member targets: spec plugins/patcher/README.md §4.2)
     /// drives the member it names: a parameter of its effect as that effect takes values (events, or one per tick), its
     /// wet level in the chain; another member hears nothing of it.
     #[test]

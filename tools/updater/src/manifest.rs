@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! A release channel's manifest: `nightly.json` or `stable.json`, written and signed by the release workflow
 //! (`.github/workflows/release.yml`), signed with minisign. It names the channel's newest build and, per platform, the
@@ -156,7 +156,7 @@ mod tests {
     const BODY: &[u8] = br#"{"channel":"nightly","version":"2026.11.7.1","assets":{"windows-x86_64":{"url":"https://example.invalid/a.exe","size":3,"sha256":"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"}}}"#;
     const SIG: &str = "untrusted comment: signature from rsign secret key
 RURbrq2kSnur9oGwtsObmQdSbebup0WmxfV3i9lx6JG9wQtaEK2OqMw6uEw5yL2nvXpL7kVwuPou0MWIWbRVJwCW4ncRARf2XwQ=
-trusted comment: suavestudio nightly 2026.11.7.1
+trusted comment: suwavestudio nightly 2026.11.7.1
 yBFH76fWe28O6lf7nNetV+sKQgVqbVa/oFOHYguWLovG9++HyRUbDadW7Gcd7mRSNn2pcHhqfKGOM88m+nLeCQ==
 ";
 

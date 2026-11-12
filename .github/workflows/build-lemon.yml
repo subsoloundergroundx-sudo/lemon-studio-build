@@ -1,4 +1,4 @@
-name: Build Suave Studio (Windows)
+name: Build Suwave Studio (Windows)
 
 on:
   push:
@@ -21,11 +21,11 @@ jobs:
       - name: Install Rust (stable)
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Build suavestudio.exe
+      - name: Build suwavestudio.exe
         run: cargo build -p os-app --release
 
       - name: Upload app
         uses: actions/upload-artifact@v4
         with:
-          name: SuaveStudio-windows
-          path: target/release/suavestudio.exe
+          name: SuwaveStudio-windows
+          path: target/release/suwavestudio.exe

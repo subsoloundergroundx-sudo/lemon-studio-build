@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! The window around a hosted plugin's editor: Suave Studio's title bar (menu arrow, gear, channel name, "(mixer target)",
+//! The window around a hosted plugin's editor: Suwave Studio's title bar (menu arrow, gear, channel name, "(mixer target)",
 //! Presets box, minimize, close) and the gear-toggled strip, one row: the plugin's page tabs (a plain plugin has the plug
 //! tab, a Lemon plugin joined through the host link brings its own pages), the Misc wrench, then
 //! ON / PAN / VOL / PITCH / RANGE / TRACK. The plugin parents its editor into a child area below the strip.
@@ -15,7 +15,7 @@
 //!   Plugin editors on Linux embed only in X11 windows, so under Wayland the frame is an XWayland window, and an X11
 //!   window cannot be a child of the Wayland main window.
 //! - `cocoa` (macOS): docked as on Windows (a view in the main window's view, masked to the workspace) until "Detached"
-//!   moves it into a panel of its own, kept above the main window while Suave Studio is active.
+//!   moves it into a panel of its own, kept above the main window while Suwave Studio is active.
 //!
 // spec: ui/plugin-window.md, plugins/host-link.md, plugins/lemon-sampler.md (strip geometry), ui/knobs.md (drag 1/1024 per px)
 
@@ -45,9 +45,9 @@ mod cocoa;
 #[cfg(target_os = "macos")]
 pub use cocoa::{default_position, lift_hide, lift_show, pointer, row_window_at, screen_to_main, stack, take_exposed, take_keys, take_lift_input, FrameWindow};
 
-/// TOOLS > Set keyboard focus of all plugins to ▸ (Suave Studio's design; spec: ui/channel-switches.md §6): whether
+/// TOOLS > Set keyboard focus of all plugins to ▸ (Suwave Studio's design; spec: ui/channel-switches.md §6): whether
 /// plugin editors take the computer keyboard (Enabled, the default) or never get it (Disabled), the keys then going to
-/// Suave Studio as those pressed in an editor already do (`take_keys`: the typing keyboard, Space). Saved in `.lemon` files (`lemon_state`).
+/// Suwave Studio as those pressed in an editor already do (`take_keys`: the typing keyboard, Space). Saved in `.lemon` files (`lemon_state`).
 static EDITOR_KEYS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
 
 /// Whether plugin editors take the keyboard.
@@ -182,7 +182,7 @@ fn c_caption() -> Color {
 #[derive(Clone, Debug, PartialEq)]
 pub struct ChannelInfo {
     pub name: String,
-    /// The icon chosen with Change icon... (Suave Studio's design, `crate::playlist::ICONS`), drawn before the name.
+    /// The icon chosen with Change icon... (Suwave Studio's design, `crate::playlist::ICONS`), drawn before the name.
     pub icon: Option<crate::icons::Icon>,
     /// "Bus 3" / "Master".
     pub target: String,
@@ -865,7 +865,7 @@ impl State {
         let part = part_at(self, x, y);
         match part {
             Some(Part::Menu) => {
-                // The app draws the menu (its own popup, like every other Suave Studio menu), below the arrow.
+                // The app draws the menu (its own popup, like every other Suwave Studio menu), below the arrow.
                 let m = MENU_RECT;
                 let (sx, sy) = screen(m.x, m.bottom());
                 self.events.push(FrameEvent::Menu(sx, sy));

@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Suave Studio's 7-band parametric EQ: the processing of the original's every mode (plain, HQ Legacy, HQ+, HQ
+//! Suwave Studio's 7-band parametric EQ: the processing of the original's every mode (plain, HQ Legacy, HQ+, HQ
 //! Enhanced and LIN), shared by the engine's own slot effect and the Lemon Parametric EQ plugin, the editor's settings
 //! and curves, and the effect built from a project's Parametric EQ 2 saved state.
 //!

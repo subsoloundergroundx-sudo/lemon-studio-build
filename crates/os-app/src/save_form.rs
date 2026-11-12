@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Suave Studio's Save as and New project forms (a `project_forms::Form`), which Settings ▸ Project ▸ Data folder ▸ Ask
+//! Suwave Studio's Save as and New project forms (a `project_forms::Form`), which Settings ▸ Project ▸ Data folder ▸ Ask
 //! for data folder brings up: saving a project that was never saved opens Save as instead of the file dialog, FILE ▸
 //! New opens New project over the new project, and the program's start can too. Both name the project and save it into
 //! a folder of its own under a root folder (the user's projects folder unless another was chosen), copying the samples
@@ -198,7 +198,7 @@ impl SaveForm {
     }
 
     /// What is wrong, if anything: a name that cannot name a file, no root folder, a project file that is there already
-    /// (Suave Studio rule: nothing is saved over from the form).
+    /// (Suwave Studio rule: nothing is saved over from the form).
     fn problem(&self) -> Option<String> {
         if !df::valid_name(&self.name.text) {
             return Some("Type a project name (without \\ / : * ? \" < > |).".into());
@@ -268,7 +268,7 @@ impl App {
     }
 
     /// The program has started: with Ask for data folder's first choice, the New project form over the startup project,
-    /// when that is a new one (Suave Studio rule: a project opened from its file is not asked about).
+    /// when that is a new one (Suwave Studio rule: a project opened from its file is not asked about).
     pub fn startup_form(&mut self) {
         if asks_on_startup() && self.state.path.is_none() {
             self.open_new_form();

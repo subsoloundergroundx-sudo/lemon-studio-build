@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Project loading: an opened project's samples are decoded on worker threads, then its sampler channels get their
 //! Lemon Sampler instances a few per frame (their played samples are built on build threads), then its plugin
@@ -158,7 +158,7 @@ impl Drop for Loading {
     }
 }
 
-/// The progress panel, centred in the window (Suave Studio design, spec: ui/project-loading.md §3).
+/// The progress panel, centred in the window (Suwave Studio design, spec: ui/project-loading.md §3).
 pub fn panel_rect(screen: (f32, f32)) -> Rect {
     let (w, h) = (420.0, 92.0);
     Rect::new(((screen.0 - w) / 2.0).round(), ((screen.1 - h) / 2.0).round(), w, h)

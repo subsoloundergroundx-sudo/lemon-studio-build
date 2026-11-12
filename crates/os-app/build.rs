@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Embeds `assets/suavestudio.ico` (a nightly's: `suavestudio-nightly.ico`) as icon resource 1 and the version
+//! Embeds `assets/suwavestudio.ico` (a nightly's: `suwavestudio-nightly.ico`) as icon resource 1 and the version
 //! (`LEMON_VERSION`, else the workspace's) as the version resource (Windows). Uses the Windows SDK's `rc.exe` (or `$RC`);
 //! without it the build goes on and the exe just has no icon. Also sets `cfg(plugin_windows)` where plugin windows exist,
 //! `cfg(lemon_updater)` when `LEMON_UPDATER` names the updater to carry (release builds, `crate::update`), and
@@ -59,7 +59,7 @@ fn factory_presets() {
     std::fs::write(PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("factory_presets.rs"), out).unwrap();
 }
 
-/// Release builds: `LEMON_UPDATER` names the `suavestudio-updater` built just before, which the program carries
+/// Release builds: `LEMON_UPDATER` names the `suwavestudio-updater` built just before, which the program carries
 /// (`update::UPDATER`, through `LEMON_UPDATER_FILE`). A build from source has none.
 fn updater() {
     println!("cargo::rustc-check-cfg=cfg(lemon_updater)");
@@ -110,12 +110,12 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "The Suave Studio contributors"
+      VALUE "CompanyName", "The Suwave Studio contributors"
       VALUE "FileDescription", "{name}"
       VALUE "FileVersion", "{text}"
-      VALUE "InternalName", "suavestudio"
-      VALUE "LegalCopyright", "Copyright (C) 2026 ItsAlphaNeon and the Suave Studio contributors. GPL-3.0-or-later."
-      VALUE "OriginalFilename", "suavestudio.exe"
+      VALUE "InternalName", "suwavestudio"
+      VALUE "LegalCopyright", "Copyright (C) 2026 ItsAlphaNeon and the Suwave Studio contributors. GPL-3.0-or-later."
+      VALUE "OriginalFilename", "suwavestudio.exe"
       VALUE "ProductName", "{name}"
       VALUE "ProductVersion", "{text}"
     END
@@ -134,15 +134,15 @@ fn main() {
     updater();
     let version = version();
     let nightly = nightly();
-    // `plugin_windows`: plugin editors open in Suave Studio's frame windows (Win32 on Windows, X11 on Linux, AppKit on
+    // `plugin_windows`: plugin editors open in Suwave Studio's frame windows (Win32 on Windows, X11 on Linux, AppKit on
     // macOS).
     println!("cargo::rustc-check-cfg=cfg(plugin_windows)");
     if matches!(std::env::var("CARGO_CFG_TARGET_OS").as_deref(), Ok("windows" | "linux" | "macos")) {
         println!("cargo::rustc-cfg=plugin_windows");
     }
-    println!("cargo:rerun-if-changed=assets/suavestudio.rc");
-    println!("cargo:rerun-if-changed=assets/suavestudio.ico");
-    println!("cargo:rerun-if-changed=assets/suavestudio-nightly.ico");
+    println!("cargo:rerun-if-changed=assets/suwavestudio.rc");
+    println!("cargo:rerun-if-changed=assets/suwavestudio.ico");
+    println!("cargo:rerun-if-changed=assets/suwavestudio-nightly.ico");
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows")
         || std::env::var("CARGO_CFG_TARGET_ENV").as_deref() != Ok("msvc")
     {
@@ -153,10 +153,10 @@ fn main() {
         return;
     };
     let out_dir = PathBuf::from(std::env::var("OUT_DIR").unwrap());
-    let out = out_dir.join("suavestudio.res");
-    let (ico, name) = if nightly { ("assets/suavestudio-nightly.ico", "Suave Studio Nightly") } else { ("assets/suavestudio.ico", "Suave Studio") };
+    let out = out_dir.join("suwavestudio.res");
+    let (ico, name) = if nightly { ("assets/suwavestudio-nightly.ico", "Suwave Studio Nightly") } else { ("assets/suwavestudio.ico", "Suwave Studio") };
     let ico = std::path::absolute(ico).expect("icon path");
-    let script = out_dir.join("suavestudio.rc");
+    let script = out_dir.join("suwavestudio.rc");
     std::fs::write(&script, resource_script(&ico, &version, name)).expect("resource script");
     let ok = Command::new(&rc)
         .args(["/nologo", "/fo"])

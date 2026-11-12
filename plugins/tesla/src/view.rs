@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Tesla's editor: painting and hit regions (platform independent), in the Lemon "Pith" plugin look. Edison's five
 //! bands, top to bottom: the toolbar (transport, recording, nine menu buttons, the tool grid, the wordmark and the input
@@ -1717,7 +1717,7 @@ pub fn hint(t: &Target, l: &HintCtx) -> String {
         Target::Menu(MenuId::Options) => "Options".into(),
         Target::Menu(m) => MENUS.iter().find(|(id, _)| id == m).map_or("", |(_, n)| n).to_string(),
         Target::Tool(i) => TOOLS[*i].hint.to_string(),
-        Target::Wordmark => "Tesla: Suave Studio's audio editor and recorder".into(),
+        Target::Wordmark => "Tesla: Suwave Studio's audio editor and recorder".into(),
         Target::Mute => "Mute input".into(),
         Target::Format => "Channels / press to convert".into(),
         Target::Wave => String::new(),

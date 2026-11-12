@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The per-plugin render lock behind the host's `LockMix` / `UnlockMix`, `LockPlugin` / `UnlockPlugin` and
 //! `SuspendOutput` / `ResumeOutput` methods (spec plugins/fruity-abi.md, "Editors": an editor runs on the GUI

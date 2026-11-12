@@ -1,17 +1,17 @@
 # Development notes
 
-The details that used to be in the README. For how to install and use Suave Studio, see the
-[wiki](https://getsuavestudio.app/wiki/). Building on each system is in the
-[build guide](https://getsuavestudio.app/wiki/reference/build-from-source/), and what differs on Linux and macOS is in
-[Troubleshooting](https://getsuavestudio.app/wiki/reference/troubleshooting/).
+The details that used to be in the README. For how to install and use Suwave Studio, see the
+[wiki](https://getsuwavestudio.app/wiki/). Building on each system is in the
+[build guide](https://getsuwavestudio.app/wiki/reference/build-from-source/), and what differs on Linux and macOS is in
+[Troubleshooting](https://getsuwavestudio.app/wiki/reference/troubleshooting/).
 
 ## Running from source
 
-`cargo run -p os-app --release` builds and runs Suave Studio. Before Suave Studio starts, it also rebuilds Suave Studio's
+`cargo run -p os-app --release` builds and runs Suwave Studio. Before Suwave Studio starts, it also rebuilds Suwave Studio's
 own plugins and installs the ones that changed as VST3 and CLAP plugins, in the folders where other DAWs find them. Lemon
 Studio itself has every one of them built in and needs no plugin files. A plugin that is new or updated in the repository
 shows up in other DAWs at the next run. The first run builds every plugin, which takes a few minutes more; later runs
-rebuild only what changed. Set `OPENSTUDIO_NO_PLUGIN_BUILD=1` to skip the plugin build. A Suave Studio installed with
+rebuild only what changed. Set `OPENSTUDIO_NO_PLUGIN_BUILD=1` to skip the plugin build. A Suwave Studio installed with
 `cargo install` builds nothing: after pulling changes, either run the command above once, or build and install only the
 plugins with `cargo run -p bundle-plugins -- --install`.
 
@@ -28,9 +28,9 @@ opening an audio device:
 cargo run -p os-app --release -- --render path/to/project.lemon out.wav [--rate 48000] [--seconds 30] [--from TICK] [--builtin-only]
 ```
 
-`--builtin-only` hosts only Suave Studio's own plugins, for a render that is the same on every machine.
+`--builtin-only` hosts only Suwave Studio's own plugins, for a render that is the same on every machine.
 
-On Windows, `suavestudio.exe` is a GUI program: started from Explorer, the Start menu or a shortcut it opens no console
+On Windows, `suwavestudio.exe` is a GUI program: started from Explorer, the Start menu or a shortcut it opens no console
 window. Under `cargo run` its output goes to the terminal as before. Started directly from a terminal it prints there too,
 but the terminal does not wait for it: for `--render`, add `| Out-Default` in PowerShell (or use `start /wait` in `cmd`)
 to wait until the render is done.
@@ -41,9 +41,9 @@ to wait until the render is done.
 
 | System | Folder |
 |---|---|
-| Windows | `%APPDATA%\Suave Studio` |
-| Linux | `$XDG_CONFIG_HOME/Suave Studio` (usually `~/.config/Suave Studio`) |
-| macOS | `~/Library/Application Support/Suave Studio` |
+| Windows | `%APPDATA%\Suwave Studio` |
+| Linux | `$XDG_CONFIG_HOME/Suwave Studio` (usually `~/.config/Suwave Studio`) |
+| macOS | `~/Library/Application Support/Suwave Studio` |
 
 Plugins are found in these folders, plus any added in Settings > Plugins:
 
@@ -90,14 +90,14 @@ cargo run -p os-app --release -- --control /tmp/lemon.sock path/to/project.lemon
 | `flp-dump` | Print a project file's event stream and verify that it round-trips |
 | `os-render` | Render a project or pattern offline to a WAV file with the engine alone (no hosted plugins, so it does not sound like the app; `--render` above does) |
 | `os-play` | Play a project through the default audio output |
-| `bundle-plugins` | Build Suave Studio's own plugins as VST3 and CLAP bundles, and optionally install them (`cargo run -p os-app --release` runs it with `--install`) |
-| `bundle-app` | Build Suave Studio as a macOS app, and optionally install it |
+| `bundle-plugins` | Build Suwave Studio's own plugins as VST3 and CLAP bundles, and optionally install them (`cargo run -p os-app --release` runs it with `--install`) |
+| `bundle-app` | Build Suwave Studio as a macOS app, and optionally install it |
 | `notices` | Generate the last section of [THIRD-PARTY-NOTICES.txt](../THIRD-PARTY-NOTICES.txt) (below) |
-| `updater` | `suavestudio-updater`, which release builds carry to update themselves (built by the release workflow only; [releasing.md](releasing.md)) |
+| `updater` | `suwavestudio-updater`, which release builds carry to update themselves (built by the release workflow only; [releasing.md](releasing.md)) |
 
 ## Code layout
 
-Suave Studio is a Cargo workspace of focused crates:
+Suwave Studio is a Cargo workspace of focused crates:
 
 | Crate | Responsibility |
 |---|---|
@@ -108,16 +108,16 @@ Suave Studio is a Cargo workspace of focused crates:
 | [`os-dsp`](../crates/os-dsp) | DSP building blocks: level curve, pan split, gain glides, mixer matrix and equaliser |
 | [`os-theme`](../crates/os-theme) | Colour palette, skins (Lemon, Citrus), theme files and the HSL adjustment model |
 | [`os-ui`](../crates/os-ui) | CPU canvas, text rendering and the shared widget kit |
-| [`os-app`](../crates/os-app) | The `suavestudio` application: windows, editors, transport |
+| [`os-app`](../crates/os-app) | The `suwavestudio` application: windows, editors, transport |
 | [`os-host`](../crates/os-host) | Format-neutral plugin hosting layer (CLAP, VST3, VST2) |
 | [`os-clap`](../crates/os-clap) | CLAP plugin host |
 | [`os-vst3`](../crates/os-vst3) | VST3 plugin host |
 | [`os-vst2`](../crates/os-vst2) | VST2 plugin host, on a clean-room description of the interface (no Steinberg SDK) |
-| [`os-hostlink`](../crates/os-hostlink) | Host link protocol between Suave Studio and its own plugins |
-| [`os-plugkit`](../crates/os-plugkit) | Shared editor pieces of Suave Studio's own plugins |
-| [`os-paths`](../crates/os-paths) | Where Suave Studio keeps its settings, themes and presets on each platform |
+| [`os-hostlink`](../crates/os-hostlink) | Host link protocol between Suwave Studio and its own plugins |
+| [`os-plugkit`](../crates/os-plugkit) | Shared editor pieces of Suwave Studio's own plugins |
+| [`os-paths`](../crates/os-paths) | Where Suwave Studio keeps its settings, themes and presets on each platform |
 
-Each built-in plugin is a crate in [`plugins/`](../plugins), built into Suave Studio and also as a VST3 and CLAP plugin.
+Each built-in plugin is a crate in [`plugins/`](../plugins), built into Suwave Studio and also as a VST3 and CLAP plugin.
 `lemon-small-fx` is what the small Lemon effects share, `lemon-3x-osc` is Lemon Trio and `lemon-parametric-eq-2` is Lemon
 Parametric EQ.
 
@@ -143,8 +143,8 @@ others' work (`crates/os-vst2/src/abi.rs`, `crates/os-ui/src/tabler.rs`) name it
 | [Cuprum](https://fonts.google.com/specimen/Cuprum) by Jovanny Lemonad | Interface typeface | [SIL Open Font License 1.1](../crates/os-ui/fonts/Cuprum/OFL.txt) |
 | [Barlow](https://github.com/jpt/barlow) by The Barlow Project Authors | Interface typeface on Linux and macOS | [SIL Open Font License 1.1](../crates/os-ui/fonts/Barlow/OFL.txt) |
 | [Tabler Icons](https://tabler.io/icons) | Interface icons | [MIT](../crates/os-ui/icons/TABLER-LICENSE.txt) |
-| [NIH-plug](https://github.com/robbert-vdh/nih-plug) | Plugin framework for Suave Studio's plugins | ISC |
-| [vst3-sys](https://github.com/RustAudio/vst3-sys) | VST3 interface bindings (plugin hosting and Suave Studio's plugins) | GPLv3 or later (its com crate MIT) |
+| [NIH-plug](https://github.com/robbert-vdh/nih-plug) | Plugin framework for Suwave Studio's plugins | ISC |
+| [vst3-sys](https://github.com/RustAudio/vst3-sys) | VST3 interface bindings (plugin hosting and Suwave Studio's plugins) | GPLv3 or later (its com crate MIT) |
 | [vst2sdk](https://github.com/Xaymar/vst2sdk) by Xaymar | Clean-room description of the VST2 interface, which `os-vst2`'s bindings are written from | [BSD 3-Clause](../crates/os-vst2/LICENSE-vst2sdk.txt) |
 | [FST](https://git.iem.at/zmoelnig/FST) by IOhannes m zmölnig | Reverse-engineered VST2 interface: the parts vst2sdk leaves out (time info, edit gestures) | GPLv3 or later |
 | [Signalsmith Stretch](https://github.com/Signalsmith-Audio/signalsmith-stretch) by Geraint Luff / Signalsmith Audio Ltd, with Signalsmith Linear | Time stretching and pitch shifting | MIT |
@@ -155,7 +155,7 @@ others' work (`crates/os-vst2/src/abi.rs`, `crates/os-ui/src/tabler.rs`) name it
 | Rust crates listed in `Cargo.lock` | Various | Their respective licenses |
 
 Their copyright notices and licence texts are collected in [THIRD-PARTY-NOTICES.txt](../THIRD-PARTY-NOTICES.txt), which
-goes with every copy of Suave Studio next to [LICENSE](../LICENSE). Its last section, the Rust crates with their licence
+goes with every copy of Suwave Studio next to [LICENSE](../LICENSE). Its last section, the Rust crates with their licence
 texts, is generated by `cargo run -p notices` (with [cargo-about](https://github.com/EmbarkStudios/cargo-about):
 `cargo install cargo-about --locked --features cli`); `cargo test` fails while a crate that goes into a build is missing
 from it, so run it after changing a dependency.

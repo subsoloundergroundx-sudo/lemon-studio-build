@@ -1,8 +1,8 @@
 # Copyright (C) 2026 ItsAlphaNeon
 # SPDX-License-Identifier: GPL-3.0-or-later
-# This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+# This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-"""Generate the Suave Studio logo data from crates/os-app/assets/logo/logo-*-lemon*.svg.
+"""Generate the Suwave Studio logo data from crates/os-app/assets/logo/logo-*-lemon*.svg.
 
     python tools/logo/gen.py            (run from the repository root)
     python tools/logo/gen.py --rs       (logo.rs only: no Pillow needed)
@@ -10,10 +10,10 @@
 Writes:
   crates/os-app/src/logo.rs        the full-colour logo's parts (the startup splash), those the Nightly logo has
                                    instead, and the greyscale mark (drawn in one tint), as absolute M/L/Q/C/Z path data
-  crates/os-app/assets/suavestudio.ico  app icon, 16..256 px (exe, window, taskbar), from the owner's
+  crates/os-app/assets/suwavestudio.ico  app icon, 16..256 px (exe, window, taskbar), from the owner's
                                         bitmap assets/logo/icon-lemon.png (edited in icon-lemon.pdn, Paint.NET)
-  crates/os-app/assets/suavestudio.png  the same icon at 256 px (Linux: window icon and desktop entry)
-  crates/os-app/assets/suavestudio-nightly.{ico,png}  the same for nightly builds, from assets/logo/icon-lemon-nightly.png
+  crates/os-app/assets/suwavestudio.png  the same icon at 256 px (Linux: window icon and desktop entry)
+  crates/os-app/assets/suwavestudio-nightly.{ico,png}  the same for nightly builds, from assets/logo/icon-lemon-nightly.png
 """
 import importlib.util
 import os
@@ -76,7 +76,7 @@ def write_rs():
     for sid in NIGHTLY_SHARED:
         assert nightly[sid] == colour[sid], "the Nightly and full-colour logos differ in " + sid
     lines = tg.HEADER + [
-        "//! Suave Studio logo, generated from `assets/logo/logo-colored-lemon.svg` and `logo-greyscale-lemon.svg` by",
+        "//! Suwave Studio logo, generated from `assets/logo/logo-colored-lemon.svg` and `logo-greyscale-lemon.svg` by",
         "//! `tools/logo/gen.py`: do not edit. Absolute M/L/Q/C/Z path data in viewBox units.",
         "",
         "pub const VIEW_W: f32 = %s;" % tg.fmt(vb[2]),
@@ -122,8 +122,8 @@ def write_icons(bitmap, name):
 def main():
     write_rs()
     if "--rs" not in sys.argv[1:]:
-        write_icons("icon-lemon.png", "suavestudio")
-        write_icons("icon-lemon-nightly.png", "suavestudio-nightly")
+        write_icons("icon-lemon.png", "suwavestudio")
+        write_icons("icon-lemon-nightly.png", "suwavestudio-nightly")
 
 
 if __name__ == "__main__":

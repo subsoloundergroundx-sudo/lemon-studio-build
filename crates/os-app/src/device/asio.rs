@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! ASIO output (Windows): the chosen driver plays the mix on its first outputs, in pairs (the master on the pair it is
 //! set to, a mixer track on its own: spec audio/track-io.md §2.1), at the buffer length chosen on the Audio page when it
@@ -114,7 +114,7 @@ pub(crate) fn open(name: &str, rate: Option<u32>, buffer: Option<u32>, mut mix: 
     let channels = if outs == 1 { 1 } else { (outs.min(MAX_OUTPUTS) / 2 * 2) as usize };
     mix.set_width((channels / 2).max(1));
     let ty = driver.output_data_type().map_err(|e| e.to_string())?;
-    let (format, big) = Format::of(&ty).ok_or_else(|| format!("the driver's sample format ({ty:?}) is not one Suave Studio writes"))?;
+    let (format, big) = Format::of(&ty).ok_or_else(|| format!("the driver's sample format ({ty:?}) is not one Suwave Studio writes"))?;
     let range = driver.buffersize_range().map_err(|e| e.to_string())?;
     let sizes = sizes(&range);
     // A length it refuses after all: its own.

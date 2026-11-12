@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Time stretching and pitch shifting: Suave Studio's stretcher wherever a project asks for one of FL Studio's own
+//! Time stretching and pitch shifting: Suwave Studio's stretcher wherever a project asks for one of FL Studio's own
 //! stretch methods, which are proprietary. Built on Signalsmith Stretch (MIT licence, Signalsmith Audio) through the
 //! `signalsmith-stretch` binding (MIT licence, Colin Marc).
 //!

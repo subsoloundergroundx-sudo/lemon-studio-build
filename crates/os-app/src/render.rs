@@ -1,19 +1,19 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // Copyright (C) 2026 thacer13
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Renders a project file without a window, the way FILE > Export audio does: the project opens as in the app
 //! (Lemon Sampler on sampler channels, the built-in effects and the plugins of the last plugin scan), the hosted
 //! plugins run offline at the render rate, and the song is written as a 32-bit float WAV. It also prints what plays
 //! each channel and mixer slot. No audio device is opened.
 //!
-//! `suavestudio --render <project.flp> <out.wav> [--rate HZ] [--seconds S] [--from TICK] [--builtin-only]`
+//! `suwavestudio --render <project.flp> <out.wav> [--rate HZ] [--seconds S] [--from TICK] [--builtin-only]`
 //!
 //! - `--rate` (44100): the render rate; every plugin starts at it.
 //! - `--seconds`: stop after this many seconds of song.
 //! - `--from` (0): start at this tick, as playback started there does.
-//! - `--builtin-only`: host only Suave Studio's own plugins, not the installed ones the last scan found (a render
+//! - `--builtin-only`: host only Suwave Studio's own plugins, not the installed ones the last scan found (a render
 //!   that is the same on every machine).
 //!
 //! The ignored test `render_project` does the same from environment variables (`OS_RENDER_FLP`, `OS_RENDER_OUT`,
@@ -26,7 +26,7 @@ use std::time::{Duration, Instant};
 use os_engine::{Engine, PlayMode};
 use os_model::ChannelKind;
 
-/// The plugins a render hosts besides Suave Studio's own.
+/// The plugins a render hosts besides Suwave Studio's own.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Hosted {
     /// Only the built-in plugins.
@@ -57,20 +57,20 @@ impl Opts {
     }
 }
 
-/// `suavestudio --render ...`: renders and returns the process's exit code (0 done, 1 failed, 2 wrong arguments).
+/// `suwavestudio --render ...`: renders and returns the process's exit code (0 done, 1 failed, 2 wrong arguments).
 pub fn cli(args: &[String]) -> i32 {
     let o = match parse(args) {
         Ok(o) => o,
         Err(e) => {
-            eprintln!("suavestudio --render: {e}");
-            eprintln!("usage: suavestudio --render <project.flp> <out.wav> [--rate HZ] [--seconds S] [--from TICK] [--builtin-only]");
+            eprintln!("suwavestudio --render: {e}");
+            eprintln!("usage: suwavestudio --render <project.flp> <out.wav> [--rate HZ] [--seconds S] [--from TICK] [--builtin-only]");
             return 2;
         }
     };
     match render(&o) {
         Ok(()) => 0,
         Err(e) => {
-            eprintln!("suavestudio --render: {e}");
+            eprintln!("suwavestudio --render: {e}");
             1
         }
     }
@@ -207,7 +207,7 @@ mod tests {
     use super::*;
 
     /// Renders `OS_RENDER_FLP` into `OS_RENDER_OUT`:
-    /// `OS_RENDER_FLP=<project.flp> OS_RENDER_OUT=<out.wav> cargo test -p os-app --bin suavestudio render_project -- --ignored --nocapture`.
+    /// `OS_RENDER_FLP=<project.flp> OS_RENDER_OUT=<out.wav> cargo test -p os-app --bin suwavestudio render_project -- --ignored --nocapture`.
     /// With `OS_RENDER_SCAN=1` it scans and loads plugin files in-process: run it alone, in its own process.
     #[test]
     #[ignore]

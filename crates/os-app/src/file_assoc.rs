@@ -1,9 +1,9 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! General ▸ System ▸ "Associate project files with application" on Windows: the per-user registration that makes
-//! `.flp` files open with this copy of Suave Studio. Spec: ui/settings-choices.md "System: Associate project files with
+//! `.flp` files open with this copy of Suwave Studio. Spec: ui/settings-choices.md "System: Associate project files with
 //! application (2026-10-16)".
 //!
 //! The decisions are pure: `look` gathers what the registry holds through a reader it is given, `ticked` and `blocked`
@@ -13,22 +13,22 @@
 
 use crate::app::App;
 
-/// Suave Studio's own file type for `.flp` files (spec).
-pub const PROG_ID: &str = "SuaveStudio.Project";
+/// Suwave Studio's own file type for `.flp` files (spec).
+pub const PROG_ID: &str = "SuwaveStudio.Project";
 /// The extension it registers.
 pub const EXT: &str = ".flp";
-/// Suave Studio's own project files (spec: flp/lemon-format.md): no other program has them, so they are simply ours
+/// Suwave Studio's own project files (spec: flp/lemon-format.md): no other program has them, so they are simply ours
 /// while the box is ticked.
 pub const LEMON_EXT: &str = ".lemon";
 /// The type's description and the open verb's name (spec).
-const DESCRIPTION: &str = "Suave Studio project";
+const DESCRIPTION: &str = "Suwave Studio project";
 const FRIENDLY_NAME: &str = crate::version::NAME;
 /// The per-user classes, where every write goes (`Root::Classes`).
 const CLASSES: &str = r"Software\Classes";
 /// Windows' "Open with ▸ Always" choice for `.flp` (`Root::User`), value `ProgId`.
 const USER_CHOICE: &str = r"Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.flp\UserChoice";
 /// The hint bar's text when a `UserChoice` keeps another program after a tick (spec).
-pub const BLOCKED_HINT: &str = "Windows opens .flp files with another program: choose Suave Studio under Open with ▸ Choose another app";
+pub const BLOCKED_HINT: &str = "Windows opens .flp files with another program: choose Suwave Studio under Open with ▸ Choose another app";
 
 /// Where a read looks.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -59,7 +59,7 @@ pub struct Seen {
     pub ext_type: Option<String>,
     /// That type's per-user open command.
     pub open_command: Option<String>,
-    /// `SuaveStudio.Project`'s `Previous`: the `.flp` default the tick replaced.
+    /// `SuwaveStudio.Project`'s `Previous`: the `.flp` default the tick replaced.
     pub previous: Option<String>,
     /// The "Open with ▸ Always" choice: its ProgId and that type's open command.
     pub user_choice: Option<(String, Option<String>)>,
@@ -112,13 +112,13 @@ pub fn ticked(program: &str, seen: &Seen) -> bool {
     seen.open_command.as_deref().is_some_and(|c| runs(c, program)) && !blocked(program, seen)
 }
 
-/// Whether the per-user `.flp` default names Suave Studio's type.
+/// Whether the per-user `.flp` default names Suwave Studio's type.
 fn ours(seen: &Seen) -> bool {
     seen.ext_type.as_deref().is_some_and(|t| t.eq_ignore_ascii_case(PROG_ID))
 }
 
 /// The writes of a tick for `program` (spec): the type first, then `.flp` pointed at it. `Previous` keeps the `.flp`
-/// default it replaces (removed when there was none); a tick over Suave Studio's own registration (another copy's, or
+/// default it replaces (removed when there was none); a tick over Suwave Studio's own registration (another copy's, or
 /// one a `UserChoice` overrides) keeps the `Previous` it has.
 pub fn tick(program: &str, seen: &Seen) -> Vec<Op> {
     let exe = plain(program);
@@ -143,7 +143,7 @@ pub fn tick(program: &str, seen: &Seen) -> Vec<Op> {
     ops
 }
 
-/// The writes of an untick (spec): when `.flp` still names Suave Studio's type its default goes back to `Previous`
+/// The writes of an untick (spec): when `.flp` still names Suwave Studio's type its default goes back to `Previous`
 /// (or is removed when there was none); `.flp`'s `OpenWithProgids` entry and the type itself are removed. Another
 /// program's type is never touched.
 pub fn untick(seen: &Seen) -> Vec<Op> {
@@ -353,7 +353,7 @@ mod tests {
     use os_ui::{Canvas, Rect};
 
     /// The made-up program path `program` gives in tests.
-    pub const PROGRAM: &str = r"C:\Programs\Suave Studio\suavestudio.exe";
+    pub const PROGRAM: &str = r"C:\Programs\Suwave Studio\suwavestudio.exe";
     const OTHER: &str = r"C:\Program Files\Other DAW\other.exe";
     const FL_TYPE: &str = "Other.flp.1";
 
@@ -393,10 +393,10 @@ mod tests {
             ops,
             [
                 Op::DeleteValue { key: PROG_ID.into(), name: "Previous" },
-                set(PROG_ID, "", "Suave Studio project"),
-                set(r"SuaveStudio.Project\DefaultIcon", "", &format!("\"{PROGRAM}\",0")),
-                set(r"SuaveStudio.Project\shell\open", "FriendlyAppName", "Suave Studio"),
-                set(r"SuaveStudio.Project\shell\open\command", "", &format!("\"{PROGRAM}\" \"%1\"")),
+                set(PROG_ID, "", "Suwave Studio project"),
+                set(r"SuwaveStudio.Project\DefaultIcon", "", &format!("\"{PROGRAM}\",0")),
+                set(r"SuwaveStudio.Project\shell\open", "FriendlyAppName", "Suwave Studio"),
+                set(r"SuwaveStudio.Project\shell\open\command", "", &format!("\"{PROGRAM}\" \"%1\"")),
                 set(".flp", "", PROG_ID),
                 set(r".flp\OpenWithProgids", PROG_ID, ""),
                 set(".lemon", "", PROG_ID),
@@ -434,8 +434,8 @@ mod tests {
         assert_eq!(ops[0], Op::Set { key: PROG_ID.into(), name: "Previous", data: FL_TYPE.into() });
         reg::apply(&ops);
         assert!(ticked(PROGRAM, &seen()) && !ticked(OTHER, &seen()));
-        // A second tick (say from another copy of Suave Studio) keeps `Previous`.
-        let again = tick(r"D:\Lemon\suavestudio.exe", &seen());
+        // A second tick (say from another copy of Suwave Studio) keeps `Previous`.
+        let again = tick(r"D:\Lemon\suwavestudio.exe", &seen());
         assert!(!again.iter().any(|op| matches!(op, Op::Set { name: "Previous", .. } | Op::DeleteValue { name: "Previous", .. })));
         reg::apply(&again);
         assert!(!ticked(PROGRAM, &seen()), "now the other copy's");
@@ -452,7 +452,7 @@ mod tests {
     }
 
     /// "Open with ▸ Always" (`UserChoice`): naming another program it keeps the check unticked over a full registration
-    /// (`blocked`); naming Suave Studio's type, or a type whose command runs this program, it doesn't.
+    /// (`blocked`); naming Suwave Studio's type, or a type whose command runs this program, it doesn't.
     #[test]
     fn a_user_choice_can_keep_another_program() {
         reg::apply(&tick(PROGRAM, &seen()));
@@ -462,10 +462,10 @@ mod tests {
         reg::put("HKLM", &format!(r"Software\Classes\{FL_TYPE}\shell\open\command"), "", &format!("\"{OTHER}\" \"%1\""));
         assert_eq!(seen().user_choice, Some((FL_TYPE.into(), Some(format!("\"{OTHER}\" \"%1\"")))));
         assert!(blocked(PROGRAM, &seen()) && !ticked(PROGRAM, &seen()));
-        reg::put("HKCU", choice, "ProgId", "suavestudio.project");
-        assert!(ticked(PROGRAM, &seen()), "Suave Studio's own type, any case");
-        reg::put("HKCU", choice, "ProgId", r"Applications\suavestudio.exe");
-        reg::put("HKCU", r"Software\Classes\Applications\suavestudio.exe\shell\open\command", "", &format!("\"{PROGRAM}\" \"%1\""));
+        reg::put("HKCU", choice, "ProgId", "suwavestudio.project");
+        assert!(ticked(PROGRAM, &seen()), "Suwave Studio's own type, any case");
+        reg::put("HKCU", choice, "ProgId", r"Applications\suwavestudio.exe");
+        reg::put("HKCU", r"Software\Classes\Applications\suwavestudio.exe\shell\open\command", "", &format!("\"{PROGRAM}\" \"%1\""));
         assert!(ticked(PROGRAM, &seen()), "a type that runs this program");
         reg::put("HKCU", choice, "ProgId", "Unknown.Type");
         assert!(blocked(PROGRAM, &seen()), "a type without a command is another program's");

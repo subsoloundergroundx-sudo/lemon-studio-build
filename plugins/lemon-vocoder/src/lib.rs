@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Lemon Vocoder: Suave Studio's vocoder (a recreation of FL's Vocodex) as a VST3 / CLAP plugin. Stereo in and out,
+//! Lemon Vocoder: Suwave Studio's vocoder (a recreation of FL's Vocodex) as a VST3 / CLAP plugin. Stereo in and out,
 //! with a stereo sidechain input bus. The modulator and the carrier are picked from the main input (the track's own
 //! audio) and the sidechain by the two input settings, as the original picks them from its track and the tracks
 //! sidechained to it: by default the modulator is the main input and the carrier the sidechain.
@@ -89,7 +89,7 @@ impl LemonVocoder {
 
 impl Plugin for LemonVocoder {
     const NAME: &'static str = SPEC.name;
-    const VENDOR: &'static str = "Suave Studio";
+    const VENDOR: &'static str = "Suwave Studio";
     const URL: &'static str = "";
     const EMAIL: &'static str = "";
     const VERSION: &'static str = env!("CARGO_PKG_VERSION");
@@ -164,18 +164,18 @@ impl Plugin for LemonVocoder {
 
 impl ClapPlugin for LemonVocoder {
     const CLAP_ID: &'static str = "org.openstudio.lemon-vocoder";
-    const CLAP_DESCRIPTION: Option<&'static str> = Some("Suave Studio's vocoder");
+    const CLAP_DESCRIPTION: Option<&'static str> = Some("Suwave Studio's vocoder");
     const CLAP_MANUAL_URL: Option<&'static str> = None;
     const CLAP_SUPPORT_URL: Option<&'static str> = None;
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::Stereo];
 }
 
 impl Vst3Plugin for LemonVocoder {
-    const VST3_CLASS_ID: [u8; 16] = *b"SuaveStudioVocdr";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioVocdr";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx];
 }
 
-// Built as a plugin module: the C entry points hosts look for. Linked into Suave Studio (`linked` feature): only the
+// Built as a plugin module: the C entry points hosts look for. Linked into Suwave Studio (`linked` feature): only the
 // symbol-free table, so several Lemon plugins fit in one program (spec: plugins/plugin-formats.md).
 #[cfg(not(feature = "linked"))]
 nih_export_clap!(LemonVocoder);

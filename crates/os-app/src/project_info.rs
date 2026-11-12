@@ -1,7 +1,7 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // Copyright (C) 2026 thacer13
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Settings > Info (OPTIONS > Project info, F11): the project's title, author, genre, comments and web link, edited in
 //! their boxes. A box takes the keyboard when clicked and edits with the file dialog's text field (`dialog::Field`:
@@ -27,8 +27,8 @@ use crate::dialog::Field;
 use crate::views::settings::{self, InfoEdit, InfoField};
 
 /// The time spent working on the project this session. The spec has the time spent count on while the project is open
-/// but does not say what FL counts (spec: flp/events/project-info.md, event 237 and "Open questions"); Suave Studio's
-/// rule: it counts while a project is open and Suave Studio's main window is the foreground window. The project keeps
+/// but does not say what FL counts (spec: flp/events/project-info.md, event 237 and "Open questions"); Suwave Studio's
+/// rule: it counts while a project is open and Suwave Studio's main window is the foreground window. The project keeps
 /// the time spent it was opened with; saving writes that plus this clock (`stamp`), so the counting itself is no
 /// unsaved change.
 #[derive(Debug, Default)]
@@ -112,7 +112,7 @@ pub(crate) fn created(s: &mut State) {
 }
 
 /// A day count since 1899-12-30 00:00 (local time) as the Info page shows it: "5/22/2015 4:13 PM" (the spec's
-/// examples of the system's short date and time; Suave Studio always uses this form). `None` for a value no date has.
+/// examples of the system's short date and time; Suwave Studio always uses this form). `None` for a value no date has.
 pub fn date_text(days: f64) -> Option<String> {
     let epoch = chrono::NaiveDate::from_ymd_opt(1899, 12, 30)?.and_hms_opt(0, 0, 0)?;
     let secs = (days * 86_400.0).round();
@@ -200,7 +200,7 @@ pub fn footer(s: &State, now: Instant) -> Vec<String> {
     lines
 }
 
-/// How long the Song info box stays, then how long it takes to fade out (Suave Studio's choice).
+/// How long the Song info box stays, then how long it takes to fade out (Suwave Studio's choice).
 const SONG_HOLD: f32 = 5.0;
 const SONG_FADE: f32 = 0.5;
 
@@ -329,7 +329,7 @@ impl App {
         Some(format!("Genre: {}", genre.unwrap_or("(none)")))
     }
 
-    /// Suave Studio's main window came to the foreground (`on`) or left it: the working time counts only while it is in
+    /// Suwave Studio's main window came to the foreground (`on`) or left it: the working time counts only while it is in
     /// front (`WorkClock`).
     pub fn main_focused(&mut self, on: bool) {
         self.state.credits.clock.focus(on, Instant::now());
@@ -640,7 +640,7 @@ mod tests {
         };
         edit(&mut app, InfoField::Title, "Saved song");
         edit(&mut app, InfoField::Comments, "one");
-        let path = std::env::temp_dir().join(format!("suavestudio-info-{}.flp", std::process::id()));
+        let path = std::env::temp_dir().join(format!("suwavestudio-info-{}.flp", std::process::id()));
         app.save_to(path.clone());
         assert!(!app.unsaved(), "{:?}", app.state.message);
         app.open(path.clone());
@@ -742,7 +742,7 @@ mod tests {
         pick(&mut app, "Jazz");
         assert_eq!(app.state.project.info.genre.as_deref(), Some("Jazz"));
         assert!(app.unsaved());
-        let path = std::env::temp_dir().join(format!("suavestudio-genre-{}.flp", std::process::id()));
+        let path = std::env::temp_dir().join(format!("suwavestudio-genre-{}.flp", std::process::id()));
         app.save_to(path.clone());
         app.open(path.clone());
         let _ = std::fs::remove_file(&path);
@@ -750,7 +750,7 @@ mod tests {
     }
 
     /// The footer's wording (spec: ui/settings-choices.md "Info"): the start in short date and time, the time spent in
-    /// hours and minutes with two spaces after the colon, "1 hour" / "1 minute" singular (Suave Studio's choice).
+    /// hours and minutes with two spaces after the colon, "1 hour" / "1 minute" singular (Suwave Studio's choice).
     #[test]
     fn footer_words() {
         assert_eq!(date_text(42_146.675_951_990_74).as_deref(), Some("5/22/2015 4:13 PM"));
@@ -847,7 +847,7 @@ mod tests {
     }
 
     /// The Song info box stays 5 s from the first tick after opening, then fades out over half a second and goes; a
-    /// left, right or middle press anywhere takes it away at once (Suave Studio's choice).
+    /// left, right or middle press anywhere takes it away at once (Suwave Studio's choice).
     #[test]
     fn song_info_fades_and_any_click_closes() {
         let secs = Duration::from_secs_f32;
@@ -878,7 +878,7 @@ mod tests {
         }
     }
 
-    /// The working time counts only while the main window is in front (Suave Studio's rule, `WorkClock`).
+    /// The working time counts only while the main window is in front (Suwave Studio's rule, `WorkClock`).
     #[test]
     fn work_clock_counts_in_front() {
         let t = Instant::now();
@@ -913,7 +913,7 @@ mod tests {
         app.state.credits.clock = WorkClock::default();
         app.state.credits.clock.focus(true, Instant::now() - Duration::from_secs(600));
         assert!(!app.unsaved(), "counting is no change");
-        let path = std::env::temp_dir().join(format!("suavestudio-worktime-{}.flp", std::process::id()));
+        let path = std::env::temp_dir().join(format!("suwavestudio-worktime-{}.flp", std::process::id()));
         app.save_to(path.clone());
         assert!(!app.unsaved(), "{:?}", app.state.message);
         let bytes = std::fs::read(&path).expect("saved");
@@ -975,7 +975,7 @@ mod tests {
         app.state.project.info.title = Some("Bien Duro".into());
         app.state.project.info.author = Some("Astes".into());
         app.state.project.info.comments = Some("line one\nline two".into());
-        let path = std::env::temp_dir().join(format!("suavestudio-showinfo-{}.flp", std::process::id()));
+        let path = std::env::temp_dir().join(format!("suwavestudio-showinfo-{}.flp", std::process::id()));
         app.save_to(path.clone());
         let bytes = std::fs::read(&path).expect("saved");
         assert_eq!(os_flp::project::load(&os_flp::FlpFile::parse(&bytes).expect("parse")).expect("load").show_info, Some(true));

@@ -1,7 +1,7 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // Copyright (C) 2026 thacer13
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Tick-based playback engine: schedules notes from patterns / playlist clips on the sequencer's tick clock, plays
 //! sampler and audio-clip channels, and sums them through the mixer routing graph. Everything that is scheduled
@@ -220,7 +220,7 @@ impl ClipShape {
     }
 }
 
-/// Frames of the fade-in a late start inside an audio clip begins with (a Suave Studio choice, spec:
+/// Frames of the fade-in a late start inside an audio clip begins with (a Suwave Studio choice, spec:
 /// audio/audio-clips.md "Starting inside a clip").
 const LATE_START_SECONDS: f64 = 0.005;
 
@@ -366,7 +366,7 @@ struct ChannelState {
     /// The envelopes, LFOs and filter its hosted instrument gets (one that runs them on its voices).
     voicing: crate::instrument::ChannelVoicing,
     /// A hosted instrument's channel: the layer whose note it was given last. A hosted instrument hears that layer's
-    /// levels on its channel's (a Suave Studio choice: the host does not reach a plugin's voices one by one, so a
+    /// levels on its channel's (a Suwave Studio choice: the host does not reach a plugin's voices one by one, so a
     /// child that also plays notes of its own, or of two layers, hears them all with the levels of the last one).
     via: Option<Via>,
 }
@@ -514,7 +514,7 @@ impl ChannelState {
         f64::from((pan * 6400.0 + f64::from(self.adjust.pan)) as f32 * os_dsp::level::R6400)
     }
 
-    /// What this channel adds as a layer to its children's voices. The pitch is the pitch knob alone (a Suave Studio
+    /// What this channel adds as a layer to its children's voices. The pitch is the pitch knob alone (a Suwave Studio
     /// choice: the spec compares a layer's pitch knob only, with its fine tune, root note and the main pitch at their
     /// defaults).
     fn layer_adds(&self) -> LayerAdds {
@@ -741,7 +741,7 @@ impl VoiceSlide {
     }
 }
 
-/// Release fade of a live note (a Suave Studio choice, spec: ui/typing-keyboard.md open questions).
+/// Release fade of a live note (a Suwave Studio choice, spec: ui/typing-keyboard.md open questions).
 const RELEASE_SECONDS: f64 = 0.015;
 
 /// An automation clip placed on the tick line (spec: ui/playlist.md Â§8, flp/events/automation.md).
@@ -864,7 +864,7 @@ struct Route {
     pad: pdc::Pad,
 }
 
-/// One filled mixer slot: Suave Studio's own effect or a hosted plugin, with the slot's switch and stored mix level
+/// One filled mixer slot: Suwave Studio's own effect or a hosted plugin, with the slot's switch and stored mix level
 /// (0..12800) and its dry level as it glides (spec: audio/mixer.md "An effect slot").
 struct FxSlot {
     slot: usize,
@@ -1270,7 +1270,7 @@ pub struct Engine {
 /// Length of the fade that takes the channels out of the mixer at Pause, and back in at Resume (as the stream's own
 /// stop fade).
 const PAUSE_FADE_SECONDS: f64 = 0.006;
-/// Seconds an instrument keeps running after its last note (a Suave Studio choice).
+/// Seconds an instrument keeps running after its last note (a Suwave Studio choice).
 const INSTRUMENT_TAIL_SECONDS: u64 = 5;
 
 /// How long one tick waits in all for hosted plugins that are busy elsewhere: the UI thread holds an instance for
@@ -1281,7 +1281,7 @@ const BUSY_WAIT: Duration = Duration::from_millis(2);
 /// A tick whose every output sample stays below this magnitude (-96 dB) is quiet: the first quiet tick at or after
 /// the song's end is the file's last (spec: audio/timing.md, "Where the file ends").
 const QUIET: f32 = 1.584_893_1e-5;
-/// Safety stop for the tail: minutes rendered past the song's end before giving up on silence (a Suave Studio choice).
+/// Safety stop for the tail: minutes rendered past the song's end before giving up on silence (a Suwave Studio choice).
 const TAIL_LIMIT_SECONDS: f64 = 600.0;
 
 impl Engine {
@@ -1344,7 +1344,7 @@ impl Engine {
                             }
                             s
                         }
-                        // Suave Studio choice: an empty sampler channel plays a built-in tone so new
+                        // Suwave Studio choice: an empty sampler channel plays a built-in tone so new
                         // projects make sound (FL's empty sampler is silent).
                         None if ch.kind == ChannelKind::Sampler => {
                             Some(library.tones.entry(rate).or_insert_with(|| fallback_tone(rate)).clone())
@@ -1681,7 +1681,7 @@ impl Engine {
             exporting: false,
             params: param_auto::ParamAuto::new(autos.iter().flat_map(|a| &a.targets).any(|&t| param_auto::is_param(t))),
             // Seeded, one output taken, at every start of playback or of a render (spec: audio/channel-misc.md "FL's
-            // random generator"; whether FL's live playback draws as its render does is not covered, Suave Studio
+            // random generator"; whether FL's live playback draws as its render does is not covered, Suwave Studio
             // does).
             rng: layers::Mt19937::for_playback(),
             autos,
@@ -1832,7 +1832,7 @@ impl Engine {
     }
 
     /// Plays generator-plugin channel `channel` through `inst` (a shared instance that outlives this engine).
-    /// Plugin channels, and sampler channels played by a hosted sampler plugin (Suave Studio hosts Lemon Sampler for every
+    /// Plugin channels, and sampler channels played by a hosted sampler plugin (Suwave Studio hosts Lemon Sampler for every
     /// sampler channel): the channel's notes go to `inst` instead of the engine's own sample voices.
     pub fn set_instrument(&mut self, channel: usize, inst: SharedInstrument) {
         if let Some(ch) = self.channels.get_mut(channel) {
@@ -2360,7 +2360,7 @@ impl Engine {
         self.out_held = false;
         self.tail_done = false;
         // Delay compensation starts afresh: empty pads, the head of the stream skipped again (spec:
-        // audio/delay-compensation.md "Suave Studio").
+        // audio/delay-compensation.md "Suwave Studio").
         self.pdc.restart();
         for t in &mut self.tracks {
             t.pad.clear();
@@ -2401,11 +2401,11 @@ impl Engine {
     /// Notes that started before `tick` and are still going at it (start < `tick` < end), moved to `tick` for what is
     /// left of their length: each sounds there as if it started there, afresh (a sampler voice from the sample's
     /// start, its envelopes from the top; an instrument gets a new note on), and ends at its own end (spec:
-    /// ui/settings-choices.md "Transport: Play truncated notes and Reset plugins", on). Suave Studio's rules: a step
+    /// ui/settings-choices.md "Transport: Play truncated notes and Reset plugins", on). Suwave Studio's rules: a step
     /// (no length of its own) never counts as going on, a slide note is not started again, a layer's note goes
     /// through the layer (`start_notes`), and in song mode the notes are those the clip-edge rule (event 30, "Play
     /// truncated notes in clips") has placed. The retriggers of a note repeat share the note's end: only the latest of
-    /// them starts again (a Suave Studio choice).
+    /// them starts again (a Suwave Studio choice).
     fn notes_under_way(&self, tick: u64) -> Vec<Trigger> {
         let mut out: Vec<Trigger> = Vec::new();
         for t in &self.triggers[..self.next_trigger] {
@@ -2952,7 +2952,7 @@ impl Engine {
 
     /// The main swing in force from this tick on (spec: audio/swing.md, flp/events/automation.md "Targets"). How the
     /// original's notes follow a change in the middle of a pattern was not studied (audio/automation.md "Not covered");
-    /// Suave Studio's design: the notes not started yet are placed again with the new swing, each by its own position
+    /// Suwave Studio's design: the notes not started yet are placed again with the new swing, each by its own position
     /// in its pattern as the song's layout places it, and one the change moves to before now starts now. Notes already
     /// started keep their place and length.
     fn set_swing(&mut self, swing: u8) {
@@ -2988,7 +2988,7 @@ impl Engine {
     }
 
     /// Channel `c` plays into mixer track `track` from this tick on (the rack's mixer box): its voices, those under way
-    /// included, and its instrument's output go there. Suave Studio's design, as for an edit of the box while the song
+    /// included, and its instrument's output go there. Suwave Studio's design, as for an edit of the box while the song
     /// plays (heard from the next tick, `continue_from`): the move is made at the tick's start and nothing crossfades;
     /// what the track left holds rings out there. A hosted instrument's channel has its delay compensation worked out
     /// again before the tick renders (spec: audio/delay-compensation.md).
@@ -3015,7 +3015,7 @@ impl Engine {
     /// channel", the switch). Off, its sounding notes end on this tick as a note's end ends them (a sampler voice
     /// without the volume envelope plays on) and its level goes to 0, so nothing of it is heard; an audio clip under way
     /// is silenced with it, not ended. On again, its later notes play. A channel that is off starts no notes
-    /// (`start_trigger`), so a note under way when it comes on stays silent (Suave Studio's reading of the spec).
+    /// (`start_trigger`), so a note under way when it comes on stays silent (Suwave Studio's reading of the spec).
     fn switch_channel(&mut self, c: usize, on: bool) {
         let Some(ch) = self.channels.get_mut(c) else { return };
         if ch.enabled == on {
@@ -3639,7 +3639,7 @@ impl Engine {
     /// one-shot voices and that has a group set writes its own numbers into the note, for itself and the children
     /// after it, and with each child the note's cut acts again. Each child plays the note as its own (its mono,
     /// portamento and voice limit apply), with the layer's levels added to its voice's and the crossfade gain on the
-    /// volume. A child that is switched off is passed over; so is a child that is itself a layer (a Suave Studio
+    /// volume. A child that is switched off is passed over; so is a child that is itself a layer (a Suwave Studio
     /// choice: layers among a layer's children are not covered).
     fn hand_on(&mut self, t: Trigger, step: u64) {
         let rng = &mut self.rng;
@@ -3930,7 +3930,7 @@ impl Engine {
         self.frame = self.clock.next_start();
         self.next_trigger = self.triggers.partition_point(|t| t.tick < to);
         // Control points replay from the top: until the first one the channel has its own settings, and mixer tracks
-        // glide back to theirs until automation hands its values on again (a Suave Studio choice; FL's behaviour at
+        // glide back to theirs until automation hands its values on again (a Suwave Studio choice; FL's behaviour at
         // the loop point is not measured).
         for t in &mut self.tracks {
             t.restore(false);
@@ -4398,7 +4398,7 @@ fn instrument_job(cx: &InstCx, lane: InstLane, sc: &mut multicore::MixScratch) {
         sc.r.resize(n, 0.0);
     }
     let first = cx.notes.partition_point(|e| e.0 < c);
-    // Auto-bypass when silent (spec: audio/auto-bypass.md "Instruments", Suave Studio's design): an instrument that has
+    // Auto-bypass when silent (spec: audio/auto-bypass.md "Instruments", Suwave Studio's design): an instrument that has
     // had nothing to play and put out silence for the hosted hold is not run, until a note, a controller message, a
     // parameter value, an audio clip or a pitch change reaches it, or it says it still sounds. It adds nothing to its
     // insert meanwhile.
@@ -4979,7 +4979,7 @@ fn push_note(out: &mut Vec<Sched>, start: i64, n: &os_model::Note, project: &Pro
         return;
     }
     let mut first = Sched::note(first as u64, n);
-    // Truncate swing notes: a swung note with a length keeps its end (spec: audio/swing.md, Suave Studio's rule).
+    // Truncate swing notes: a swung note with a length keeps its end (spec: audio/swing.md, Suwave Studio's rule).
     let keep_end = n.length > 0 && project.channels.get(usize::from(n.channel)).is_some_and(|c| c.misc.truncate_swing);
     if delay > 0 && keep_end {
         first.len = first.len.saturating_sub(u64::from(delay)).max(1);
@@ -5739,7 +5739,7 @@ mod tests {
         assert_eq!(e.take_missed(), 0);
     }
 
-    /// A sampler channel played by a hosted sampler (Suave Studio's Lemon Sampler): its notes go to the instrument, the
+    /// A sampler channel played by a hosted sampler (Suwave Studio's Lemon Sampler): its notes go to the instrument, the
     /// engine's own voice for the channel (the empty sampler's tone) stays silent.
     #[test]
     fn sampler_channels_can_be_played_by_an_instrument() {
@@ -6421,7 +6421,7 @@ mod tests {
         assert_eq!(got, vec![(0, "from", 0.25), (f(96.0), "choke", 0.0), (f(384.0), "on", 0.0), (f(480.0), "choke", 0.0)]);
     }
 
-    // spec: plugins/lemon-sampler.md "Keep on disk (Suave Studio)"
+    // spec: plugins/lemon-sampler.md "Keep on disk (Suwave Studio)"
     /// A channel its hosted instrument plays from the start keeps only its sample's length and rate, not the decoded
     /// frames, where the library's reader gives them. The instrument is told the same notes at the same frames and the
     /// same places in the sample as when the engine holds the decode (trimmed clips, playback started inside a clip, a
@@ -8196,7 +8196,7 @@ mod tests {
     }
 
     /// The main swing as a target (spec: flp/events/automation.md "Targets": `v × 128`). A change while the song plays
-    /// places the notes not started yet again (Suave Studio's design, `Engine::set_swing`): before the clip the stored
+    /// places the notes not started yet again (Suwave Studio's design, `Engine::set_swing`): before the clip the stored
     /// swing, from it on the clip's, after it the clip's last value, and a new position past it starts with that value
     /// (audio/automation.md "A new position"). A note the change moves to before now starts now. A control point
     /// (event 11's unit) does the same.
@@ -8883,7 +8883,7 @@ mod tests {
 
     /// A jump past a clip that is over finds its target at the clip's last value, as in the reference and as playing up
     /// to there would, and a later clip on the same target decides. Before the first clip it finds the channel's own (a
-    /// Suave Studio difference: the reference leaves the target as it was).
+    /// Suwave Studio difference: the reference leaves the target as it was).
     #[test]
     fn seeking_past_a_finished_clip_keeps_its_last_value() {
         use os_model::{target, AutoPoint, Automation, Clip, ClipSource};
@@ -9096,7 +9096,7 @@ mod tests {
     }
 
     /// spec: audio/auto-bypass.md: with Auto-bypass when silent on, a slot stops running its effect once its track has
-    /// been silent for the hold (a second for Suave Studio's own effects) and runs it again with the next note; what is
+    /// been silent for the hold (a second for Suwave Studio's own effects) and runs it again with the next note; what is
     /// heard does not change. With the slot's switch off, or the program's setting off, the effect always runs.
     #[test]
     fn a_silent_slot_is_bypassed_until_sound_returns() {

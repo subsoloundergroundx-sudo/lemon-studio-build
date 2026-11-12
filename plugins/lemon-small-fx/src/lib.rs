@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Suave Studio's small effects as VST3 / CLAP plugins (nih-plug): Lemon Soft Clipper, Lemon Fast Distortion, Lemon
+//! Suwave Studio's small effects as VST3 / CLAP plugins (nih-plug): Lemon Soft Clipper, Lemon Fast Distortion, Lemon
 //! Balance, Lemon Stereo Enhancer, Lemon Transient Processor, Lemon Chorus, Lemon Stereo Shaper, Lemon Filter, Lemon
 //! Flanger and Lemon Phaser (and the settings and editors of the controllers, Lemon Peak Controller's
 //! [`peak_controller`] and Lemon Formula Controller's [`formula_controller`], with the ticks they share, [`ticks`], and
@@ -139,7 +139,7 @@ pub struct Spec {
     pub name: &'static str,
     /// The wordmark's word: "SOFT CLIPPER".
     pub word: &'static str,
-    /// The About menu's line: "Suave Studio's soft clipper".
+    /// The About menu's line: "Suwave Studio's soft clipper".
     pub about: &'static str,
     /// The settings in the original's saved order.
     pub settings: &'static [Setting],
@@ -261,7 +261,7 @@ impl<K: Kind> SmallFx<K> {
 
 impl<K: Kind> Plugin for SmallFx<K> {
     const NAME: &'static str = K::SPEC.name;
-    const VENDOR: &'static str = "Suave Studio";
+    const VENDOR: &'static str = "Suwave Studio";
     const URL: &'static str = "";
     const EMAIL: &'static str = "";
     const VERSION: &'static str = env!("CARGO_PKG_VERSION");

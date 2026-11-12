@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Lemon Trio sound: three oscillators, their stereo spread, mixing or amplitude modulation, the five envelope / LFO
 //! targets, the voice filter and the voices.
@@ -266,7 +266,7 @@ fn blep(t: f64, dt: f64) -> f64 {
     }
 }
 
-/// The high-quality oscillators: the wave with band-limited edges (Suave Studio choice: polyBLEP).
+/// The high-quality oscillators: the wave with band-limited edges (Suwave Studio choice: polyBLEP).
 pub fn hq(shape: u8, u: f64, dt: f64) -> f64 {
     let dt = dt.min(0.5);
     match shape {
@@ -281,7 +281,7 @@ pub fn hq(shape: u8, u: f64, dt: f64) -> f64 {
 pub const WAVE_POINTS: usize = 4096;
 
 /// The custom shape's wave: the channel's sample as one period of the oscillator, both sides mixed, at the sample's
-/// own level (Suave Studio choice, spec: plugins/lemon-3x-osc.md §6; how FL plays it is not measured). Straight lines
+/// own level (Suwave Studio choice, spec: plugins/lemon-3x-osc.md §6; how FL plays it is not measured). Straight lines
 /// join the points, the last one runs back to the first.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Wave {

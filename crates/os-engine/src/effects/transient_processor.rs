@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Suave Studio's transient processor (a recreation of FL's Transient Processor mixer effect), configured from its
+//! Suwave Studio's transient processor (a recreation of FL's Transient Processor mixer effect), configured from its
 //! saved state.
 //!
 //! The signal is split by a first-order crossover; the high band's attacks and tails are made louder or softer by one

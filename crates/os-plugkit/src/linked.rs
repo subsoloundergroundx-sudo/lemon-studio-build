@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! A CLAP entry table without exported symbols, for plugins compiled into Suave Studio itself.
+//! A CLAP entry table without exported symbols, for plugins compiled into Suwave Studio itself.
 //!
 //! nih-plug's `nih_export_clap!` / `nih_export_vst3!` define the C entry points (`clap_entry`, `GetPluginFactory`,
 //! `InitDll`, ...). Two plugins linked into one program would define them twice, so a plugin crate built with its

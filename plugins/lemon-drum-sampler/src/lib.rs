@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Lemon Drum Sampler: Suave Studio's recreation of FPC as a VST3 / CLAP plugin (nih-plug). Sixteen pads in two
+//! Lemon Drum Sampler: Suwave Studio's recreation of FPC as a VST3 / CLAP plugin (nih-plug). Sixteen pads in two
 //! banks, each on its own key, each playing one or more velocity layers of samples; it keeps the original's saved
 //! state, so a project's FPC channel opens with its pads and samples and saves back unchanged.
 //!
@@ -150,7 +150,7 @@ impl LemonDrumSampler {
 
 impl Plugin for LemonDrumSampler {
     const NAME: &'static str = "Lemon Drum Sampler";
-    const VENDOR: &'static str = "Suave Studio";
+    const VENDOR: &'static str = "Suwave Studio";
     const URL: &'static str = "";
     const EMAIL: &'static str = "";
     const VERSION: &'static str = env!("CARGO_PKG_VERSION");
@@ -235,18 +235,18 @@ impl Plugin for LemonDrumSampler {
 
 impl ClapPlugin for LemonDrumSampler {
     const CLAP_ID: &'static str = "org.openstudio.lemon-drum-sampler";
-    const CLAP_DESCRIPTION: Option<&'static str> = Some("Suave Studio's pad drum sampler");
+    const CLAP_DESCRIPTION: Option<&'static str> = Some("Suwave Studio's pad drum sampler");
     const CLAP_MANUAL_URL: Option<&'static str> = None;
     const CLAP_SUPPORT_URL: Option<&'static str> = None;
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::Instrument, ClapFeature::Drum, ClapFeature::Sampler, ClapFeature::Stereo];
 }
 
 impl Vst3Plugin for LemonDrumSampler {
-    const VST3_CLASS_ID: [u8; 16] = *b"SuaveStudioDrums";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioDrums";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Instrument, Vst3SubCategory::Drum, Vst3SubCategory::Sampler];
 }
 
-// Built as a plugin module: the C entry points hosts look for. Linked into Suave Studio (`linked` feature): only the
+// Built as a plugin module: the C entry points hosts look for. Linked into Suwave Studio (`linked` feature): only the
 // symbol-free table, so several Lemon plugins fit in one program (spec: plugins/plugin-formats.md).
 #[cfg(not(feature = "linked"))]
 nih_export_clap!(LemonDrumSampler);

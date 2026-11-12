@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Lemon Delay parameters and saved state.
 //!
@@ -102,7 +102,7 @@ pub fn index(id: &str) -> Option<usize> {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Snapping (Suave Studio choice, spec §4)
+// Snapping (Suwave Studio choice, spec §4)
 
 /// How near (a share of the range) a drag has to come to a magnet to land on it.
 pub const MAGNET_ZONE: f32 = 0.015;

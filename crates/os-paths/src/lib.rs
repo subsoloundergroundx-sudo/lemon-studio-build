@@ -1,26 +1,26 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Where Suave Studio keeps its own files: settings, the remembered theme and design, presets, browser folders.
+//! Where Suwave Studio keeps its own files: settings, the remembered theme and design, presets, browser folders.
 //!
 //! One folder per user, shared by the application and its own plugins (a plugin runs in its own module and reads the
 //! theme from here itself):
 //!
-//! - Windows: `%APPDATA%\Suave Studio`
-//! - macOS: `~/Library/Application Support/Suave Studio`
-//! - Linux and other Unix: `$XDG_CONFIG_HOME/Suave Studio`, else `~/.config/Suave Studio`
+//! - Windows: `%APPDATA%\Suwave Studio`
+//! - macOS: `~/Library/Application Support/Suwave Studio`
+//! - Linux and other Unix: `$XDG_CONFIG_HOME/Suwave Studio`, else `~/.config/Suwave Studio`
 //!
 //! `OPENSTUDIO_USER_DIR` overrides the folder on every platform. Targets without a file system (the web) have none.
 
 use std::path::PathBuf;
 
 /// The folder's own name inside the platform's per-user settings folder.
-const APP: &str = "Suave Studio";
-/// Its name before the rename to Suave Studio (`legacy_dir`).
+const APP: &str = "Suwave Studio";
+/// Its name before the rename to Suwave Studio (`legacy_dir`).
 const LEGACY: &str = "OpenStudio";
 
-/// Suave Studio's per-user folder, or `None` when the platform has none (or its variables are not set). It may not
+/// Suwave Studio's per-user folder, or `None` when the platform has none (or its variables are not set). It may not
 /// exist yet: writers create it.
 pub fn user_dir() -> Option<PathBuf> {
     if let Some(d) = var("OPENSTUDIO_USER_DIR") {
@@ -29,7 +29,7 @@ pub fn user_dir() -> Option<PathBuf> {
     platform_dir().map(|d| d.join(APP))
 }
 
-/// The per-user folder from before the rename to Suave Studio (`OpenStudio` in the same place), which the app moves to
+/// The per-user folder from before the rename to Suwave Studio (`OpenStudio` in the same place), which the app moves to
 /// [`user_dir`] once. `None` when `OPENSTUDIO_USER_DIR` chooses the folder.
 pub fn legacy_dir() -> Option<PathBuf> {
     if var("OPENSTUDIO_USER_DIR").is_some() {

@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Dynamic observation of the undocumented host object that FL native plugins request through
 //! host dispatcher ID 71 during `CreatePlugInstance` (see spec `plugins/fruity-abi.md`). Black-box,

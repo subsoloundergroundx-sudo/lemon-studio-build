@@ -1,6 +1,6 @@
 # Copyright (C) 2026 ItsAlphaNeon
 # SPDX-License-Identifier: GPL-3.0-or-later
-# This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+# This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 """Generate crates/os-ui/src/tabler.rs from an unpacked @tabler/icons npm package (MIT).
 
@@ -19,7 +19,7 @@ import xml.etree.ElementTree as ET
 HEADER = [
     "// Copyright (C) 2026 ItsAlphaNeon",
     "// SPDX-License-Identifier: GPL-3.0-or-later",
-    "// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio",
+    "// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio",
     "",
 ]
 
@@ -28,7 +28,7 @@ HEADER = [
 SHARED_HEADER = [
     "// Copyright (C) 2026 ItsAlphaNeon",
     "// SPDX-License-Identifier: GPL-3.0-or-later AND MIT",
-    "// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio",
+    "// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio",
     "// It also holds others' work, which keeps its authors' copyright and licence, named below.",
     "",
 ]

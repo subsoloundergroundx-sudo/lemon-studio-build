@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! A small effect's editor: a child of the host's window (Win32, X11 on Linux, an NSView on macOS) that paints `view`
 //! with the os-ui canvas, and the editor logic (platform independent): knob drags with the cursor held in place, the
@@ -347,7 +347,7 @@ impl Logic {
                 m.add(MenuItem::item("Copy value"), Cmd::CopyValue(id.clone()));
                 m.add(MenuItem::item("Paste value").enabled(self.copied.is_some()), Cmd::PasteValue(id.clone()));
                 m.add(MenuItem::item("Enter value..."), Cmd::TypeIn(id.clone()));
-                // Automation belongs to the host: offered when Suave Studio hosts the editor (host link).
+                // Automation belongs to the host: offered when Suwave Studio hosts the editor (host link).
                 m.sep(Cmd::None);
                 m.add(MenuItem::item("Create automation clip").enabled(self.hosted), Cmd::Automate(id.clone()));
                 m.sep(Cmd::None);
@@ -1134,7 +1134,7 @@ mod tests {
         assert_eq!(l.hint, "Lemon Soft Clipper");
         assert!(l.wheel(x, y, 1.0, Mods::default()).is_empty());
         let about = l.menu(&MenuReq::About);
-        assert_eq!(about.find("Suave Studio's soft clipper"), Some(Cmd::None));
+        assert_eq!(about.find("Suwave Studio's soft clipper"), Some(Cmd::None));
     }
 
     /// A text field (Lemon Formula Controller's formula): a click types its text in, the typed text goes into the

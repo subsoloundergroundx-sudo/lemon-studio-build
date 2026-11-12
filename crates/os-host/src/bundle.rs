@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! macOS plugin bundles: a `.clap` or `.vst3` plugin is a bundle folder (`Name.clap/Contents/MacOS/<executable>`) whose
 //! `Info.plist` names the module to load (`CFBundleExecutable`). Core Foundation reads the bundle, as other hosts do;

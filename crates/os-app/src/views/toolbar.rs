@@ -1,7 +1,7 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // Copyright (C) 2026 thacer13
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The toolbar rows, their panels wherever the layout puts them (`crate::toolbar`), and the editor's palette.
 // spec: ui/main-window.md §1–3, ui/toolbar-menu.md §8
@@ -17,7 +17,7 @@ use crate::toolbar::{place, At, BarHit, Moving, Panel, Placed, Target, Tile, PAN
 
 /// The ▶ arrow's width at the band's right end.
 pub const MORE_W: f32 = 18.0;
-/// The arrow's hint, short enough for the hint panel. A click on it does nothing (spec: ui/ui-scaling.md, Suave Studio).
+/// The arrow's hint, short enough for the hint panel. A click on it does nothing (spec: ui/ui-scaling.md, Suwave Studio).
 pub const MORE_HINT: &str = "Widen the window or lower Toolbars scaling";
 
 /// Where the panels of a band `width` px wide must end to show, when all of them need `full` (`toolbar::natural_width`;
@@ -100,7 +100,7 @@ pub fn hint_bar_rect(s: &State) -> Rect {
 
 /// The floating hint bar (§4): a near-black panel with the hint at its top left and a round grip at its right, over
 /// every window. Clicks on it go nowhere. A hint too long for a line wraps, as many lines as the panel holds (long
-/// hints were not measured on FL; the panel is tall enough for several lines: Suave Studio's choice).
+/// hints were not measured on FL; the panel is tall enough for several lines: Suwave Studio's choice).
 pub fn paint_hint_bar(ui: &mut Ui, s: &State, f: &FrameInfo) {
     let t = ui.t;
     let r = hint_bar_rect(s);
@@ -223,7 +223,7 @@ pub fn paint(ui: &mut Ui, s: &State, f: &FrameInfo, width: f32) {
     if !l.logo {
         return;
     }
-    // Logo spot (spans the rows): the Suave Studio mark, just right of the last panel (x 1487 in the classic layout). It
+    // Logo spot (spans the rows): the Suwave Studio mark, just right of the last panel (x 1487 in the classic layout). It
     // keeps to the right edge until the window is too narrow, then the edge crops it (spec ui/main-window.md §12); the
     // toolbar never moves.
     let end = placed.iter().map(|p| p.x + p.w).fold(0.0, f32::max);
@@ -233,7 +233,7 @@ pub fn paint(ui: &mut Ui, s: &State, f: &FrameInfo, width: f32) {
         ui.hit(r, Action::Bar(BarHit::Logo), "Logo - drag onto the palette to take it off");
         frame(ui, r.inset(2.0));
     } else {
-        ui.hit(r, Action::MenuItem(menus::HELP_MENU, menus::HELP_ABOUT), "About Suave Studio");
+        ui.hit(r, Action::MenuItem(menus::HELP_MENU, menus::HELP_ABOUT), "About Suwave Studio");
     }
     icons::logo(ui.c, lx, mid, 26.0 * h / 81.0, if lemon { t.toolbar_edge } else { t.toolbar_line });
 }
@@ -282,7 +282,7 @@ fn caption(ui: &mut Ui, c: &Ctx) {
     for (x, icon, action, hint) in [
         (4.0, Icon::Minimize, Action::Minimize, "Minimize"),
         (24.0, Icon::Restore, Action::Maximize, "Restore / maximize"),
-        (44.0, Icon::Close, Action::Close, "Exit Suave Studio"),
+        (44.0, Icon::Close, Action::Close, "Exit Suwave Studio"),
     ] {
         let r = a.r(Rect::new(x, 11.0, 19.0, 19.0));
         let hov = ui.hit(r, action, hint);
@@ -885,7 +885,7 @@ fn pattern(ui: &mut Ui, c: &Ctx) {
         .and_then(|p| p.name.clone())
         .unwrap_or_else(|| format!("Pattern {}", s.pattern));
     // Right-aligned before the spin arrow; a name too long for that keeps its start and is cut at the arrow, as FL
-    // cuts long labels (long names were not measured here: Suave Studio's choice).
+    // cuts long labels (long names were not measured here: Suwave Studio's choice).
     let pf = Font::condensed(21, 7);
     let end = pb.right() - 11.0;
     // Level with the + after it (the box and the button share y 50..72, middle 61.5).
@@ -928,7 +928,7 @@ fn window_buttons(ui: &mut Ui, c: &Ctx, which: Range<usize>) -> bool {
         let down = ui.down(r, &action);
         super::lit_button(ui, r, icon, if down { super::Look::Hot } else { super::Look::Off }, super::Look::Hot, hov && !down);
     }
-    // FL's news panel (x 1304..1470, with its separator) is left out: it suggested an online service Suave Studio
+    // FL's news panel (x 1304..1470, with its separator) is left out: it suggested an online service Suwave Studio
     // does not have. A tips panel may take its place (spec: ui/main-window.md §3).
     true
 }
@@ -1309,8 +1309,8 @@ mod tests {
         app.paint(&mut c, None);
         assert_eq!(more(&app), None);
         assert!(has(&app, &Action::Monitor) && has(&app, &Action::CpuPanel) && has(&app, &Action::PatternPrev));
-        assert!(app.hits.iter().any(|h| h.hint == "About Suave Studio"));
-        // No news panel: Suave Studio has no online service.
+        assert!(app.hits.iter().any(|h| h.hint == "About Suwave Studio"));
+        // No news panel: Suwave Studio has no online service.
         assert!(!app.hits.iter().any(|h| h.action == Action::Placeholder("News")));
 
         // 200 %: 960 band px. Row 1 ends after the time display, row 2 after the snap combo.
@@ -1321,7 +1321,7 @@ mod tests {
         assert_eq!((r, action), (Rect::new(1920.0 - 2.0 * MORE_W, 0.0, 2.0 * MORE_W, 162.0), Action::Swallow));
         assert!(has(&app, &Action::Clock) && has(&app, &Action::GlobalSnap));
         assert!(!has(&app, &Action::Monitor) && !has(&app, &Action::CpuPanel) && !has(&app, &Action::PatternPrev));
-        assert!(!app.hits.iter().any(|h| h.hint == "About Suave Studio"));
+        assert!(!app.hits.iter().any(|h| h.hint == "About Suwave Studio"));
         app.mouse_move(r.cx(), r.cy());
         assert_eq!(app.hint, MORE_HINT);
         let before = (app.state.message.clone(), app.state.menu_open, app.state.settings.open);
@@ -1337,6 +1337,6 @@ mod tests {
         let (r, _) = more(&app).expect("the arrow");
         assert_eq!(r, Rect::new(1300.0 - MORE_W, 0.0, MORE_W, 81.0));
         assert!(has(&app, &Action::CpuPanel) && has(&app, &Action::PatternPrev));
-        assert!(!app.hits.iter().any(|h| h.hint == "About Suave Studio" || h.hint == "Project info (F11)"));
+        assert!(!app.hits.iter().any(|h| h.hint == "About Suwave Studio" || h.hint == "Project info (F11)"));
     }
 }

@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The plugin editor: a child of the host's window (Win32, X11 on Linux, an NSView on macOS) that paints `view` with
 //! the os-ui canvas, and the editor logic (platform independent): knob and fader drags with the cursor held in place,
@@ -371,7 +371,7 @@ impl Logic {
                 if params::index(id).is_some() {
                     m.add(MenuItem::item("Enter value..."), Cmd::TypeIn(id.clone()));
                 }
-                // Automation belongs to the host: offered when Suave Studio hosts the editor (host link).
+                // Automation belongs to the host: offered when Suwave Studio hosts the editor (host link).
                 m.sep(Cmd::None);
                 m.add(MenuItem::item("Create automation clip").enabled(self.hosted), Cmd::Automate(id.clone()));
                 m
@@ -380,7 +380,7 @@ impl Logic {
                 let mut m = MenuDef::new(MenuStyle::Context);
                 m.head("Lemon Reverb", Cmd::None);
                 m.add(MenuItem::item(&format!("Version {}", env!("CARGO_PKG_VERSION"))).enabled(false), Cmd::None);
-                m.add(MenuItem::item("Suave Studio's recreation of Fruity Reeverb 2").enabled(false), Cmd::None);
+                m.add(MenuItem::item("Suwave Studio's recreation of Fruity Reeverb 2").enabled(false), Cmd::None);
                 m
             }
         }

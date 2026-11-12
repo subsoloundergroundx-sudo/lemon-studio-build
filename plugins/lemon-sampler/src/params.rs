@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Lemon Sampler parameters. Every control of the editor is a host-visible parameter, addressed by its id. Most are
 //! stored as the knob position 0..1 (FL's knobs are positions too) and converted where they are used; the value
@@ -232,7 +232,7 @@ pub fn ts_cents(v: f32) -> f64 {
     (f64::from(v.clamp(0.0, 1.0)) * 2400.0 - 1200.0).round()
 }
 
-/// TIME knob: the longest time in bars (a Suave Studio limit).
+/// TIME knob: the longest time in bars (a Suwave Studio limit).
 pub const TIME_BARS: f64 = 1024.0;
 
 /// TIME knob: pixels of drag over its whole range. The first 16 px are one step (a quarter beat) each, then one bar per
@@ -577,7 +577,7 @@ impl Default for SamplerParams {
             fx_reverb: knob("Reverb amount", 0.0),
             fx_sdelay: FloatParam::new("Stereo delay", 0.0, FloatRange::Linear { min: -1.0, max: 1.0 }).with_value_to_string(side_text()),
             fx_pogo: bi_knob("Pogo effect", 0.0),
-            // (Suave Studio) On for a new channel: what most project files store.
+            // (Suwave Studio) On for a new channel: what most project files store.
             fx_loop_follows: BoolParam::new("Loop points follow a reversal", true).hide(),
             env_pan: EnvParams::new("Panning", 0),
             env_vol: EnvParams::new("Volume", -101),
@@ -614,7 +614,7 @@ impl SamplerParams {
 
 /// A precomputed setting's knob position and the value a project file stores for it (spec:
 /// audio/precomputed-effects.md "Settings"): stored = base + Round(knob * span), limited to 0..=max; a stored value
-/// puts the knob at (stored - base) / span, limited to the knob's range lo..1. **(Suave Studio)** The spans are the
+/// puts the knob at (stored - base) / span, limited to the knob's range lo..1. **(Suwave Studio)** The spans are the
 /// knobs' ranges from the sample page's measured laws (plugins/lemon-sampler.md §5.4, §5.5) brought to the stored units.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Unit {
@@ -819,7 +819,7 @@ pub fn fx_from_knobs(k: &FxKnobs, file: Option<&SampleFx>) -> SampleFx {
 pub struct FxKey {
     /// The settings in the file's units.
     pub fx: SampleFx,
-    /// **(Suave Studio)** The loop knobs' own loop (fractions of the sample after start, length and stretching), when
+    /// **(Suwave Studio)** The loop knobs' own loop (fractions of the sample after start, length and stretching), when
     /// they are off their defaults: it takes the place of the file's loop.
     pub knob_loop: Option<(f32, f32)>,
     /// The output rate (Hz): files below 8000 Hz are converted to it, and it enters `rs`.
@@ -848,7 +848,7 @@ impl FxKey {
     }
 }
 
-/// **(Suave Studio)** What else decides how the played sample is held: nothing while Keep on disk is off (the default
+/// **(Suwave Studio)** What else decides how the played sample is held: nothing while Keep on disk is off (the default
 /// key); with it on, whether a realtime stretch method plays it (from memory), and START OFFSET and Use loop points,
 /// whose frames are held in memory when it plays from disk (spec: plugins/lemon-sampler.md "Keep on disk (Lemon
 /// Studio)").

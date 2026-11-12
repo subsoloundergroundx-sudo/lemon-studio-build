@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Plugin presets: Suave Studio's own preset store, used by every hosted plugin through its state save / load. The plugin
+//! Plugin presets: Suwave Studio's own preset store, used by every hosted plugin through its state save / load. The plugin
 //! window's title-bar Presets box lists them (an app popup), its ◀ ▶ arrows step through them, "Save preset as..."
 //! stores the current state. Factory presets come compiled into the program; VST 3 and VST 2 preset files import; a
 //! preset file dropped on a plugin window, a rack row or a mixer slot loads there.
@@ -13,7 +13,7 @@ use std::path::{Path, PathBuf};
 
 /// File extension of a preset.
 pub const EXT: &str = "ospreset";
-/// The preset files Import preset... and drops take: Suave Studio's own, VST 3's and VST 2's (program and bank).
+/// The preset files Import preset... and drops take: Suwave Studio's own, VST 3's and VST 2's (program and bank).
 pub const IMPORT_EXTS: &[&str] = &[EXT, "vstpreset", "fxp", "fxb"];
 /// First line of every preset file.
 const MAGIC: &[u8] = b"OSPRESET 1\n";
@@ -168,7 +168,7 @@ fn factory_in(files: &[(&str, &[u8])], plugin: &str) -> Vec<Preset> {
     sorted(loose, nested)
 }
 
-/// The factory presets of `plugin`: Suave Studio's, then (for Citrus and Smith) the `.fst` files of an installed copy.
+/// The factory presets of `plugin`: Suwave Studio's, then (for Citrus and Smith) the `.fst` files of an installed copy.
 pub fn factory(plugin: &str) -> Vec<Preset> {
     let mut v = factory_in(FACTORY, plugin);
     v.extend(crate::citrus::more_presets(plugin));
@@ -297,7 +297,7 @@ pub fn save_body(path: &Path, h: &Header, body: &Body) -> std::io::Result<()> {
 /// or made for another plugin (`id` given and different from the file's).
 pub fn load(path: &Path, id: &str) -> Result<(Header, Body), String> {
     let bytes = read(path)?;
-    let (h, rest) = decode(&bytes).ok_or_else(|| format!("{} is not a Suave Studio preset", shown_name(path)))?;
+    let (h, rest) = decode(&bytes).ok_or_else(|| format!("{} is not a Suwave Studio preset", shown_name(path)))?;
     if !id.is_empty() && !h.id.is_empty() && !h.id.eq_ignore_ascii_case(id) {
         return Err(format!("{} belongs to {}", shown_name(path), if h.plugin.is_empty() { &h.id } else { &h.plugin }));
     }
@@ -562,7 +562,7 @@ pub fn run(app: &mut App, c: PCmd) -> Option<String> {
         PCmd::Rename(key) => {
             let cur = own_current(app, key)?;
             let dlg = crate::filedlg::FileDlg::new(crate::filedlg::Mode::Save, "Rename preset", "preset", crate::dialog::Then::RenamePreset(key, cur.clone()))
-                .filter("Suave Studio preset", &[EXT])
+                .filter("Suwave Studio preset", &[EXT])
                 .start(cur.parent())
                 .name(&format!("{}.{EXT}", shown_name(&cur)));
             app.file_dialog(dlg);
@@ -593,7 +593,7 @@ pub fn run(app: &mut App, c: PCmd) -> Option<String> {
 
 /// Loads preset `path` (any [`IMPORT_EXTS`] type, or a factory preset) into the instance under `key` at the user's
 /// request; returns the status message. One undo step, "Plugin preset", that brings back the state, the preset shown
-/// and the channel's or slot's name (`control::state_edit`). Suave Studio's choice: the original's own behaviour was
+/// and the channel's or slot's name (`control::state_edit`). Suwave Studio's choice: the original's own behaviour was
 /// not looked at.
 pub fn load_into(app: &mut App, key: usize, path: &Path) -> Option<String> {
     load_with(app, key, path, true)
@@ -641,7 +641,7 @@ fn load_with(app: &mut App, key: usize, path: &Path, step: bool) -> Option<Strin
 }
 
 /// Swap A / B: the instance under `key` takes its spare state, and the state it had becomes the spare one
-/// (an A/B compare). One undo step that puts the state in use back. Suave Studio's choices: the spare state is not part
+/// (an A/B compare). One undo step that puts the state in use back. Suwave Studio's choices: the spare state is not part
 /// of undo (undoing a flip leaves the spare state as the flip left it), and the preset shown and the channel's or slot's
 /// name stay as they are.
 fn flip_spare(app: &mut App, key: usize) -> Option<String> {
@@ -698,7 +698,7 @@ fn save_as(app: &mut App, key: usize) -> Option<String> {
     let _ = std::fs::create_dir_all(&dir);
     let start = app.plugins.presets.get(&key).map(|p| shown_name(p)).unwrap_or_else(|| "New preset".into());
     let dlg = crate::filedlg::FileDlg::new(crate::filedlg::Mode::Save, "Save preset as", "preset", crate::dialog::Then::SavePreset(key))
-        .filter("Suave Studio preset", &[EXT])
+        .filter("Suwave Studio preset", &[EXT])
         .start(Some(&dir))
         .name(&format!("{start}.{EXT}"));
     app.file_dialog(dlg);
@@ -725,7 +725,7 @@ pub fn save_chosen(app: &mut App, key: usize, target: PathBuf) -> Option<String>
 }
 
 /// The file chosen in Import preset...: its presets are copied into the plugin's folder (a bank's into a sub-folder
-/// named after it), as Suave Studio presets, and the first one loads. Returns the status message.
+/// named after it), as Suwave Studio presets, and the first one loads. Returns the status message.
 pub fn import_chosen(app: &mut App, key: usize, file: PathBuf) -> Option<String> {
     let h = header(app, key)?;
     let d = app.plugins.descriptor(key)?;
@@ -1149,7 +1149,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
-    /// An effect inside a container has its presets as a slot's effect has (Suave Studio's design: spec
+    /// An effect inside a container has its presets as a slot's effect has (Suwave Studio's design: spec
     /// plugins/patcher/README.md §4.2): the window menu and the title-bar box list them and a preset loads into it; no
     /// channel is renamed after it.
     #[test]

@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! FILE ▸ Recent projects: the project files last opened or saved, newest first, kept between runs in the program's
 //! settings (`recent_project_1` .. `recent_project_50`, `crate::settings_file`). FILE lists the ten newest under a
@@ -91,7 +91,7 @@ impl App {
         let Some(path) = list().into_iter().nth(n) else { return };
         if !path.is_file() {
             remove(&path);
-            let text = crate::dialog::spans(&["Suave Studio cannot find ", &path.to_string_lossy(), ".\n\nIt was taken off the recent projects."]);
+            let text = crate::dialog::spans(&["Suwave Studio cannot find ", &path.to_string_lossy(), ".\n\nIt was taken off the recent projects."]);
             return self.tell(crate::dialog::Kind::Error, "Project not found", text);
         }
         self.ask_discard("opening another project", crate::dialog::Next::Open(path));

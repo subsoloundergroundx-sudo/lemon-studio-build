@@ -1,13 +1,13 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! FILE's project file rows (also TOOLS ▸ Delete unused files and save project): Revert to last backup, Save as
 //! template..., New from template ▸, Save to new project folder... and Delete unused files and save project.
 //!
 //! Revert opens the newest backup of the project (autosaved or overwritten, by the time in its name) from the
 //! project's backup folder and the global one, under the project's own name: the project file is not touched until the
-//! next save. Suave Studio has no factory templates: Save as template... writes a copy of the project into the
+//! next save. Suwave Studio has no factory templates: Save as template... writes a copy of the project into the
 //! Templates folder of the user folder (`crate::templates`, category `User` unless a category folder was picked), and
 //! New from template ▸ lists the templates there by category, then Empty. Save to new project folder... saves into a
 //! new folder named after the project, in the folder picked, which becomes its data folder. Delete unused files looks
@@ -102,10 +102,10 @@ fn files_under(dir: &Path, out: &mut Vec<PathBuf>) {
 }
 
 /// The files of data folder `dir` the project does not use (`used`: the files it refers to): those in its Samples,
-/// What Save writes: Suave Studio's own project file (spec: flp/lemon-format.md).
+/// What Save writes: Suwave Studio's own project file (spec: flp/lemon-format.md).
 pub const EXT: &str = "lemon";
 
-/// The project files Suave Studio opens: its own, and the FLPs it migrates from (spec: flp/lemon-format.md).
+/// The project files Suwave Studio opens: its own, and the FLPs it migrates from (spec: flp/lemon-format.md).
 pub const PROJECT_EXTS: [&str; 2] = [EXT, "flp"];
 
 /// Whether `p` is a project file by its extension (`.lemon` or `.flp`).
@@ -189,7 +189,7 @@ impl App {
         let start = root.join(USER_CATEGORY);
         let _ = std::fs::create_dir_all(&start);
         let name = format!("{}.{EXT}", crate::backup::project_name(self.state.path.as_deref()));
-        let dlg = FileDlg::new(Mode::Save, "Save as template", "template", Then::SaveTemplate).filter("Suave Studio project", &[EXT]).start(Some(&start)).name(&name);
+        let dlg = FileDlg::new(Mode::Save, "Save as template", "template", Then::SaveTemplate).filter("Suwave Studio project", &[EXT]).start(Some(&start)).name(&name);
         self.file_dialog(dlg);
     }
 

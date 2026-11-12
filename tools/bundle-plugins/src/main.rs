@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! `cargo run -p bundle-plugins [-- --install]`: builds every Suave Studio plugin in release mode (in
+//! `cargo run -p bundle-plugins [-- --install]`: builds every Suwave Studio plugin in release mode (in
 //! `<target>/plugins`) and writes `<target>/bundled/<Name>.vst3` (bundle folder) and `<Name>.clap` (a bundle folder too
 //! on macOS, ad-hoc signed like the VST3 one so Apple silicon loads them); `--install` copies them to the per-user
 //! plugin folders (no admin rights needed): `%LOCALAPPDATA%\Programs\Common\{VST3,CLAP}` on Windows, `~/.vst3` and `~/.clap` on Linux,
@@ -40,7 +40,7 @@ fn main() {
     let target = if target.is_relative() { root.join(target) } else { target };
     let out = target.join("bundled");
     std::fs::create_dir_all(&out).expect("bundled folder");
-    // A build folder of their own: Suave Studio links some plugins with their `linked` feature, and a plugin library's
+    // A build folder of their own: Suwave Studio links some plugins with their `linked` feature, and a plugin library's
     // file names carry no hash, so the app's build and this one would each overwrite the other's and rebuild every time.
     let build = target.join("plugins");
     for (pkg, stem, name) in PLUGINS {
@@ -160,7 +160,7 @@ fn mac_bundle(lib: &Path, bundle: &Path, pkg: &str, name: &str) {
     std::fs::copy(lib, arch.join(bundle_module(name))).expect("copy module");
     let format = bundle.extension().and_then(|e| e.to_str()).unwrap_or_default();
     std::fs::write(contents.join("PkgInfo"), "BNDL????").expect("PkgInfo");
-    std::fs::write(contents.join("Info.plist"), info_plist(&format!("org.suavestudio.{pkg}.{format}"), name)).expect("Info.plist");
+    std::fs::write(contents.join("Info.plist"), info_plist(&format!("org.suwavestudio.{pkg}.{format}"), name)).expect("Info.plist");
     let signed = Command::new("codesign").args(["--force", "--sign", "-"]).arg(bundle).status().is_ok_and(|s| s.success());
     assert!(signed, "could not sign {}", bundle.display());
 }

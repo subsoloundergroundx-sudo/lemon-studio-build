@@ -1,12 +1,12 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Channel plugin window, opened from a channel's name button.
 // spec: ui/channel-rack.md §5 (name button). FL shows the generator plugin's own window here; until
-// plugins have editors Suave Studio shows a plain settings window for the channel (Suave Studio layout).
+// plugins have editors Suwave Studio shows a plain settings window for the channel (Suwave Studio layout).
 // An automation clip's window adds its range and its LFO (audio/automation.md "Range", "The LFO"; no page measures
-// FL's automation clip window, so the layout is Suave Studio's own).
+// FL's automation clip window, so the layout is Suwave Studio's own).
 
 use os_model::ChannelKind;
 use os_ui::{Font, Rect};
@@ -109,7 +109,7 @@ fn switch(ui: &mut Ui, s: &State, id: KnobId, x: f32, cy: f32, label: &str) {
     ui.c.text(Font::new(13), x + 16.0, cy - 8.0, t.text, label);
 }
 
-/// Lemon MIDI Out's settings (spec: plugins/midi-out.md §6.3; Suave Studio's layout): Channel, Port, Patch and the two
+/// Lemon MIDI Out's settings (spec: plugins/midi-out.md §6.3; Suwave Studio's layout): Channel, Port, Patch and the two
 /// Bank boxes as value boxes a drag or the wheel changes, the two checks, and the channel's volume and pan, which its
 /// reset messages send.
 fn paint_midi_out(ui: &mut Ui, s: &State, body: Rect) {

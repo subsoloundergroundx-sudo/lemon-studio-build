@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The host side of a VST 2 instance: the callback plugins call ([`callback`]) and what those calls share with the
 //! instance ([`Shared`]).
@@ -20,7 +20,7 @@ use crate::abi::{host_op, Effect, TimeInfo, HOST_SUPPORTS};
 /// What the host reports as its VST version.
 const HOST_VERSION: isize = 2400;
 /// The host's vendor and product name.
-const HOST_NAME: &str = "Suave Studio";
+const HOST_NAME: &str = "Suwave Studio";
 
 /// What a plugin told the host, and what it reads from it (shared with the instance).
 pub struct Shared {

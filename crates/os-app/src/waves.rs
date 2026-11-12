@@ -1,9 +1,9 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Colourful waveforms (General ▸ Display ▸ "Colorful waveforms"): the setting with the theme's Waves gradient, for
-//! Suave Studio's own views (playlist audio clips; each sample's tones are analysed once and kept next to its peaks,
+//! Suwave Studio's own views (playlist audio clips; each sample's tones are analysed once and kept next to its peaks,
 //! `PlaylistState::tones`), and shared with the plugin editors running in this process (Lemon Sampler's waveform and
 //! overview strip), which read it through `os_theme::waves`. A change takes effect at once.
 //!

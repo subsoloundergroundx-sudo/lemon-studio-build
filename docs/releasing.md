@@ -1,6 +1,6 @@
-# Releasing Suave Studio
+# Releasing Suwave Studio
 
-Suave Studio is released by [.github/workflows/release.yml](../.github/workflows/release.yml) on two channels. Each
+Suwave Studio is released by [.github/workflows/release.yml](../.github/workflows/release.yml) on two channels. Each
 build updates itself on its own channel. A build from source has no channel and never updates itself.
 
 | Channel | Made by | Version | GitHub release |
@@ -9,23 +9,23 @@ build updates itself on its own channel. A build from source has no channel and 
 | Tagged | Pushing a tag `vMAJOR.MINOR.PATCH` on `main` | Semantic: the workspace's `version` in `Cargo.toml`, which the tag must match, e.g. `0.1.0` | Release `v0.1.0`, holding `stable.json`; GitHub's *latest* release |
 
 **A tagged release with major version 0 is an alpha.** The tag has no `alpha` in it: `v0.1.0`, `v0.1.1` and `v0.2.0` are
-alphas, and `v1.0.0` is the first stable release. Suave Studio, the diagnostics and the release's title say which it is
+alphas, and `v1.0.0` is the first stable release. Suwave Studio, the diagnostics and the release's title say which it is
 ([version.rs](../crates/os-app/src/version.rs)), and installed alphas update on to the first stable release like any
 other newer version. Alphas are not marked as pre-releases on GitHub, because the updater finds the newest one as
 GitHub's *latest* release. In the workflow and the manifest the channel is called `stable`, alphas included.
 
 Each release has:
 
-- `SuaveStudio.exe` (a nightly: `SuaveStudioNightly.exe`)
-- `SuaveStudio.AppImage` (a nightly: `SuaveStudioNightly.AppImage`), built on Ubuntu 22.04 by [tools/package/appimage.sh](../tools/package/appimage.sh)
-- `SuaveStudio-<version>-macos-aarch64.zip`, holding `Suave Studio.app` (a nightly: `Suave Studio Nightly.app`), signed
+- `SuwaveStudio.exe` (a nightly: `SuwaveStudioNightly.exe`)
+- `SuwaveStudio.AppImage` (a nightly: `SuwaveStudioNightly.AppImage`), built on Ubuntu 22.04 by [tools/package/appimage.sh](../tools/package/appimage.sh)
+- `SuwaveStudio-<version>-macos-aarch64.zip`, holding `Suwave Studio.app` (a nightly: `Suwave Studio Nightly.app`), signed
   ad hoc and not notarized
-- `SuaveStudio-Plugins-<version>-<platform>.zip`: the VST3 and CLAP plugins for other DAWs, with a `README.txt` on where they go
+- `SuwaveStudio-Plugins-<version>-<platform>.zip`: the VST3 and CLAP plugins for other DAWs, with a `README.txt` on where they go
 - `nightly.json` or `stable.json`, and its minisign signature (`.minisig`)
 - `LICENSE` and `THIRD-PARTY-NOTICES.txt`
 
 The `.exe` and the AppImage have no version in their names: an update replaces the file in place, keeping its name, so
-shortcuts to it never break. The release's title and Suave Studio itself say which version it is.
+shortcuts to it never break. The release's title and Suwave Studio itself say which version it is.
 
 The release notes come from [tools/package/release-notes.md](../tools/package/release-notes.md) (how to install and
 open the builds, including the macOS steps past Gatekeeper), followed by GitHub's list of the pull requests since the
@@ -33,15 +33,15 @@ previous release on that channel. The first release on a channel has no such lis
 
 ## What makes a nightly look like one
 
-With `LEMON_CHANNEL=nightly`, a build has the Nightly logo and its own name, Suave Studio Nightly, so that it can sit
+With `LEMON_CHANNEL=nightly`, a build has the Nightly logo and its own name, Suwave Studio Nightly, so that it can sit
 beside a tagged release on one computer: the two share the user folder (settings, projects), but keep their updates
 apart.
 
 | Where | What changes | Made from |
 |---|---|---|
-| Windows | The `.exe`'s file name, icon and version resource, the window's title | `assets/suavestudio-nightly.ico` |
-| Linux | The AppImage's file name, desktop entry and icon, the window's app id and icon | `assets/suavestudio-nightly.png` |
-| macOS | The app's name, identifier and icon | `assets/suavestudio-nightly.car` and `.icns` |
+| Windows | The `.exe`'s file name, icon and version resource, the window's title | `assets/suwavestudio-nightly.ico` |
+| Linux | The AppImage's file name, desktop entry and icon, the window's app id and icon | `assets/suwavestudio-nightly.png` |
+| macOS | The app's name, identifier and icon | `assets/suwavestudio-nightly.car` and `.icns` |
 | Startup splash | The moon, its craters, the night sky and the stars | `crate::logo`'s `NIGHTLY_*`, [splash.rs](../crates/os-app/src/splash.rs) |
 
 All of these are in `crates/os-app/assets` and are committed, so a build needs no tools to make them. To change them,
@@ -53,14 +53,14 @@ edit the sources in `assets/logo`, then regenerate:
 
 ## How a build updates itself
 
-The workflow builds `suavestudio-updater` ([tools/updater](../tools/updater)) first. It then builds Suave Studio with
+The workflow builds `suwavestudio-updater` ([tools/updater](../tools/updater)) first. It then builds Suwave Studio with
 these environment variables set:
 
 - `LEMON_CHANNEL` and `LEMON_VERSION`: [crates/os-app/src/version.rs](../crates/os-app/src/version.rs)
 - `LEMON_UPDATER`: the updater, which the program carries inside itself (`build.rs`)
 - `LEMON_UPDATE_KEY`: the public key the updater checks manifests with
 
-At start, Suave Studio writes the updater to `<user folder>/Updates/<channel>` and runs it there. The updater reads the
+At start, Suwave Studio writes the updater to `<user folder>/Updates/<channel>` and runs it there. The updater reads the
 channel's manifest:
 
 - nightly: `releases/download/nightly/nightly.json`
@@ -68,7 +68,7 @@ channel's manifest:
 
 It checks the manifest's signature and compares versions: dated with dated, semantic with semantic, and never accepts an
 older version. If there is a newer version, it downloads this platform's file and checks its size and SHA-256. Lemon
-Studio then offers the update. If the user installs it, Suave Studio closes and the updater replaces the `.exe`, the
+Studio then offers the update. If the user installs it, Suwave Studio closes and the updater replaces the `.exe`, the
 AppImage (`$APPIMAGE`) or the `.app`, then starts the new version. The next start reports how it went. The
 module docs in [update.rs](../crates/os-app/src/update.rs) and the updater's `main.rs` have the details.
 
@@ -92,12 +92,12 @@ Manifests are signed with [minisign](https://jedisct1.github.io/minisign/) (Wind
 Make a key pair without a password; the GitHub secret store protects it:
 
 ```bash
-minisign -G -W -p suavestudio-update.pub -s suavestudio-update.key
-gh secret set MINISIGN_SECRET_KEY < suavestudio-update.key
-gh variable set MINISIGN_PUBLIC_KEY --body "$(tail -n1 suavestudio-update.pub)"
+minisign -G -W -p suwavestudio-update.pub -s suwavestudio-update.key
+gh secret set MINISIGN_SECRET_KEY < suwavestudio-update.key
+gh variable set MINISIGN_PUBLIC_KEY --body "$(tail -n1 suwavestudio-update.pub)"
 ```
 
-Keep `suavestudio-update.key` somewhere safe and offline, and don't commit it. Every installed copy trusts only this
+Keep `suwavestudio-update.key` somewhere safe and offline, and don't commit it. Every installed copy trusts only this
 key. If the key is lost or replaced, the copies already out there can't verify new manifests, and their users have to
 download a new build by hand. The workflow refuses to run without both settings, and it checks each signature against
 the public key before publishing.

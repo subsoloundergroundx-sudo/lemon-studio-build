@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Lemon Stereo Shaper: Suave Studio's stereo shaper (a recreation of FL's Fruity Stereo Shaper) as a plugin. The sound
+//! Lemon Stereo Shaper: Suwave Studio's stereo shaper (a recreation of FL's Fruity Stereo Shaper) as a plugin. The sound
 //! is `os_engine::effects::stereo_shaper`, started with its gains at the settings; the editor has the four levels in
 //! two cards (what goes to the left output, what goes to the right) and the delay, the phase and their position.
 //!
@@ -82,7 +82,7 @@ const CONTROLS: [Control; 7] = [
 pub const SPEC: &Spec = &Spec {
     name: "Lemon Stereo Shaper",
     word: "STEREO SHAPER",
-    about: "Suave Studio's stereo shaper",
+    about: "Suwave Studio's stereo shaper",
     settings: &SETTINGS,
     version: Some(dsp::VERSION),
     any_version: true,
@@ -119,7 +119,7 @@ fn side(v: i32) -> &'static str {
     if v < 0 { "left" } else { "right" }
 }
 
-/// Value texts (spec §3, Suave Studio's choice).
+/// Value texts (spec §3, Suwave Studio's choice).
 fn text(k: usize, v: i32) -> String {
     match k {
         DELAY => match v {
@@ -210,9 +210,9 @@ pub struct StereoShaperKind;
 impl Kind for StereoShaperKind {
     const SPEC: &'static Spec = SPEC;
     const CLAP_ID: &'static str = "org.openstudio.lemon-stereo-shaper";
-    const CLAP_DESCRIPTION: &'static str = "Suave Studio's stereo shaper";
+    const CLAP_DESCRIPTION: &'static str = "Suwave Studio's stereo shaper";
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::Utility, ClapFeature::Mixing, ClapFeature::Stereo];
-    const VST3_CLASS_ID: [u8; 16] = *b"SuaveStudioStShp";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioStShp";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Spatial];
 }
 

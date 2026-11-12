@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Debug panel for the mixer's cable physics (Mixer options ▸ Cable physics): one slider per `cable::PARAMS` entry,
 //! plus Reset / Save / Close. A tuning aid, not an FL feature (as views/mondebug.rs for the monitor).

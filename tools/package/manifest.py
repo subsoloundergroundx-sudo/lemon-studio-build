@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # Copyright (C) 2026 ItsAlphaNeon
 # SPDX-License-Identifier: GPL-3.0-or-later
-# This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+# This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-"""Writes a release channel's manifest (`nightly.json` or `stable.json`) for Suave Studio's updater
+"""Writes a release channel's manifest (`nightly.json` or `stable.json`) for Suwave Studio's updater
 (`tools/updater`, whose `manifest` module reads it): the release's version, commit and changes, and per platform the
 program to download, with its size and SHA-256. The release workflow signs it with minisign.
 
@@ -11,7 +11,7 @@ program to download, with its size and SHA-256. The release workflow signs it wi
         --notes generated-notes.md --dist dist --out dist/nightly.json
 
 The programs are found in `dist` by name (`programs`), per platform as Rust names it. The plugin downloads
-(`SuaveStudio-Plugins-...`) are not programs to update and are left out. The notes are GitHub's generated release
+(`SuwaveStudio-Plugins-...`) are not programs to update and are left out. The notes are GitHub's generated release
 notes, one pull request a line.
 """
 
@@ -43,11 +43,11 @@ def programs(channel, version):
     """The file holding the program, per platform. The `.exe` and the AppImage carry no version: an update replaces the
     file in place, so a shortcut to it never breaks. A nightly's have a name of their own, so that a nightly and a
     tagged release can sit in one folder. macOS's zip is only unpacked; the `.app` inside has a fixed name."""
-    stem = "SuaveStudioNightly" if channel == "nightly" else "SuaveStudio"
+    stem = "SuwaveStudioNightly" if channel == "nightly" else "SuwaveStudio"
     return {
         "windows-x86_64": f"{stem}.exe",
         "linux-x86_64": f"{stem}.AppImage",
-        "macos-aarch64": f"SuaveStudio-{version}-macos-aarch64.zip",
+        "macos-aarch64": f"SuwaveStudio-{version}-macos-aarch64.zip",
     }
 
 

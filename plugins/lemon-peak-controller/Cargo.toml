@@ -1,6 +1,6 @@
 [package]
 name = "lemon-peak-controller"
-description = "Lemon Peak Controller: Suave Studio's peak follower and LFO controller as a VST3 / CLAP plugin"
+description = "Lemon Peak Controller: Suwave Studio's peak follower and LFO controller as a VST3 / CLAP plugin"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -10,7 +10,7 @@ crate-type = ["cdylib", "lib"]
 doctest = false
 
 [features]
-# Compiled into Suave Studio: no exported plugin entry points (they would clash with the other built-in plugins).
+# Compiled into Suwave Studio: no exported plugin entry points (they would clash with the other built-in plugins).
 linked = []
 
 [dependencies]

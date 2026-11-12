@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Lemon Drop: Suave Studio's audio visualizer (a recreation of FL's Wave Candy) as a VST3 / CLAP plugin (nih-plug).
+//! Lemon Drop: Suwave Studio's audio visualizer (a recreation of FL's Wave Candy) as a VST3 / CLAP plugin (nih-plug).
 //! The audio passes through untouched; while the editor is open the audio thread hands it the signal, and the editor
 //! draws it as an oscilloscope, a spectrum, a level meter or a vectorscope. A project's or preset's state is kept as
 //! the original stores it, and the editor edits that state.
@@ -224,7 +224,7 @@ impl Drop for LemonDrop {
 
 impl Plugin for LemonDrop {
     const NAME: &'static str = NAME;
-    const VENDOR: &'static str = "Suave Studio";
+    const VENDOR: &'static str = "Suwave Studio";
     const URL: &'static str = "";
     const EMAIL: &'static str = "";
     const VERSION: &'static str = env!("CARGO_PKG_VERSION");
@@ -263,18 +263,18 @@ impl Plugin for LemonDrop {
 
 impl ClapPlugin for LemonDrop {
     const CLAP_ID: &'static str = "org.openstudio.lemon-drop";
-    const CLAP_DESCRIPTION: Option<&'static str> = Some("Suave Studio's audio visualizer");
+    const CLAP_DESCRIPTION: Option<&'static str> = Some("Suwave Studio's audio visualizer");
     const CLAP_MANUAL_URL: Option<&'static str> = None;
     const CLAP_SUPPORT_URL: Option<&'static str> = None;
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::Analyzer, ClapFeature::Stereo];
 }
 
 impl Vst3Plugin for LemonDrop {
-    const VST3_CLASS_ID: [u8; 16] = *b"SuaveStudioDrops";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioDrops";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Analyzer];
 }
 
-// Built as a plugin module: the C entry points hosts look for. Linked into Suave Studio (`linked` feature): only the
+// Built as a plugin module: the C entry points hosts look for. Linked into Suwave Studio (`linked` feature): only the
 // symbol-free table, so several Lemon plugins fit in one program (spec: plugins/plugin-formats.md).
 #[cfg(not(feature = "linked"))]
 nih_export_clap!(LemonDrop);

@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The settings the editor's knobs and sliders show, by FL's automation index: names, ranges, defaults and value
 //! texts.
@@ -56,7 +56,7 @@ pub fn bipolar(k: usize) -> bool {
 }
 
 /// The hint's name of setting `k` (FL's hint names, measured; the low / gain / drive control is named for the filter's
-/// type, a Suave Studio choice).
+/// type, a Suwave Studio choice).
 pub fn name(st: &State, k: usize) -> String {
     match k {
         MASTER => "Master level".into(),

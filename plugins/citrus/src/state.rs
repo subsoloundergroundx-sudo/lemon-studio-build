@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Sytrus's saved state (a project's event 213, the same bytes as a preset's): an int, the stored version, then the
 //! patch, zlib-packed from version 5 on. Every version from 5 up is read as far as it goes; what a version lacks
@@ -71,7 +71,7 @@ impl Default for Articulator {
 }
 
 impl Articulator {
-    /// The articulator a state lacks (Suave Studio choice; FL's own defaults were not measured): envelope and LFO off,
+    /// The articulator a state lacks (Suwave Studio choice; FL's own defaults were not measured): envelope and LFO off,
     /// every map flat at its default level (1 on product articulators, 0.5 on bipolar ones), so it takes no part.
     pub fn neutral(module: usize, art: usize) -> Self {
         let level = if crate::patch::bipolar(module, art) { 0.5 } else { 1.0 };

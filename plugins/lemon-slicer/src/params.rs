@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Lemon Slicer parameters and saved state.
 //!
@@ -209,7 +209,7 @@ pub fn to_fl(v: &Values, raw: &[u8]) -> Vec<u8> {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Plugin state <-> the original's saved state (Suave Studio keeps a project channel's original state, event 213)
+// Plugin state <-> the original's saved state (Suwave Studio keeps a project channel's original state, event 213)
 
 /// The plugin's own saved state (nih-plug JSON with the u64 length prefix of its CLAP state) for a channel's saved
 /// state `fl` (a new instance's when `fl` is empty).

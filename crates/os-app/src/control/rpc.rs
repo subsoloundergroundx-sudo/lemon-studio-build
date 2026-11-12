@@ -1,6 +1,6 @@
 // Copyright (C) 2026 thacer13
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The JSON-RPC 2.0 methods clients call (over `server`'s socket, one request per line). Nothing here is about any
 //! one client: an AI assistant, a script and a test speak the same methods.
@@ -121,7 +121,7 @@ impl App {
                 if let Some(n) = params.get("name").and_then(Value::as_str).map(str::trim).filter(|n| !n.is_empty()) {
                     c.name = n.chars().take(40).collect();
                 }
-                Ok(json!({ "app": "Suave Studio", "version": crate::version::VERSION, "protocol": PROTOCOL, "name": c.name, "level": c.level }))
+                Ok(json!({ "app": "Suwave Studio", "version": crate::version::VERSION, "protocol": PROTOCOL, "name": c.name, "level": c.level }))
             }
             "state" => Ok(super::query::project(&self.state)),
             "notes" => super::query::notes(&self.state, uint(params, "pattern")? as u32).map_err(bad),

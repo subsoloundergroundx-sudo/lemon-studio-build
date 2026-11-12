@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Knobs: one value model for every rotary control, dragged vertically like FL's (spec: ui/knobs.md).
 //!
@@ -51,13 +51,13 @@ pub enum KnobId {
     /// are two-position controls that a click flips.
     MidiOut(usize, crate::lemon_midi_out::MoKnob),
     /// The wet (`.3`) or dry level of member `.2` of the container in slot `.1` of track `.0`, 0..1 (the container's
-    /// window, `crate::container`; Suave Studio's design: spec plugins/patcher/README.md §4.3). It shows the level the
+    /// window, `crate::container`; Suwave Studio's design: spec plugins/patcher/README.md §4.3). It shows the level the
     /// chain plays, an automated one included.
     Member(u16, u8, u32, bool),
 }
 
 /// The controls of an automation clip's LFO, each over its stored range: switch (off, on), mode (multiply, add),
-/// amount 0..128, speed 0..65536, tension, skew and pulse width -128..128 (Suave Studio's ranges for the knobs; the
+/// amount 0..128, speed 0..65536, tension, skew and pulse width -128..128 (Suwave Studio's ranges for the knobs; the
 /// page gives the stored values' meaning).
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum LfoKnob {

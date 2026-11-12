@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! A channel's five articulators (pan, volume, mod X, mod Y, pitch): an envelope and an LFO each, stepped once per
 //! sequencer tick for every voice, and the parts they give a voice's levels.

@@ -1,9 +1,9 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The arithmetic the Sytrus pages name: `single( )`, Round, Trunc, the flush of tiny values, the level curve and the
-//! matrix gain. Where the pages say "extended precision" Suave Studio works in doubles (the nearest width Rust has).
+//! matrix gain. Where the pages say "extended precision" Suwave Studio works in doubles (the nearest width Rust has).
 //
 // spec: audio/conventions.md ("Numbers", "Level curve"), plugins/sytrus.md ("The matrix", "Rates and control blocks")
 

@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The saved state (FLP event 213's bytes of a Wave Candy slot, version 9): 28 colour records, the title and its font,
 //! then the display's settings. Every field is kept, the ones without a meaning too, so a state is written back as it

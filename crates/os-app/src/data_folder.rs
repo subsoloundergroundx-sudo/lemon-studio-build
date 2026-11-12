@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The project's data folder (settings window, Project ▸ Data folder): a folder of the project's own that holds its
 //! backups (`crate::backup`) and the copies of the samples it uses. The choice and the folder belong to the project
@@ -135,7 +135,7 @@ pub fn stamp(s: &State, proj: &mut Project) {
 /// folder if there is one" and a data folder, `<data folder>/Backup`; else the global folder (`backup::folder`). Spec:
 /// ui/data-folder.md §3. The data folder is the one of `path` (the file a save replaces), and only one that exists
 /// counts: a project from another computer, whose specified folder is not on this one, backs up to the global folder
-/// (Suave Studio rule). Tests: only data folders in the system's temporary folder.
+/// (Suwave Studio rule). Tests: only data folders in the system's temporary folder.
 pub fn backup_folder(s: &State, path: Option<&Path>) -> Option<PathBuf> {
     let dir = resolve(&s.project, path).filter(|d| d.is_dir());
     #[cfg(test)]
@@ -146,7 +146,7 @@ pub fn backup_folder(s: &State, path: Option<&Path>) -> Option<PathBuf> {
     }
 }
 
-/// Where sample `src` goes in folder `samples` (spec: ui/data-folder.md §4, Suave Studio rule for name clashes): a file
+/// Where sample `src` goes in folder `samples` (spec: ui/data-folder.md §4, Suwave Studio rule for name clashes): a file
 /// of its name and size there is used as it is (the sample itself, or a copy made before); a different file of that
 /// name gives `name (2).ext`, `name (3).ext`, and so on. Returns the place and whether a copy must be made there.
 pub fn copy_target(src: &Path, samples: &Path) -> Option<(PathBuf, bool)> {
@@ -295,7 +295,7 @@ impl App {
     pub(crate) fn data_folder_done(&mut self, then: DThen, reply: Reply) {
         let yes = reply == Reply::Button(Answer::Yes);
         match (then, reply) {
-            // Don't copy: nothing is copied, and the check stays ticked (Suave Studio rule).
+            // Don't copy: nothing is copied, and the check stays ticked (Suwave Studio rule).
             (DThen::CopySamples, _) => {
                 if yes {
                     self.state.message = self.copy_used_samples();
@@ -307,7 +307,7 @@ impl App {
             }
             (DThen::Picked, _) => {}
             // Save to the folder: the project goes to `<folder>/<name>.flp`, its samples to `<folder>/Samples` while Copy
-            // is ticked; the old folder and file stay. Don't save to the folder: the folder only (Suave Studio rule).
+            // is ticked; the old folder and file stay. Don't save to the folder: the folder only (Suwave Studio rule).
             (DThen::Changed(dir), _) => {
                 self.set_data_folder(&dir);
                 self.state.message = Some(format!("Data folder: {}", dir.display()));
@@ -333,7 +333,7 @@ impl App {
 
     /// Rename (spec: ui/data-folder.md §6), confirmed: with `folder_name`, the data folder is renamed to it, the project
     /// file inside it to `<name>.flp`, and the samples inside it are found in the renamed folder; without, only the
-    /// project file is renamed, in its folder (Suave Studio rule). Then the project is saved (the file it replaces goes
+    /// project file is renamed, in its folder (Suwave Studio rule). Then the project is saved (the file it replaces goes
     /// to the backups, as on any save). A name that is taken is refused with a message, and nothing changes.
     pub(crate) fn rename_project(&mut self, name: &str, folder_name: Option<&str>) {
         let Some(file) = self.state.path.clone() else { return };
@@ -619,7 +619,7 @@ mod tests {
         }
     }
 
-    /// Name clashes in Samples (Suave Studio rule): a file of the same name and size is used as it is; another file of
+    /// Name clashes in Samples (Suwave Studio rule): a file of the same name and size is used as it is; another file of
     /// that name gives `name (2).ext`, then `name (3).ext`. A copy keeps the original's modified time.
     #[test]
     fn copies_and_name_clashes() {

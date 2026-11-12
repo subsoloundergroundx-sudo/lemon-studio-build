@@ -1,27 +1,27 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! `cargo run -p bundle-app [-- --install]` (macOS): builds Suave Studio in release mode and writes
-//! `<target>/bundled/Suave Studio.app`: the program, its icon and an `Info.plist` that lets the Finder open `.flp`
+//! `cargo run -p bundle-app [-- --install]` (macOS): builds Suwave Studio in release mode and writes
+//! `<target>/bundled/Suwave Studio.app`: the program, its icon and an `Info.plist` that lets the Finder open `.flp`
 //! projects with it and says why it uses the microphone (without that, macOS does not let an app hear its audio
 //! inputs: the mixer tracks' inputs and audio recording). The icon is made from the Icon Composer document
-//! `assets/logo/macOS.icon` by `tools/logo/macos-icon.sh`: `assets/suavestudio.car` (the bundle's `Assets.car`) is the
-//! icon macOS 26 and later draw, in every appearance, and `assets/suavestudio.icns` the one older macOS shows. The
+//! `assets/logo/macOS.icon` by `tools/logo/macos-icon.sh`: `assets/suwavestudio.car` (the bundle's `Assets.car`) is the
+//! icon macOS 26 and later draw, in every appearance, and `assets/suwavestudio.icns` the one older macOS shows. The
 //! bundle is signed ad hoc, as Apple silicon requires of any program it runs. `--install` copies it to
 //! `~/Applications`.
 //!
 //! The release workflow builds with `LEMON_VERSION` set (a nightly's `YEAR.MONTH.DAY.N`, or a release's semantic
 //! version), which the bundle's version follows; otherwise it is the workspace's. With `LEMON_CHANNEL` set to `nightly`
-//! it is `Suave Studio Nightly.app`, an app of its own beside Suave Studio, with the icon made from
+//! it is `Suwave Studio Nightly.app`, an app of its own beside Suwave Studio, with the icon made from
 //! `assets/logo/macOS-nightly.icon` (`tools/logo/macos-icon.sh nightly`).
 //!
-//! The macOS counterpart of Linux's desktop entry (`crates/os-app/assets/suavestudio.desktop`).
+//! The macOS counterpart of Linux's desktop entry (`crates/os-app/assets/suwavestudio.desktop`).
 
 use std::path::PathBuf;
 use std::process::Command;
 
-const EXE: &str = "suavestudio";
+const EXE: &str = "suwavestudio";
 
 /// What the bundle is called, and which icon it has.
 struct Identity {
@@ -33,9 +33,9 @@ struct Identity {
 
 fn identity(channel: Option<&str>) -> Identity {
     if channel == Some("nightly") {
-        Identity { name: "Suave Studio Nightly", identifier: "io.github.itsalphaneon.suavestudio.nightly", icon: "suavestudio-nightly" }
+        Identity { name: "Suwave Studio Nightly", identifier: "io.github.itsalphaneon.suwavestudio.nightly", icon: "suwavestudio-nightly" }
     } else {
-        Identity { name: "Suave Studio", identifier: "io.github.itsalphaneon.suavestudio", icon: "suavestudio" }
+        Identity { name: "Suwave Studio", identifier: "io.github.itsalphaneon.suwavestudio", icon: "suwavestudio" }
     }
 }
 
@@ -135,7 +135,7 @@ fn info_plist(id: &Identity) -> String {
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Suave Studio records and monitors your audio inputs on its mixer tracks.</string>
+	<string>Suwave Studio records and monitors your audio inputs on its mixer tracks.</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -165,15 +165,15 @@ mod tests {
     #[test]
     fn a_nightly_is_an_app_of_its_own() {
         let plist = info_plist(&identity(Some("nightly")));
-        assert!(plist.contains("<string>Suave Studio Nightly</string>") && plist.contains("<string>io.github.itsalphaneon.suavestudio.nightly</string>"), "{plist}");
+        assert!(plist.contains("<string>Suwave Studio Nightly</string>") && plist.contains("<string>io.github.itsalphaneon.suwavestudio.nightly</string>"), "{plist}");
         for channel in [None, Some("stable")] {
             let id = identity(channel);
             let plist = info_plist(&id);
-            assert_eq!(id.icon, "suavestudio");
-            assert!(plist.contains("<string>Suave Studio</string>") && plist.contains("<string>io.github.itsalphaneon.suavestudio</string>"), "{plist}");
+            assert_eq!(id.icon, "suwavestudio");
+            assert!(plist.contains("<string>Suwave Studio</string>") && plist.contains("<string>io.github.itsalphaneon.suwavestudio</string>"), "{plist}");
         }
         // Both name the icon in the catalog as macos-icon.sh compiles it.
         let nightly = info_plist(&identity(Some("nightly")));
-        assert!(nightly.contains("<key>CFBundleIconName</key>\n\t<string>suavestudio</string>"), "{nightly}");
+        assert!(nightly.contains("<key>CFBundleIconName</key>\n\t<string>suwavestudio</string>"), "{nightly}");
     }
 }

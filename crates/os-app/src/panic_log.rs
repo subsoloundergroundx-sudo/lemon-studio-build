@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Panics are kept in `Logs/panic.log` in the user folder: the time, the version, the thread, the message, where it
 //! happened and the backtrace. Started from a desktop launcher, the program has no terminal, so a panic that closes it
@@ -31,7 +31,7 @@ fn entry(info: &std::panic::PanicHookInfo) -> String {
     let thread = std::thread::current();
     let at = info.location().map_or_else(|| "an unknown place".to_string(), |l| format!("{}:{}", l.file(), l.line()));
     format!(
-        "{} Suave Studio {} panicked on thread {} at {}: {}\n{}\n\n",
+        "{} Suwave Studio {} panicked on thread {} at {}: {}\n{}\n\n",
         chrono::Local::now().format("%Y-%m-%d %H:%M:%S"),
         crate::version::text(),
         thread.name().unwrap_or("(unnamed)"),

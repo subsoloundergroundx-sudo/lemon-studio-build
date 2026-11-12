@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Lemon Flanger: Suave Studio's flanger (a recreation of FL's Fruity Flanger) as a plugin. The sound is
+//! Lemon Flanger: Suwave Studio's flanger (a recreation of FL's Fruity Flanger) as a plugin. The sound is
 //! `os_engine::effects::flanger`, started as a loaded project's slot (lines empty, the LFO at phase 0); the editor is
 //! the original's grid of twelve tiles, three across and four down.
 //!
@@ -72,7 +72,7 @@ const CONTROLS: [Control; dsp::PARAMS] = [
 pub const SPEC: &Spec = &Spec {
     name: "Lemon Flanger",
     word: "FLANGER",
-    about: "Suave Studio's flanger",
+    about: "Suwave Studio's flanger",
     settings: &SETTINGS,
     version: Some(dsp::VERSION),
     any_version: false,
@@ -119,7 +119,7 @@ fn percent(k: usize, v: i32) -> f64 {
     f64::from(x(k, v)) * 100.0
 }
 
-/// Value texts (spec §3, Suave Studio's choice).
+/// Value texts (spec §3, Suwave Studio's choice).
 fn text(k: usize, v: i32) -> String {
     match k {
         dsp::DELAY | dsp::DEPTH => format!("{:.2}ms", ms(k, v)),
@@ -187,9 +187,9 @@ pub struct FlangerKind;
 impl Kind for FlangerKind {
     const SPEC: &'static Spec = SPEC;
     const CLAP_ID: &'static str = "org.openstudio.lemon-flanger";
-    const CLAP_DESCRIPTION: &'static str = "Suave Studio's flanger";
+    const CLAP_DESCRIPTION: &'static str = "Suwave Studio's flanger";
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::Flanger, ClapFeature::Stereo];
-    const VST3_CLASS_ID: [u8; 16] = *b"SuaveStudioFlngr";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioFlngr";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Modulation];
 }
 

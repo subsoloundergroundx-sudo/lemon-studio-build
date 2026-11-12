@@ -1,6 +1,6 @@
 [package]
 name = "os-render"
-description = "Render an FLP project to WAV with the Suave Studio engine"
+description = "Render an FLP project to WAV with the Suwave Studio engine"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

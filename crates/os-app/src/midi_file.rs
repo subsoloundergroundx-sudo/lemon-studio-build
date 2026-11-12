@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! MIDI files: FILE ▸ Import ▸ MIDI file..., the piano roll's Import MIDI file... and a .mid dropped on the window read
 //! a Standard MIDI File (`os_smf`) through the "Import MIDI data" form (`MidiForm`, painted by `views::midi_form`);
@@ -811,7 +811,7 @@ impl App {
         project_file(&s.project, s.song_mode, s.pattern, s.tempo)
     }
 
-    /// TOOLS ▸ Save MIDI clipboard to browser (Suave Studio's design after the original's entry; greyed while nothing
+    /// TOOLS ▸ Save MIDI clipboard to browser (Suwave Studio's design after the original's entry; greyed while nothing
     /// is copied): the piano roll's clipboard goes to "MIDI clipboard <n>.mid" in the user folder's "Clipboard files"
     /// (the original's browser has a folder of that name), the next free number; the folder joins the browser and
     /// opens there.

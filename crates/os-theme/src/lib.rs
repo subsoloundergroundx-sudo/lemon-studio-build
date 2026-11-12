@@ -1,8 +1,8 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Suave Studio theme: named color tokens plus a global hue / saturation / lightness adjustment.
+//! Suwave Studio theme: named color tokens plus a global hue / saturation / lightness adjustment.
 //!
 //! A theme file is plain text, one `key = value` per line (`#` starts a comment):
 //!
@@ -477,7 +477,7 @@ impl Theme {
     /// Serialize as a theme file listing every token.
     pub fn to_text(&self) -> String {
         let mut s = format!(
-            "# Suave Studio theme: {}\nhue = {}\nsaturation = {}\nlightness = {}\n",
+            "# Suwave Studio theme: {}\nhue = {}\nsaturation = {}\nlightness = {}\n",
             self.name, self.adjust.hue, self.adjust.saturation, self.adjust.lightness
         );
         for name in Palette::NAMES {

@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! Tests host the test plugins of [`crate::mock`]. `OS_VST2_PLUGIN=<plugin file>` adds any installed plugin to
 //! `hosts_a_plugin_from_env`.
@@ -330,7 +330,7 @@ fn states_round_trip_as_chunks_or_parameter_lists() {
     assert!(t.load_state(&saved));
     assert_eq!(t.param_value(0), Some(f64::from(0.3f32)));
     assert!(logged("program").is_empty());
-    // Suave Studio's first list (kind 13, `LSVP`) still restores the program too.
+    // Suwave Studio's first list (kind 13, `LSVP`) still restores the program too.
     let mut first = vec![0xF7, 0xFF, 0xFF, 0xFF, 13, 0xFE, 0xFF, 0xFF, 0xFF, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
     first.extend(b"LSVP");
     first.extend(2i32.to_le_bytes());
@@ -420,7 +420,7 @@ fn the_host_answers_what_plugins_ask() {
     assert_eq!(ask(abi::host_op::SUPPORTS, c"offline"), 0);
     let mut buf = [0u8; 64];
     unsafe { mock::ask(e, abi::host_op::VENDOR_NAME, buf.as_mut_ptr().cast()) };
-    assert_eq!(text(&buf), "Suave Studio");
+    assert_eq!(text(&buf), "Suwave Studio");
     assert_eq!(unsafe { mock::ask(e, abi::host_op::VERSION, std::ptr::null_mut()) }, 2400);
     assert_eq!(unsafe { mock::ask(e, abi::host_op::GET_BLOCK_SIZE, std::ptr::null_mut()) }, 1024, "the usual default before activation");
     if !cfg!(target_os = "macos") {

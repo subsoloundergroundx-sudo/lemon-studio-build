@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=Suave Studio
+Name=Suwave Studio
 GenericName=Digital Audio Workstation
 Comment=Pattern-based music production
-Exec=suavestudio %f
-Icon=suavestudio
+Exec=suwavestudio %f
+Icon=suwavestudio
 Terminal=false
 Categories=AudioVideo;Audio;Midi;Music;
-StartupWMClass=suavestudio
+StartupWMClass=suwavestudio
 Keywords=DAW;music;audio;sequencer;

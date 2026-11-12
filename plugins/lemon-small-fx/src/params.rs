@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The parameters and saved state of a small effect.
 //!
@@ -260,7 +260,7 @@ pub fn values_of(spec: &Spec, fl: &[u8]) -> Vec<i32> {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Snapping (Suave Studio choice, spec §4 of each plugin page)
+// Snapping (Suwave Studio choice, spec §4 of each plugin page)
 
 /// Where a drag at the stored value `plain` lands: on the setting's magnet when within `MAGNET_ZONE` of its range;
 /// `None` = where the drag is.
@@ -280,7 +280,7 @@ pub fn snap_step(spec: &Spec, k: usize, v: i32, next: i32) -> i32 {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Value texts shared by the effects (Suave Studio choices, spec §3 of each plugin page)
+// Value texts shared by the effects (Suwave Studio choices, spec §3 of each plugin page)
 
 /// A gain as `<dB>dB` with one decimal (`-INFdB` for silence).
 pub fn db_text(gain: f32) -> String {

@@ -1,6 +1,6 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
 //! The project picker (VIEW > Project picker, Ctrl+F8, the toolbar's project button): the app's own popup listing the
 //! project's patterns and channels; a pick makes a pattern current or opens a channel's window.

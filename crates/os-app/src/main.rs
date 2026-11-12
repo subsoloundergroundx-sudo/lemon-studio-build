@@ -1,9 +1,9 @@
 // Copyright (C) 2026 ItsAlphaNeon
 // Copyright (C) 2026 thacer13
 // SPDX-License-Identifier: GPL-3.0-or-later
-// This file is part of Suave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
+// This file is part of Suwave Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Suave Studio: the application window.
+//! Suwave Studio: the application window.
 
 // Plugin windows exist on Windows, Linux and macOS (`plugin_window`): elsewhere what only they reach (the Misc tab, the
 // window and preset menus, their requests) is built but unused. Those builds still report real dead code.
@@ -747,7 +747,7 @@ impl ApplicationHandler for Shell {
                 .with_maximized(m.max),
             None => attrs,
         };
-        // App icon: resource 1, embedded by build.rs from assets/suavestudio.ico (a nightly's: suavestudio-nightly.ico).
+        // App icon: resource 1, embedded by build.rs from assets/suwavestudio.ico (a nightly's: suwavestudio-nightly.ico).
         #[cfg(windows)]
         let attrs = {
             use winit::dpi::PhysicalSize;
@@ -756,7 +756,7 @@ impl ApplicationHandler for Shell {
             let icon = |s: u32| Icon::from_resource(1, Some(PhysicalSize::new(s, s))).ok();
             attrs.with_window_icon(icon(16)).with_taskbar_icon(icon(32))
         };
-        // Linux: the app id names the desktop entry (`suavestudio.desktop`), where Wayland compositors find the icon;
+        // Linux: the app id names the desktop entry (`suwavestudio.desktop`), where Wayland compositors find the icon;
         // X11 takes the icon from the window.
         #[cfg(all(unix, not(target_os = "macos")))]
         let attrs = {
@@ -1156,7 +1156,7 @@ impl ApplicationHandler for Shell {
             }
             WindowEvent::HoveredFile(_) => {}
             WindowEvent::Focused(focused) => {
-                // Linux: plugin windows stay above the main window while Suave Studio is the active application.
+                // Linux: plugin windows stay above the main window while Suwave Studio is the active application.
                 #[cfg(target_os = "linux")]
                 crate::plugin_window::main_focused(focused);
                 // The project's working time counts while the main window is in front (`project_info::WorkClock`).
@@ -1202,7 +1202,7 @@ impl ApplicationHandler for Shell {
                     match Canvas::new(cw, ch, scale) {
                         Ok(c) => self.canvas = Some(c),
                         Err(e) => {
-                            eprintln!("suavestudio: {e}");
+                            eprintln!("suwavestudio: {e}");
                             el.exit();
                             return;
                         }
@@ -1342,16 +1342,16 @@ impl ApplicationHandler for Shell {
     }
 }
 
-/// The application id on Linux: Wayland's app id and X11's WM_CLASS, matching `assets/suavestudio.desktop` (a nightly's
-/// AppImage: `suavestudio-nightly.desktop`, `tools/package/appimage.sh`).
+/// The application id on Linux: Wayland's app id and X11's WM_CLASS, matching `assets/suwavestudio.desktop` (a nightly's
+/// AppImage: `suwavestudio-nightly.desktop`, `tools/package/appimage.sh`).
 #[cfg(all(unix, not(target_os = "macos")))]
-const APP_ID: &str = if version::NIGHTLY { "suavestudio-nightly" } else { "suavestudio" };
+const APP_ID: &str = if version::NIGHTLY { "suwavestudio-nightly" } else { "suwavestudio" };
 
-/// The app icon as RGBA bytes, width and height: `assets/suavestudio.png` (a nightly's: `suavestudio-nightly.png`), 256 px
+/// The app icon as RGBA bytes, width and height: `assets/suwavestudio.png` (a nightly's: `suwavestudio-nightly.png`), 256 px
 /// (X11 windows show it; Wayland takes the desktop entry's).
 #[cfg(all(unix, not(target_os = "macos")))]
 pub(crate) fn icon_rgba() -> Option<(Vec<u8>, u32, u32)> {
-    let file: &[u8] = if version::NIGHTLY { include_bytes!("../assets/suavestudio-nightly.png") } else { include_bytes!("../assets/suavestudio.png") };
+    let file: &[u8] = if version::NIGHTLY { include_bytes!("../assets/suwavestudio-nightly.png") } else { include_bytes!("../assets/suwavestudio.png") };
     let png = tiny_skia::Pixmap::decode_png(file).ok()?;
     let rgba = png.pixels().iter().flat_map(|p| {
         let c = p.demultiply();
@@ -1367,7 +1367,7 @@ fn linux_icon() -> Option<winit::window::Icon> {
     winit::window::Icon::from_rgba(rgba, w, h).ok()
 }
 
-/// `suavestudio --screenshot out.png [--view playlist|mixer|piano|none] [--pattern N] [--channel I] [--no-rack] [--browser-tab N] [--browser-width PX] [--browser-menu] [--browser-search TEXT] [--browser-folder DIR[|SUB]] [project.flp]`:
+/// `suwavestudio --screenshot out.png [--view playlist|mixer|piano|none] [--pattern N] [--channel I] [--no-rack] [--browser-tab N] [--browser-width PX] [--browser-menu] [--browser-search TEXT] [--browser-folder DIR[|SUB]] [project.flp]`:
 /// paint one 1920×1080 frame offscreen (used to compare with reference measurements, and for the README's screenshots
 /// with `--float`, `--rack-pos`, `--rack-all`, `--rack-scroll` and `--insert`).
 fn screenshot(args: &[String]) {
@@ -1866,13 +1866,13 @@ fn attach_console() {
     }
 }
 
-/// Linux: the sound server lists Suave Studio's audio streams by its name and icon, not as an "ALSA plug-in":
+/// Linux: the sound server lists Suwave Studio's audio streams by its name and icon, not as an "ALSA plug-in":
 /// PipeWire's ALSA plugin reads `PIPEWIRE_ALSA`, PulseAudio's `PULSE_PROP`. A value the user set is kept.
 #[cfg(target_os = "linux")]
 fn name_audio_streams() {
     let names = [
-        ("PIPEWIRE_ALSA", "{ application.name = \"Suave Studio\" node.description = \"Suave Studio\" application.icon-name = \"suavestudio\" }"),
-        ("PULSE_PROP", "application.name='Suave Studio' application.icon_name=suavestudio"),
+        ("PIPEWIRE_ALSA", "{ application.name = \"Suwave Studio\" node.description = \"Suwave Studio\" application.icon-name = \"suwavestudio\" }"),
+        ("PULSE_PROP", "application.name='Suwave Studio' application.icon_name=suwavestudio"),
     ];
     for (var, value) in names {
         if std::env::var_os(var).is_none() {
@@ -1921,14 +1921,14 @@ fn main() {
     }
     // The control plane's socket (spec: roadmap/control-plane.md): beside the window, or without one.
     let control = control::server::Flags::take(&mut args).unwrap_or_else(|e| {
-        eprintln!("Suave Studio: {e}");
+        eprintln!("Suwave Studio: {e}");
         std::process::exit(2);
     });
     let level = control.level.unwrap_or(control::Level::Edit);
     if let Some(at) = &control.serve {
         control::server::serve_headless(at, level, control.token.clone(), args.first().map(std::path::PathBuf::from));
     }
-    // Run from source: Suave Studio's own plugins are rebuilt and installed before the plugin scan looks for them.
+    // Run from source: Suwave Studio's own plugins are rebuilt and installed before the plugin scan looks for them.
     plugin_rebuild::run();
     let path = args.first().map(std::path::PathBuf::from);
     let mut builder = EventLoop::<()>::with_user_event();
@@ -1976,7 +1976,7 @@ fn main() {
                     server.token = control.token.clone();
                 }
                 let m = format!("Control plane: {}", server.describe());
-                eprintln!("Suave Studio: {m}");
+                eprintln!("Suwave Studio: {m}");
                 app.listen(server);
                 m
             }
