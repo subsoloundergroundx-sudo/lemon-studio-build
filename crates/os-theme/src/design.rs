@@ -183,17 +183,17 @@ pub fn classic_keys() -> Keys {
 pub mod lemon {
     use crate::Color;
     /// Main colour (pale yellow): "on" controls, selection, the playhead, lit steps.
-    pub const MAIN: Color = Color::rgb(0xffe066);
+    pub const MAIN: Color = Color::rgb(0x6f8fb3);
     /// Highlight: the bright top of lit controls, hover on lit controls, selected notes.
-    pub const HIGHLIGHT: Color = Color::rgb(0xfff1b8);
+    pub const HIGHLIGHT: Color = Color::rgb(0xb9cde0);
     /// Dark: the main surface (toolbar).
     pub const DARK: Color = Color::rgb(0x3b3b3b);
     /// Dark highlight: raised faces on hover, hairlines, knob tracks.
     pub const DARK_HIGHLIGHT: Color = Color::rgb(0x666666);
     /// Coloured dark: glyphs and text on lemon, unlit LEDs, hovered menu rows.
-    pub const COLORED_DARK: Color = Color::rgb(0x473900);
+    pub const COLORED_DARK: Color = Color::rgb(0x13243a);
     /// In-between: a darker lemon for edges of lit controls and meter bodies.
-    pub const DEEP: Color = Color::rgb(0xc9a92c);
+    pub const DEEP: Color = Color::rgb(0x4a6585);
     /// Text on the greys.
     pub const TEXT: Color = Color::rgb(0xececec);
 }
@@ -221,10 +221,10 @@ fn map_of(d: Design) -> Option<DesignMap> {// This code is a part of L e m o n S
         Design::Citrus => None,
         Design::Lemon => Some(DesignMap {
             ramp: LEMON_RAMP,
-            tint: (48.0, 0.0),
+            tint: (215.0, 0.35),
             accent: lemon::MAIN,
             highlight: lemon::MAIN,
-            mute: lemon::MAIN,
+            mute: Color::rgb(0x78d008),
             text: lemon::TEXT,
             text_bg: lemon::DARK,
         }),
