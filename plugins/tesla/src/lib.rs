@@ -664,7 +664,7 @@ impl ClapPlugin for Tesla {
 }
 
 impl Vst3Plugin for Tesla {
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioTesla";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioTesl";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Tools];
 }
 

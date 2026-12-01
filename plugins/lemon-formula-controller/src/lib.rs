@@ -164,7 +164,7 @@ impl ClapPlugin for LemonFormulaController {
 }
 
 impl Vst3Plugin for LemonFormulaController {
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioFormC";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioForm";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Tools];
 }
 

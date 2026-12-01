@@ -134,7 +134,7 @@ impl ClapPlugin for LemonReverb {
 }
 
 impl Vst3Plugin for LemonReverb {
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioRevrb";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioRevr";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Reverb];
 }
 

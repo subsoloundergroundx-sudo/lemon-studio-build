@@ -171,7 +171,7 @@ impl ClapPlugin for LemonVocoder {
 }
 
 impl Vst3Plugin for LemonVocoder {
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioVocdr";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioVocd";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx];
 }
 

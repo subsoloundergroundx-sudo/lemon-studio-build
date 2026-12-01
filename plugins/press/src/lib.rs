@@ -240,7 +240,7 @@ impl ClapPlugin for Press {
 }
 
 impl Vst3Plugin for Press {
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioPress";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioPres";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Dynamics];
 }
 

@@ -242,7 +242,7 @@ impl ClapPlugin for LemonDrumSampler {
 }
 
 impl Vst3Plugin for LemonDrumSampler {
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioDrums";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioDrum";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Instrument, Vst3SubCategory::Drum, Vst3SubCategory::Sampler];
 }
 

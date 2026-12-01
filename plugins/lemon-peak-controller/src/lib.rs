@@ -174,7 +174,7 @@ impl ClapPlugin for LemonPeakController {
 }
 
 impl Vst3Plugin for LemonPeakController {
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioPeakC";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioPeak";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Analyzer];
 }
 

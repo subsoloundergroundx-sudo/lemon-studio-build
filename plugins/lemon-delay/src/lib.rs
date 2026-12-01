@@ -138,7 +138,7 @@ impl ClapPlugin for LemonDelay {
 }
 
 impl Vst3Plugin for LemonDelay {
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioDelay";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioDela";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Delay];
 }
 

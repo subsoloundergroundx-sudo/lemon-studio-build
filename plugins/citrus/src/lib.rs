@@ -465,7 +465,7 @@ impl ClapPlugin for CitrusPlugin {
 }
 
 impl Vst3Plugin for CitrusPlugin {
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioCitrs";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioCitr";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Instrument, Vst3SubCategory::Synth];
 }
 
