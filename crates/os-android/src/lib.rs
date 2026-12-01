@@ -1,19 +1,12 @@
-//! Android entry point for Suwave Studio. First step: a native activity that starts,
-//! handles lifecycle events and exits cleanly. The full interface is ported on top of this.
+//! Android entry point for Suwave Studio: hands the native activity to the real app (os_app), so the Android
+//! build runs the same interface and engine as the desktop one.
 
 #![cfg(target_os = "android")]
 
-use android_activity::{AndroidApp, MainEvent, PollEvent};
-use std::time::Duration;
+use android_activity::AndroidApp;
 
 #[unsafe(no_mangle)]
 fn android_main(app: AndroidApp) {
-    let mut running = true;
-    while running {
-        app.poll_events(Some(Duration::from_millis(100)), |event| {
-            if let PollEvent::Main(MainEvent::Destroy) = event {
-                running = false;
-            }
-        });
-    }
+    let _ = os_app::ANDROID_APP.set(app);
+    os_app::main_entry();
 }

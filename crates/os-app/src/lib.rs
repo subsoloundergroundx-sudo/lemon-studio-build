@@ -1881,6 +1881,10 @@ fn name_audio_streams() {
     }
 }
 
+/// Android: the activity the Android entry point hands over before `main_entry` builds the event loop.
+#[cfg(target_os = "android")]
+pub static ANDROID_APP: std::sync::OnceLock<winit::platform::android::activity::AndroidApp> = std::sync::OnceLock::new();
+
 pub fn main_entry() {
     #[cfg(target_os = "linux")]
     name_audio_streams();
@@ -1931,6 +1935,11 @@ pub fn main_entry() {
     plugin_rebuild::run();
     let path = args.first().map(std::path::PathBuf::from);
     let mut builder = EventLoop::<()>::with_user_event();
+    #[cfg(target_os = "android")]
+    if let Some(app) = ANDROID_APP.get() {
+        use winit::platform::android::EventLoopBuilderExtAndroid;
+        builder.with_android_app(app.clone());
+    }
     #[cfg(target_os = "linux")]
     if use_x11() {
         use winit::platform::x11::EventLoopBuilderExtX11;
