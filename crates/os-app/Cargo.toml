@@ -52,7 +52,7 @@ lemon-formula-controller = { path = "../../plugins/lemon-formula-controller", fe
 lemon-slicer = { path = "../../plugins/lemon-slicer", features = ["linked"] }
 lemon-vocoder = { path = "../../plugins/lemon-vocoder", features = ["linked"] }
 lemon-drop = { path = "../../plugins/lemon-drop", features = ["linked"] }
-winit = "0.30"
+winit = { version = "0.30", features = ["android-native-activity"] }
 softbuffer = "0.4"
 cpal = "0.18"
 crossbeam-queue = "0.3"
