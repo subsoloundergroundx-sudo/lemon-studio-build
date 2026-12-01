@@ -12,6 +12,11 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         WebView web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
+        web.getSettings().setBuiltInZoomControls(true);
+        web.getSettings().setDisplayZoomControls(false);
+        web.getSettings().setUseWideViewPort(true);
+        web.getSettings().setLoadWithOverviewMode(true);
+        web.getSettings().setAllowFileAccess(true);
         web.loadUrl("file:///android_asset/index.html");
         setContentView(web);
     }

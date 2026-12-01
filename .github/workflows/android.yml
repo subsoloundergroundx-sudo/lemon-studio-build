@@ -7,7 +7,35 @@ on:
   workflow_dispatch:
 
 jobs:
+  # Renders the real Lemon Studio screens offscreen (suwavestudio --screenshot), so the
+  # APK can show the actual design instead of a mock.
+  screens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: System libraries for the desktop build
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libjack-jackd2-dev pkg-config
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Render the real UI screens
+        run: |
+          mkdir -p shots
+          for v in playlist mixer piano; do
+            cargo run -p os-app --release -- --screenshot "shots/$v.png" --view "$v"
+          done
+          ls -la shots
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lemon-screens
+          path: shots/
+
   apk:
+    needs: screens
     runs-on: ubuntu-latest
     env:
       ANDROID_NDK_VERSION: 27.0.12077973
@@ -20,12 +48,9 @@ jobs:
           java-version: '17'
 
       # The ubuntu-latest runner already ships the Android SDK at $ANDROID_SDK_ROOT.
-      # setup-android@v3 was removed: its built-in `sdkmanager tools` step fails on current cmdline-tools.
       - name: Install Android SDK packages
         run: |
-          # The runner has sdkmanager under cmdline-tools/<version>/bin, but not on PATH.
           SDKMGR=$(find "$ANDROID_SDK_ROOT/cmdline-tools" -path '*/bin/sdkmanager' | head -1)
-          echo "Using $SDKMGR"
           (yes 2>/dev/null || true) | "$SDKMGR" --licenses > /dev/null || true
           "$SDKMGR" "platforms;android-34" "build-tools;34.0.0" "ndk;${ANDROID_NDK_VERSION}"
           echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/${ANDROID_NDK_VERSION}" >> "$GITHUB_ENV"
@@ -43,6 +68,12 @@ jobs:
         run: |
           cargo ndk -t arm64-v8a -o android/app/src/main/jniLibs \
             build -p os-android --release
+
+      - name: Fetch rendered Lemon screens into the APK assets
+        uses: actions/download-artifact@v4
+        with:
+          name: lemon-screens
+          path: android/app/src/main/assets/screens
 
       - uses: gradle/actions/setup-gradle@v4
         with:
