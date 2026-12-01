@@ -758,7 +758,7 @@ impl ApplicationHandler for Shell {
         };
         // Linux: the app id names the desktop entry (`suwavestudio.desktop`), where Wayland compositors find the icon;
         // X11 takes the icon from the window.
-        #[cfg(all(unix, not(target_os = "macos")))]
+        #[cfg(all(unix, not(target_os = "macos"), not(target_os = "android")))]
         let attrs = {
             use winit::platform::wayland::WindowAttributesExtWayland;
             use winit::platform::x11::WindowAttributesExtX11;
