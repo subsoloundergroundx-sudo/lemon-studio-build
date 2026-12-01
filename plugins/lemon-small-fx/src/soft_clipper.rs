@@ -14,13 +14,13 @@ use os_ui::{Canvas, Rect};
 use crate::params::{db_text, parse_db};
 use crate::{view, Card, Control, Display, Kind, Mark, Setting, SmallFx, Sound, Spec};
 
-/// The settings in the original's order (spec §5).
+/// The settings in the original's order (spec Â§5).
 pub const SETTINGS: [Setting; dsp::PARAMS] = [
     Setting { id: "threshold", name: "Threshold", range: dsp::RANGES[dsp::THRESHOLD], start: dsp::DEFAULTS[dsp::THRESHOLD], magnet: None },
     Setting { id: "post", name: "Post gain", range: dsp::RANGES[dsp::POST], start: dsp::DEFAULTS[dsp::POST], magnet: Some(128) },
 ];
 
-/// Editor layout (spec §2), as the original's: the two knobs over the wordmark at the left, the curve at the right. The
+/// Editor layout (spec Â§2), as the original's: the two knobs over the wordmark at the left, the curve at the right. The
 /// page's ranges end before their last number (6 px apart, 8 px from the edges); a card's `x1` and `y1` are its last
 /// pixels.
 const CARDS: [Card; 2] = [
@@ -57,7 +57,7 @@ pub const SPEC: &Spec = &Spec {
     rings: false,
 };
 
-/// Value texts (spec §3, Suwave Studio's choice): both as dB, the threshold of its level and the post gain of its gain.
+/// Value texts (spec Â§3, Suwave Studio's choice): both as dB, the threshold of its level and the post gain of its gain.
 fn text(k: usize, v: i32) -> String {
     match k {
         dsp::THRESHOLD => db_text(dsp::threshold_level(v)),
@@ -106,7 +106,7 @@ impl Kind for SoftClipperKind {
     const CLAP_ID: &'static str = "org.openstudio.lemon-soft-clipper";
     const CLAP_DESCRIPTION: &'static str = "Suwave Studio's soft clipper";
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::Distortion, ClapFeature::Stereo];
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioClipr";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioClip";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Distortion];
 }
 

@@ -17,7 +17,7 @@ use os_ui::Rect;
 use crate::params::{db_text, leading_number, nearest, parse_db};
 use crate::{Card, Control, Kind, Mark, Setting, SmallFx, Sound, Spec};
 
-/// The settings in the original's order (spec §5).
+/// The settings in the original's order (spec Â§5).
 pub const SETTINGS: [Setting; dsp::PARAMS] = [
     Setting { id: "attack", name: "Attack", range: dsp::RANGES[dsp::ATTACK], start: dsp::DEFAULTS[dsp::ATTACK], magnet: Some(80) },
     Setting { id: "drive", name: "Drive", range: dsp::RANGES[dsp::DRIVE], start: dsp::DEFAULTS[dsp::DRIVE], magnet: Some(16) },
@@ -42,7 +42,7 @@ pub const SETTINGS: [Setting; dsp::PARAMS] = [
     Setting { id: "on", name: "Processing", range: dsp::RANGES[dsp::ON], start: dsp::DEFAULTS[dsp::ON], magnet: None },
 ];
 
-/// Editor layout (spec §2), as the original's: the wordmark on top; the split frequency over the processing switch,
+/// Editor layout (spec Â§2), as the original's: the wordmark on top; the split frequency over the processing switch,
 /// the large attack knob over its shape button, the drive over the split balance, the large release knob over its
 /// shape button and the gain; the hint well along the foot. The page's ranges end before their last number (6 px
 /// apart, 8 px from the edges); a card's `x1` and `y1` are its last pixels.
@@ -111,7 +111,7 @@ fn balance_share(v: i32) -> f64 {
     (f64::from(v.clamp(0, 160)) - 80.0) / 80.0 * 100.0
 }
 
-/// Value texts (spec §3, Suwave Studio's choice).
+/// Value texts (spec Â§3, Suwave Studio's choice).
 fn text(k: usize, v: i32) -> String {
     match k {
         dsp::ATTACK | dsp::RELEASE => match mapped(k, v) {
@@ -189,7 +189,7 @@ impl Kind for TransientProcessorKind {
     const CLAP_ID: &'static str = "org.openstudio.lemon-transient-processor";
     const CLAP_DESCRIPTION: &'static str = "Suwave Studio's transient processor";
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::TransientShaper, ClapFeature::Stereo];
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioTrPro";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioTrPr";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Dynamics];
 }
 

@@ -35,7 +35,7 @@ const fn setting(id: &'static str, name: &'static str, k: usize, magnet: Option<
     Setting { id, name, range: dsp::RANGES[k], start: dsp::DEFAULTS[k], magnet }
 }
 
-/// The settings in the original's order, the difference output left out (spec §5).
+/// The settings in the original's order, the difference output left out (spec Â§5).
 pub const SETTINGS: [Setting; 7] = [
     setting("rl", "Right into left", dsp::RIGHT_INTO_LEFT, Some(0)),
     setting("left", "Left", dsp::LEFT, Some(dsp::UNITY)),
@@ -51,7 +51,7 @@ const DELAY: usize = 4;
 const PHASE: usize = 5;
 const POSITION: usize = 6;
 
-/// Editor layout (spec §2), as the original's: the four level faders of the matrix (what reaches the left output, then
+/// Editor layout (spec Â§2), as the original's: the four level faders of the matrix (what reaches the left output, then
 /// the right), and the effects: the position, the delay and the phase. The page's ranges end before their last number
 /// (6 px apart, 8 px from the edges); a card's `x1` and `y1` are its last pixels.
 const CARDS: [Card; 2] = [
@@ -119,7 +119,7 @@ fn side(v: i32) -> &'static str {
     if v < 0 { "left" } else { "right" }
 }
 
-/// Value texts (spec §3, Suwave Studio's choice).
+/// Value texts (spec Â§3, Suwave Studio's choice).
 fn text(k: usize, v: i32) -> String {
     match k {
         DELAY => match v {
@@ -212,7 +212,7 @@ impl Kind for StereoShaperKind {
     const CLAP_ID: &'static str = "org.openstudio.lemon-stereo-shaper";
     const CLAP_DESCRIPTION: &'static str = "Suwave Studio's stereo shaper";
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::Utility, ClapFeature::Mixing, ClapFeature::Stereo];
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioStShp";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioStSh";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Spatial];
 }
 

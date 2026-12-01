@@ -23,7 +23,7 @@ const fn setting(id: &'static str, name: &'static str, k: usize, magnet: Option<
 /// The output gain knob's unity (0 dB before the feedback's reduction).
 pub const UNITY: i32 = 2500;
 
-/// The settings in the original's order (spec §5).
+/// The settings in the original's order (spec Â§5).
 pub const SETTINGS: [Setting; dsp::PARAMS] = [
     setting("sweep", "Sweep frequency", dsp::SWEEP, None),
     setting("min_depth", "Minimum depth", dsp::MIN_DEPTH, None),
@@ -36,7 +36,7 @@ pub const SETTINGS: [Setting; dsp::PARAMS] = [
     setting("gain", "Output gain", dsp::GAIN, Some(UNITY)),
 ];
 
-// Editor layout (spec §2): a 6 px grid. Every tile and the hint well are GAP clear of the edges and of each other;
+// Editor layout (spec Â§2): a 6 px grid. Every tile and the hint well are GAP clear of the edges and of each other;
 // the band under the tiles holds the hint well and the wordmark on one centre line.
 const GAP: f32 = 6.0;
 const TILE_W: f32 = 160.0;
@@ -116,7 +116,7 @@ fn knob_gain(v: i32) -> f32 {
     x(dsp::GAIN, v) * 2.0
 }
 
-/// Value texts (spec §3, Suwave Studio's choice).
+/// Value texts (spec Â§3, Suwave Studio's choice).
 fn text(k: usize, v: i32) -> String {
     match k {
         // The frequency depends on the range knob: both, the 2 Hz range's first.
@@ -195,7 +195,7 @@ impl Kind for PhaserKind {
     const CLAP_ID: &'static str = "org.openstudio.lemon-phaser";
     const CLAP_DESCRIPTION: &'static str = "Suwave Studio's phaser";
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::Phaser, ClapFeature::Stereo];
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioPhasr";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioPhas";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Modulation];
 }
 

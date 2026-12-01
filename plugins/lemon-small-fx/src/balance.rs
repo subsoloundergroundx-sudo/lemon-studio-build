@@ -14,13 +14,13 @@ use os_ui::{Canvas, Rect};
 use crate::params::{db_text, leading_number, nearest, parse_db};
 use crate::{view, Card, Control, Display, Kind, Mark, Setting, SmallFx, Sound, Spec};
 
-/// The settings in the original's order (spec §5).
+/// The settings in the original's order (spec Â§5).
 pub const SETTINGS: [Setting; dsp::PARAMS] = [
     Setting { id: "balance", name: "Balance", range: dsp::RANGES[dsp::BALANCE], start: dsp::DEFAULTS[dsp::BALANCE], magnet: Some(0) },
     Setting { id: "volume", name: "Volume", range: dsp::RANGES[dsp::VOLUME], start: dsp::DEFAULTS[dsp::VOLUME], magnet: Some(256) },
 ];
 
-/// Editor layout (spec §2), as the original's: the balance knob, the levels between, the volume knob; the value texts
+/// Editor layout (spec Â§2), as the original's: the balance knob, the levels between, the volume knob; the value texts
 /// under the knobs. The page's ranges end before their last number (6 px apart, 8 px from the edges); a card's `x1` and
 /// `y1` are its last pixels.
 const CARDS: [Card; 3] = [
@@ -63,7 +63,7 @@ fn volume_gain(volume: i32) -> f32 {
     dsp::gains(0, volume)[0]
 }
 
-/// Value texts (spec §3, Suwave Studio's choice): the balance as how far it turns to a side, the volume as dB.
+/// Value texts (spec Â§3, Suwave Studio's choice): the balance as how far it turns to a side, the volume as dB.
 fn text(k: usize, v: i32) -> String {
     match k {
         dsp::BALANCE => side_text(v),
@@ -132,7 +132,7 @@ impl Kind for BalanceKind {
     const CLAP_ID: &'static str = "org.openstudio.lemon-balance";
     const CLAP_DESCRIPTION: &'static str = "Suwave Studio's balance";
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::Utility, ClapFeature::Mixing, ClapFeature::Stereo];
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioBalnc";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioBaln";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Spatial];
 }
 

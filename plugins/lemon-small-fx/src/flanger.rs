@@ -20,7 +20,7 @@ const fn setting(id: &'static str, name: &'static str, k: usize) -> Setting {
     Setting { id, name, range: dsp::RANGES[k], start: dsp::DEFAULTS[k], magnet: None }
 }
 
-/// The settings in the original's order (spec §5).
+/// The settings in the original's order (spec Â§5).
 pub const SETTINGS: [Setting; dsp::PARAMS] = [
     setting("delay", "Delay", dsp::DELAY),
     setting("depth", "Depth", dsp::DEPTH),
@@ -36,7 +36,7 @@ pub const SETTINGS: [Setting; dsp::PARAMS] = [
     setting("cross", "Cross", dsp::CROSS),
 ];
 
-// Editor layout (spec §2): a 6 px grid. Every tile and the hint well are GAP clear of the edges and of each other;
+// Editor layout (spec Â§2): a 6 px grid. Every tile and the hint well are GAP clear of the edges and of each other;
 // the band under the tiles holds the hint well and the wordmark on one centre line.
 const GAP: f32 = 6.0;
 const TILE_W: f32 = 160.0;
@@ -119,7 +119,7 @@ fn percent(k: usize, v: i32) -> f64 {
     f64::from(x(k, v)) * 100.0
 }
 
-/// Value texts (spec §3, Suwave Studio's choice).
+/// Value texts (spec Â§3, Suwave Studio's choice).
 fn text(k: usize, v: i32) -> String {
     match k {
         dsp::DELAY | dsp::DEPTH => format!("{:.2}ms", ms(k, v)),
@@ -189,7 +189,7 @@ impl Kind for FlangerKind {
     const CLAP_ID: &'static str = "org.openstudio.lemon-flanger";
     const CLAP_DESCRIPTION: &'static str = "Suwave Studio's flanger";
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::Flanger, ClapFeature::Stereo];
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioFlngr";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioFlng";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Modulation];
 }
 

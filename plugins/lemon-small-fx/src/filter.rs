@@ -17,10 +17,10 @@ use os_ui::{Canvas, Rect};
 use crate::params::{db_text, leading_number, nearest, nearest_rising, parse_db, BYTE};
 use crate::{Card, Control, Display, Kind, Mark, Setting, SmallFx, Sound, Spec};
 
-/// Center, after the original's six settings: a switch stored in the byte after them (spec §5).
+/// Center, after the original's six settings: a switch stored in the byte after them (spec Â§5).
 pub const CENTER: usize = dsp::PARAMS;
 
-/// The settings in the original's order, then Center (spec §5).
+/// The settings in the original's order, then Center (spec Â§5).
 pub const SETTINGS: [Setting; dsp::PARAMS + 1] = [
     Setting { id: "cutoff", name: "Cutoff frequency", range: dsp::RANGES[dsp::CUTOFF], start: dsp::DEFAULTS[dsp::CUTOFF], magnet: None },
     Setting { id: "resonance", name: "Resonance", range: dsp::RANGES[dsp::RESONANCE], start: dsp::DEFAULTS[dsp::RESONANCE], magnet: None },
@@ -31,7 +31,7 @@ pub const SETTINGS: [Setting; dsp::PARAMS + 1] = [
     Setting { id: "center", name: "Center", range: (0, 1), start: 1, magnet: None },
 ];
 
-/// Editor layout (spec §2): cards 6 px from the edges and 6 px apart (`Rect::span` takes the last pixel, so a card
+/// Editor layout (spec Â§2): cards 6 px from the edges and 6 px apart (`Rect::span` takes the last pixel, so a card
 /// ending at x1 leaves x1 + 1 .. x1 + 6 clear). The filter's two knobs, the three levels, the two switches; the
 /// response and the wordmark under them.
 const CARDS: [Card; 5] = [
@@ -81,7 +81,7 @@ pub const SPEC: &Spec = &Spec {
     rings: false,
 };
 
-/// The rate the cutoff's text and the response are given at (spec §3).
+/// The rate the cutoff's text and the response are given at (spec Â§3).
 const RATE: f64 = 44100.0;
 
 /// A frequency: one decimal below 100 Hz, whole hertz below 1 kHz, then kHz with two decimals.
@@ -93,7 +93,7 @@ fn hz_text(hz: f64) -> String {
     }
 }
 
-/// Value texts (spec §3, Suwave Studio's choice).
+/// Value texts (spec Â§3, Suwave Studio's choice).
 fn text(k: usize, v: i32) -> String {
     match k {
         dsp::CUTOFF => hz_text(dsp::cutoff_hz(v, RATE)),
@@ -130,7 +130,7 @@ fn settings(v: &[i32]) -> Settings {
     Settings { v: std::array::from_fn(|k| v[k]), center: v[CENTER] == 1 }
 }
 
-/// The response (spec §2): its gain in dB over 20 Hz .. 20 kHz on a log scale, -36 .. +18 dB up; dim lines at 0 dB and
+/// The response (spec Â§2): its gain in dB over 20 Hz .. 20 kHz on a log scale, -36 .. +18 dB up; dim lines at 0 dB and
 /// at 100 Hz, 1 kHz and 10 kHz.
 fn response(c: &mut Canvas, r: Rect, v: &[i32]) {
     const LO: f64 = 20.0;
@@ -186,7 +186,7 @@ impl Kind for FilterKind {
     const CLAP_ID: &'static str = "org.openstudio.lemon-filter";
     const CLAP_DESCRIPTION: &'static str = "Suwave Studio's filter";
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::Filter, ClapFeature::Stereo];
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioFiltr";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioFilt";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Filter];
 }
 

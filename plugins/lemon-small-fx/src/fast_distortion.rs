@@ -15,7 +15,7 @@ use os_ui::{Canvas, Rect};
 use crate::params::{db_text, leading_number, nearest, parse_db};
 use crate::{view, Card, Control, Display, Kind, Mark, Setting, SmallFx, Sound, Spec};
 
-/// The settings in the original's order (spec §5).
+/// The settings in the original's order (spec Â§5).
 pub const SETTINGS: [Setting; dsp::PARAMS] = [
     Setting { id: "pre", name: "Pre amp", range: dsp::RANGES[dsp::PRE], start: dsp::DEFAULTS[dsp::PRE], magnet: Some(128) },
     Setting { id: "threshold", name: "Threshold", range: dsp::RANGES[dsp::THRESHOLD], start: dsp::DEFAULTS[dsp::THRESHOLD], magnet: None },
@@ -24,7 +24,7 @@ pub const SETTINGS: [Setting; dsp::PARAMS] = [
     Setting { id: "post", name: "Post gain", range: dsp::RANGES[dsp::POST], start: dsp::DEFAULTS[dsp::POST], magnet: None },
 ];
 
-/// Editor layout (spec §2), as the original's: the knobs and the type switch in a row over the wordmark, the curve at
+/// Editor layout (spec Â§2), as the original's: the knobs and the type switch in a row over the wordmark, the curve at
 /// the right. The page's ranges end before their last number (6 px apart, 8 px from the edges); a card's `x1` and `y1`
 /// are its last pixels.
 const CARDS: [Card; 2] = [
@@ -64,7 +64,7 @@ pub const SPEC: &Spec = &Spec {
     rings: false,
 };
 
-/// Value texts (spec §3, Suwave Studio's choice): pre amp and post gain as dB, the threshold as its number, the type
+/// Value texts (spec Â§3, Suwave Studio's choice): pre amp and post gain as dB, the threshold as its number, the type
 /// as A or B, the mix as the share of the distorted signal.
 fn text(k: usize, v: i32) -> String {
     match k {
@@ -133,7 +133,7 @@ impl Kind for FastDistortionKind {
     const CLAP_ID: &'static str = "org.openstudio.lemon-fast-distortion";
     const CLAP_DESCRIPTION: &'static str = "Suwave Studio's fast distortion";
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::Distortion, ClapFeature::Stereo];
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioFDist";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioFDis";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Distortion];
 }
 

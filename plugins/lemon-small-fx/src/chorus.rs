@@ -20,7 +20,7 @@ const fn setting(id: &'static str, name: &'static str, k: usize) -> Setting {
     Setting { id, name, range: dsp::RANGES[k], start: dsp::DEFAULTS[k], magnet: None }
 }
 
-/// The settings in the original's order (spec §5).
+/// The settings in the original's order (spec Â§5).
 pub const SETTINGS: [Setting; dsp::PARAMS] = [
     setting("delay", "Delay", dsp::DELAY),
     setting("depth", "Depth", dsp::DEPTH),
@@ -36,7 +36,7 @@ pub const SETTINGS: [Setting; dsp::PARAMS] = [
     setting("wet", "Wet only", dsp::WET_ONLY),
 ];
 
-/// Editor layout (spec §2), as the original's: a grid of tiles, three across and four down. The page's spans end before
+/// Editor layout (spec Â§2), as the original's: a grid of tiles, three across and four down. The page's spans end before
 /// their last number (158 x 46, 6 px apart); `Control::Tile` takes end-inclusive edges, so the last pixel is one less.
 const fn tile(id: &'static str, col: usize, row: usize, caption: &'static str) -> Control {
     let (x0, y0) = (8.0 + 164.0 * col as f32, 8.0 + 52.0 * row as f32);
@@ -121,7 +121,7 @@ pub fn hz_text(hz: f64) -> String {
 
 const WAVE_NAMES: [&str; 4] = ["Arc", "Sharp arc", "Sines", "Sharp sines"];
 
-/// Value texts (spec §3, Suwave Studio's choice).
+/// Value texts (spec Â§3, Suwave Studio's choice).
 fn text(k: usize, v: i32) -> String {
     let on = || dsp::switch(dsp::position(k, v));
     match k {
@@ -211,7 +211,7 @@ impl Kind for ChorusKind {
     const CLAP_ID: &'static str = "org.openstudio.lemon-chorus";
     const CLAP_DESCRIPTION: &'static str = "Suwave Studio's chorus";
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::Chorus, ClapFeature::Stereo];
-    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioChrus";
+    const VST3_CLASS_ID: [u8; 16] = *b"SuwaveStudioChru";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Modulation];
 }
 
