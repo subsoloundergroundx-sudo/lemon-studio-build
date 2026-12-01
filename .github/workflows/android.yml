@@ -19,11 +19,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
+      # The ubuntu-latest runner already ships the Android SDK at $ANDROID_SDK_ROOT.
+      # setup-android@v3 was removed: its built-in `sdkmanager tools` step fails on current cmdline-tools.
       - name: Install Android SDK packages
         run: |
-          # `yes` gets SIGPIPE when sdkmanager exits; with pipefail that fails the step, so ignore it here.
           (yes 2>/dev/null || true) | sdkmanager --licenses > /dev/null || true
           sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;${ANDROID_NDK_VERSION}"
           echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/${ANDROID_NDK_VERSION}" >> "$GITHUB_ENV"
