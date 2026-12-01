@@ -1,0 +1,47 @@
+name: Android check (os-app)
+
+# Measures which parts of the desktop app compile for Android. Separate from the APK
+# workflow so its failures never block the working APK build.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_NDK_VERSION: 27.0.12077973
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Android NDK
+        run: |
+          SDKMGR=$(find "$ANDROID_SDK_ROOT/cmdline-tools" -path '*/bin/sdkmanager' | head -1)
+          (yes 2>/dev/null || true) | "$SDKMGR" --licenses > /dev/null || true
+          "$SDKMGR" "ndk;${ANDROID_NDK_VERSION}"
+          echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/${ANDROID_NDK_VERSION}" >> "$GITHUB_ENV"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+
+      - name: cargo ndk check os-app
+        run: |
+          set +e
+          cargo ndk -t arm64-v8a check -p os-app 2>&1 | tee os-app-check.log
+          status=${PIPESTATUS[0]}
+          echo "exit=$status"
+          echo "error_count=$(grep -c '^error' os-app-check.log)"
+          exit 0
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: os-app-android-check-log
+          path: os-app-check.log
