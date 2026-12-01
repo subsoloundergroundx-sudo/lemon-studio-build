@@ -66,7 +66,7 @@ jobs:
 
       - name: Build Rust library for arm64
         run: |
-          cargo ndk -t arm64-v8a -o android/app/src/main/jniLibs \
+          cargo ndk -t arm64-v8a -P 29 -o android/app/src/main/jniLibs \
             build -p os-android --release
 
       - name: Fetch rendered Lemon screens into the APK assets
