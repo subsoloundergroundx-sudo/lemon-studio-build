@@ -1,0 +1,33 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'org.suwave.studio'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'org.suwave.studio'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '0.0.1'
+
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Debug signing keeps the CI artifact installable; a real release key comes later.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

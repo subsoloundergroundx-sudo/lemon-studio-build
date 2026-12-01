@@ -13,3 +13,7 @@ CLAUDE.md
 
 # macOS Finder metadata
 .DS_Store
+
+android/app/build/
+android/.gradle/
+android/app/src/main/jniLibs/
