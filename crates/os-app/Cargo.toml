@@ -5,6 +5,10 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 
+[lib]
+name = "os_app"
+path = "src/lib.rs"
+
 [[bin]]
 name = "suwavestudio"
 path = "src/main.rs"
