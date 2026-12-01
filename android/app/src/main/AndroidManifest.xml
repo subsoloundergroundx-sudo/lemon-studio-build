@@ -3,12 +3,16 @@
 
     <application
         android:label="Suwave Studio"
-        android:hasCode="true">
+        android:hasCode="false"
+        android:extractNativeLibs="true">
 
         <activity
-            android:name=".MainActivity"
+            android:name="android.app.NativeActivity"
             android:exported="true"
-            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|uiMode">
+            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|uiMode|density">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="os_android" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
