@@ -69,6 +69,13 @@ jobs:
           cargo ndk -t arm64-v8a -P 29 -o android/app/src/main/jniLibs \
             build -p os-android --release
 
+      - name: Package the NDK C++ runtime with the Rust library
+        run: |
+          # os_android links the C++ runtime (libc++_shared.so); the APK must carry it.
+          SYSROOT="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android"
+          cp "$SYSROOT/libc++_shared.so" android/app/src/main/jniLibs/arm64-v8a/
+          ls -la android/app/src/main/jniLibs/arm64-v8a/
+
       - name: Fetch rendered Lemon screens into the APK assets
         uses: actions/download-artifact@v4
         with:
