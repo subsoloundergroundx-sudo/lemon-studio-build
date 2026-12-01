@@ -23,8 +23,11 @@ jobs:
       # setup-android@v3 was removed: its built-in `sdkmanager tools` step fails on current cmdline-tools.
       - name: Install Android SDK packages
         run: |
-          (yes 2>/dev/null || true) | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;${ANDROID_NDK_VERSION}"
+          # The runner has sdkmanager under cmdline-tools/<version>/bin, but not on PATH.
+          SDKMGR=$(find "$ANDROID_SDK_ROOT/cmdline-tools" -path '*/bin/sdkmanager' | head -1)
+          echo "Using $SDKMGR"
+          (yes 2>/dev/null || true) | "$SDKMGR" --licenses > /dev/null || true
+          "$SDKMGR" "platforms;android-34" "build-tools;34.0.0" "ndk;${ANDROID_NDK_VERSION}"
           echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/${ANDROID_NDK_VERSION}" >> "$GITHUB_ENV"
 
       - uses: dtolnay/rust-toolchain@stable
